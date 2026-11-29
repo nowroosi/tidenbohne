@@ -10,7 +10,8 @@
     "test": "node --import tsx --test 'tests/unit/**/*.test.ts'",
     "test:store-api": "node --env-file-if-exists=../../.env --import tsx --test --test-concurrency=1 'tests/store-api/**/*.test.ts'",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "remove-demo-data": "tsx --env-file-if-exists=../../.env src/remove-demo-data.ts"
   },
   "dependencies": {
     "@shopware/api-client": "^1.8.0",
