@@ -53,6 +53,26 @@ async function lookupContext(client: AdminClient, accessKey: string): Promise<Se
   };
 }
 
+/**
+ * Shopware indexes only part of a large write inline and queues the rest
+ * (listing categories, search keywords, variant prices). Without a running
+ * worker those products would be missing from listings and search. We process
+ * the queue through the same endpoint the admin's browser worker uses, so the
+ * catalog is complete when the seed returns.
+ */
+async function drainMessageQueue(client: AdminClient, maxRounds = 50): Promise<number> {
+  let total = 0;
+  for (let round = 0; round < maxRounds; round++) {
+    const { data } = await client.invoke("consumeMessages post /_action/message-queue/consume", {
+      body: { receiver: "async" },
+    });
+    const handled = data.handledMessages ?? 0;
+    if (handled === 0) return total;
+    total += handled;
+  }
+  throw new Error(`Message queue not empty after ${maxRounds} rounds; is a message failing?`);
+}
+
 async function main() {
   const rows = parseProductsCsv(await readFile(csvPath, "utf8"));
   console.log(`products.csv: ${rows.length} products valid`);
@@ -86,6 +106,9 @@ async function main() {
   for (const operation of operations) {
     console.log(`  ${operation.action.padEnd(6)} ${operation.entity} (${operation.key})`);
   }
+
+  const handled = await drainMessageQueue(client);
+  console.log(`indexing: ${handled} queued messages processed`);
   console.log("Seed finished.");
 }
 

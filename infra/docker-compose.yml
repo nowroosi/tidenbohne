@@ -13,6 +13,9 @@ services:
       # (media, links) include the mapped host port.
       SHOP_DOMAIN: localhost:${SHOPWARE_PORT:-8090}
       TZ: Europe/Berlin
+      # Runs scheduled tasks and the message queue worker via cron every minute
+      # (headless: there is no admin browser tab acting as worker).
+      SW_TASKS_ENABLED: 1
     volumes:
       # Named volumes are pre-populated from the image on first start and keep
       # database and installation across container re-creation.
