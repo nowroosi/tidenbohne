@@ -1,0 +1,13 @@
+{
+  "name": "tidenbohne",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Headless Shopware 6 shop with a Next.js storefront and an AI shopping advisor",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=9"
+  },
+  "scripts": {}
+}
