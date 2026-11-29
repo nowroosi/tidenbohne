@@ -56,6 +56,8 @@ export interface ProductVariant {
 
 export interface ProductDetail extends ProductSummary {
   descriptionHtml: string;
+  /** Categories the product is assigned to (for breadcrumbs). */
+  categoryIds: string[];
   brewing: string[];
   origin: string[];
   taste: TasteProfile;

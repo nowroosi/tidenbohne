@@ -14,7 +14,7 @@ interface ProductImageProps {
   /** Corner radius; radius-md by default (design system: product images in cards). */
   radius?: "sm" | "md" | "lg";
   tone?: ProductImageTone;
-  /** Content shown on the label, e.g. "250 g". */
+  /** Content shown on the label, e.g. "250 g". Omit when the picture is not tied to one size. */
   content?: string;
   tall?: boolean;
   className?: string;
@@ -33,7 +33,7 @@ function nameFontSize(name: string): number {
 export function ProductImage({
   name,
   tone = "neutral",
-  content = "250 g",
+  content,
   tall,
   radius = "md",
   className,
@@ -88,7 +88,7 @@ export function ProductImage({
           textAnchor="middle"
           fontSize="8"
         >
-          TIDENBOHNE · {content.toUpperCase()}
+          {content ? `TIDENBOHNE · ${content.toUpperCase()}` : "TIDENBOHNE"}
         </text>
         <ellipse
           className="fill-coffee"

@@ -127,6 +127,7 @@ export function mapProductDetail(
   return {
     ...summary,
     descriptionHtml: product.translated?.description ?? product.description ?? "",
+    categoryIds: product.categoryIds ?? [],
     brewing: properties.brewing ?? [],
     origin: properties.origin ?? [],
     taste: {
@@ -155,6 +156,16 @@ export function mapCategoryTree(categories: ShopwareCategory[], parentPath = "")
         children: mapCategoryTree(category.children ?? [], path),
       };
     });
+}
+
+/** Finds a category anywhere in the tree by ID, depth-first. */
+export function findCategoryById(tree: CategoryNode[], id: string): CategoryNode | undefined {
+  for (const node of tree) {
+    if (node.id === id) return node;
+    const child = findCategoryById(node.children, id);
+    if (child) return child;
+  }
+  return undefined;
 }
 
 /** Finds a category by its storefront path segments, e.g. ["kaffee", "espresso"]. */

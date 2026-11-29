@@ -15,8 +15,12 @@ interface ProductVisualProps {
   roastLevel?: string;
   content?: string;
   tall?: boolean;
-  /** Small thumbnails (cart) hide the photo label. */
+  /** Small thumbnails (cart): small radius. */
   compact?: boolean;
+  /** Explicit corner radius (product page gallery: lg). */
+  radius?: "sm" | "md" | "lg";
+  /** Show the "Foto: …" placeholder label (product page); cards show the name below anyway. */
+  showPhotoLabel?: boolean;
   /**
    * The "Neu" badge is primary-soft, like the harbor ground: on it the badge
    * would disappear, so such products use the neutral ground (proposal, see
@@ -38,6 +42,8 @@ export function ProductVisual({
   content,
   tall,
   compact,
+  radius,
+  showPhotoLabel,
   avoidHarbor,
   className,
 }: ProductVisualProps) {
@@ -48,8 +54,8 @@ export function ProductVisual({
         art="cup"
         tone="kraft"
         ratio={tall ? "portrait" : "square"}
-        radius={compact ? "sm" : "md"}
-        hideLabel={compact}
+        radius={radius ?? (compact ? "sm" : "md")}
+        hideLabel={!showPhotoLabel}
         className={className}
       />
     );
@@ -64,7 +70,7 @@ export function ProductVisual({
       }
       content={content}
       tall={tall}
-      radius={compact ? "sm" : "md"}
+      radius={radius ?? (compact ? "sm" : "md")}
       className={className}
     />
   );

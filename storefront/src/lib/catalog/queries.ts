@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createStoreClient } from "../shopware/client";
+import { slugify } from "../slug";
 import {
   aggregationGroups,
   buildFilterGroups,
@@ -185,4 +186,42 @@ export async function getProductsByBadge(badge: "Neu" | "Bestseller", limit = 8)
     },
   });
   return data.elements.map(mapProductSummary);
+}
+
+/**
+ * "Passt gut zu": coffee → equipment for the same brewing methods,
+ * equipment → coffee for the brewing methods it serves.
+ */
+export async function getPairings(product: ProductDetail, limit = 4): Promise<ProductSummary[]> {
+  const tree = await getCategoryTree();
+  const targetSlug = product.kind === "accessory" ? "kaffee" : "zubehoer";
+  const target = tree.find((category) => category.slug === targetSlug);
+  if (!target || product.brewing.length === 0) return [];
+  const listing = await getListing({
+    categoryId: target.id,
+    selection: { zubereitung: product.brewing.map(slugify) },
+  });
+  return listing.products.filter((p) => p.id !== product.id && p.available).slice(0, limit);
+}
+
+/** Store API maximum page size (MAX_LIMIT). */
+const MAX_LIMIT = 100;
+
+/** Slugs of all products (static generation of product pages), paged by MAX_LIMIT. */
+export async function getAllProductSlugs(): Promise<string[]> {
+  "use cache";
+  catalogCache();
+  const client = createStoreClient();
+  const slugs: string[] = [];
+  for (let page = 1; ; page++) {
+    const { data } = await client.invoke("readProduct post /product", {
+      body: {
+        filter: [{ type: "equals", field: "parentId", value: null }],
+        limit: MAX_LIMIT,
+        page,
+      },
+    });
+    slugs.push(...data.elements.map((product) => mapProductSummary(product).slug));
+    if (data.elements.length < MAX_LIMIT) return slugs;
+  }
 }
