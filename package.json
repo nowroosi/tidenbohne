@@ -9,5 +9,19 @@
     "node": ">=24",
     "pnpm": ">=9"
   },
-  "scripts": {}
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "dev:storefront": "pnpm --filter storefront dev",
+    "dev:advisor": "pnpm --filter advisor dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck"
+  },
+  "devDependencies": {
+    "prettier": "^3.10",
+    "prettier-plugin-tailwindcss": "^0.8"
+  }
 }
