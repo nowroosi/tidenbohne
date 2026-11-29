@@ -61,3 +61,15 @@ Kurznotizen zu wichtigen Entscheidungen, Grundlage für die Case Study. Format: 
 - **Kontext:** Die Store API soll vor dem Bau der Storefront nachweisbar funktionieren.
 - **Entscheidung:** Integrationstests mit dem eingebauten Node-Testrunner und demselben typisierten Client, den die Storefront nutzen wird. Die Erwartungen leiten die Tests aus `products.csv` ab. Dazu kommen Unit-Tests für CSV-Validierung und Payload-Aufbau ohne laufendes Shopware.
 - **Begründung:** Kein zusätzliches Test-Framework nötig. Die Tests prüfen gleichzeitig die Client-Integration, und Katalogänderungen brechen sie nicht. Die Unit-Tests laufen in CI auch ohne Docker.
+
+## 011 – Suchkonfiguration und Synonyme im Seed
+
+- **Kontext:** Die Standard-Suche von Shopware durchsucht nur Name, Artikelnummer und Hersteller. Eine Suche nach „Schokolade“ oder „Kenia“ ergab 0 Treffer, obwohl der Katalog viele passende Produkte hat.
+- **Entscheidung:** Der Seed setzt die Suchfelder pro Sprache (`product_search_config_field`): Eigenschaften, Kategorien und Beschreibung sind durchsuchbar und gewichtet. Dazu kommt eine optionale CSV-Spalte `searchKeywords` für Synonyme (z. B. „koffeinfrei“, „Kaffeemühle“). Die Suchkonfiguration wird vor den Produkten geschrieben, damit die Keywords direkt mit ihr entstehen. ODER-Logik mit Ranking statt UND.
+- **Begründung:** Kunden suchen nach Geschmack, Herkunft und Zubereitung, nicht nach Produktnamen. Die Konfiguration im Code ist reproduzierbar statt Klickarbeit im Admin. ODER mit Ranking verzeiht natürliche Eingaben wie „Kaffee mit Schokolade“, und die besten Treffer stehen trotzdem oben. 10 Store-API-Tests sichern das Verhalten ab.
+
+## 012 – Demo-Daten per Skript entfernen
+
+- **Kontext:** Das dockware-Image enthält Demo-Produkte, -Kategorien, -Eigenschaften und einen Testkunden.
+- **Entscheidung:** Das Skript `pnpm shopware:remove-demo-data` arbeitet mit engen, expliziten Kriterien: das Artikelnummer-Präfix `SWDEMO`, die Bilder und Hersteller dieser Produkte, Kinder fremder Wurzelkategorien, fremde Eigenschaftsgruppen und benannte Einzelfälle. Standardmäßig ist es ein Trockenlauf, erst `--apply` löscht. Installationsbestandteile (Wurzelkategorie, Sales Channels, CMS-Layouts, Theme-Medien) bleiben.
+- **Begründung:** Nach einem Reset (`down -v`) ist das Ergebnis wieder reproduzierbar. Explizite Kriterien statt „alles Unbekannte löschen“ verhindern, dass später eigene, noch nicht zugeordnete Daten mitgelöscht werden. Der Trockenlauf macht sichtbar, was passiert, bevor etwas weg ist.

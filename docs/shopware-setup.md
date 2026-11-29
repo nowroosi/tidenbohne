@@ -21,7 +21,7 @@ pnpm infra:ps                 # warten, bis der Status "healthy" ist (erster Sta
 
 Der Port kommt aus `SHOPWARE_PORT` in `.env` (Standard 8090, weil 8000 und 80 oft belegt sind).
 
-> Das Image bringt Demo-Daten mit (Kategorien „Food“, „Clothing“ usw. und einen Sales Channel „Headless“). Wir lassen sie unangetastet und legen einen eigenen Sales Channel an, in dem nur der Tidenbohne-Katalog sichtbar ist.
+> Das Image bringt Demo-Daten mit (Kategorien „Food“, „Clothing“, 16 Produkte, einen Testkunden). Sie werden in Schritt 4 entfernt.
 
 ## 2. Headless-Sales-Channel anlegen
 
@@ -65,7 +65,14 @@ Das Seed-Skript schreibt über die Admin API und braucht dafür eigene Zugangsda
 
 > Lokal ist eine Administrator-Integration in Ordnung. Auf einem echten System bekommt die Integration stattdessen eine Rolle mit genau den nötigen Schreibrechten (Product, Category, Property Group, Unit, Sales Channel).
 
-## 4. Katalog importieren
+## 4. Demo-Daten entfernen und Katalog importieren
+
+```bash
+pnpm shopware:remove-demo-data              # zeigt nur an, was gelöscht würde
+pnpm shopware:remove-demo-data -- --apply   # löscht die Demo-Daten
+```
+
+Entfernt werden Demo-Produkte, ihre Bilder und Hersteller, die Demo-Kategorien und -Eigenschaften und der Testkunde `test@example.com`. Was zur Installation gehört, bleibt erhalten: die Wurzelkategorie „Catalogue #1“, die Standard-Sales-Channels, die CMS-Layouts und die Theme-Medien.
 
 ```bash
 pnpm shopware:seed

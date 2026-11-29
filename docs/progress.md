@@ -47,8 +47,11 @@
 - `pnpm shopware:test`: 13/13 grün; `pnpm check` und `pnpm test` grün
 - Daten überleben das Neuerstellen des Containers
 
+**Nachträglich ergänzt**
+
+- Vollständige Suche: Eigenschaften, Kategorien, Beschreibung und Synonyme (`searchKeywords`) sind durchsuchbar und gewichtet, inklusive Suggest. 10 neue Store-API-Tests (insgesamt 21)
+- Demo-Daten von dockware entfernt (`pnpm shopware:remove-demo-data`), Instanz enthält nur noch den Tidenbohne-Katalog (115 Produkte = 40 + 75 Varianten)
+
 **Offen**
 
-- **Suche nach Eigenschaften/Beschreibung:** Die Standard-Suchkonfiguration von Shopware durchsucht weder Eigenschaften noch Beschreibung, deshalb findet „Schokolade“ nichts. Vorschlag: Der Seed aktiviert diese Felder in der Suchkonfiguration (Admin API `product_search_config_field`), dazu ein Test.
 - Produktbilder fehlen (Storefront zeigt vorerst Platzhalter)
-- Demo-Daten von dockware sind noch in der Instanz (im eigenen Sales Channel nicht sichtbar)

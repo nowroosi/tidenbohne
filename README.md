@@ -47,6 +47,7 @@ Shopware (http://localhost:8090/admin):
 ```bash
 pnpm infra:up         # start Shopware 6.7 (dockware)
 # create the headless sales channel + integration: docs/shopware-setup.md
+pnpm shopware:remove-demo-data -- --apply   # remove dockware demo data
 pnpm shopware:seed    # import 40 products, categories and properties
 pnpm shopware:test    # Store API tests against the running instance
 ```

@@ -64,3 +64,18 @@ UTF-8, Trennzeichen Semikolon (Excel-Standard in Deutschland), eine Zeile pro Pr
 | `description`                       | ja           | Beschreibung (Klartext, wird als Absatz gespeichert)                           |
 
 Alle Werte für Kategorien und Eigenschaften müssen in `catalog.ts` definiert sein. Der Seed prüft das CSV vollständig, bevor er etwas an Shopware sendet, und listet alle Fehler mit Zeilennummer auf. Neue Eigenschaftswerte werden in `catalog.ts` ergänzt.
+
+## Suche
+
+Der Seed konfiguriert die Shopware-Suche (für Deutsch und die Systemsprache):
+
+| Feld                            | Gewichtung | Beispiel                                 |
+| ------------------------------- | ---------- | ---------------------------------------- |
+| Artikelnummer                   | 1000       | `TB-ESP-001`                             |
+| Suchbegriffe (`searchKeywords`) | 800        | „koffeinfrei“ findet alle Decaf-Produkte |
+| Name                            | 700        | „Yirgacheffe“                            |
+| Eigenschaften                   | 500        | „Schokolade“, „Kenia“, „Siebträger“      |
+| Kategorien                      | 300        | „Filterkaffee“                           |
+| Beschreibung                    | 100        | „Monsun“                                 |
+
+Alle anderen Felder sind abgeschaltet. Mehrere Begriffe werden mit ODER verknüpft und nach Relevanz sortiert: Bei „Espresso Schokolade“ stehen Produkte, die beides erfüllen, oben. Tippfehler („Schokolde“) und fehlende Umlaute („Athiopien“) toleriert Shopware von sich aus.
