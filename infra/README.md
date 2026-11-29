@@ -6,7 +6,7 @@ Local infrastructure via Docker Compose. Configuration is read from the root `.e
 | ---------- | ---------------------------- | -------------------------------- |
 | `shopware` | `dockware/shopware:6.7.16.2` | http://localhost:8090 (`/admin`) |
 
-Planned: PostgreSQL with pgvector for the advisor (phase 3).
+| `postgres` | `pgvector/pgvector:0.8.7-pg17` | `127.0.0.1:5434` (advisor database, local only) |
 
 ```bash
 pnpm infra:up     # start (first start takes a minute: Shopware is unpacked into the volume)

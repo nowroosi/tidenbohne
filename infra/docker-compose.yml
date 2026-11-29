@@ -23,6 +23,27 @@ services:
       - shopware-html:/var/www/html
     restart: unless-stopped
 
+  postgres:
+    # PostgreSQL with pgvector: product embeddings for the advisor.
+    image: pgvector/pgvector:0.8.7-pg17
+    container_name: tidenbohne-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tidenbohne}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-advisor}
+    ports:
+      # Bound to localhost only; the advisor is the only client.
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tidenbohne} -d ${POSTGRES_DB:-advisor}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
 volumes:
   shopware-db:
   shopware-html:
+  postgres-data:
