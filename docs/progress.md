@@ -4,7 +4,7 @@
 | ----- | ------------------- | ------------- |
 | 0     | Setup               | abgeschlossen |
 | 1     | Shopware            | abgeschlossen |
-| 2     | Storefront          | offen         |
+| 2     | Storefront          | in Arbeit     |
 | 3     | KI-Kaufberater      | offen         |
 | 4     | Qualität und Launch | offen         |
 
@@ -61,3 +61,21 @@
 - `docs/design-system.md` angelegt (Brand Book, alle Tokens, 33 Komponenten, Assets, offene Punkte)
 - Theme `storefront/src/app/tidenbohne.css` (Tailwind v4) und Schriften Fraunces / DM Sans über `next/font`; Platzhalter-Theme entfernt
 - Offene Punkte zum Abgleich Design System ↔ Shop: siehe Ende von `docs/design-system.md`
+
+## Backlog (bewusst verschoben, nicht vergessen)
+
+Vereinbart beim Plan für Phase 2 (2026-11-29). Vor jeder Phase prüfen, was davon dran ist.
+
+| Punkt                                                        | Stand                                                         | Wann                             |
+| ------------------------------------------------------------ | ------------------------------------------------------------- | -------------------------------- |
+| Kaufberater im Hero (`AdvisorHero`), `AdvisorLauncher`, Chat | Hero zunächst nur Überschrift + Button                        | Phase 3                          |
+| Bewertungen (`Rating`, `ReviewCard`, Abschnitt Startseite)   | ausgeblendet, bis echte Bewertungen in Shopware existieren    | offen                            |
+| Mahlgrad auf der Produktseite                                | weggelassen (wäre zweite Varianten-Dimension)                 | offen                            |
+| „Körper“ im Geschmacksprofil                                 | weggelassen, nur Säure und Röstung                            | wenn Daten da sind               |
+| Mobile Schriftgrößen als Tokens                              | Design System nennt sie nur im Text; bis dahin Desktop-Größen | sobald im Design System ergänzt  |
+| Merkliste, Kundenkonto                                       | Icons im Header ausgeblendet                                  | offen                            |
+| Checkout                                                     | „Zur Kasse“ führt auf Hinweisseite                            | Phase 4 klären                   |
+| Newsletter                                                   | nur Oberfläche, kein Versand                                  | offen                            |
+| Über uns, Blog, Nachhaltigkeit                               | nicht in der Navigation                                       | offen                            |
+| Rechtstexte (Impressum, Datenschutz, AGB, Widerruf)          | statische Seiten mit Platzhaltertext                          | vor Launch echte Texte (Phase 4) |
+| Produktbilder und Fotos                                      | Platzhalter (`ProductImage`, `PhotoSlot`)                     | wenn Fotos da sind               |
