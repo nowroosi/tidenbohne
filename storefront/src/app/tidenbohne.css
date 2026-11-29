@@ -1,0 +1,226 @@
+/*
+ * Tidenbohne – Tailwind CSS v4 theme, taken verbatim from the design system
+ * (see docs/design-system.md, the single source of truth).
+ * Only change: --font-serif / --font-sans point to the next/font variables.
+ * Do not edit values here without updating docs/design-system.md first.
+ */
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root,
+[data-theme="light"] {
+  --background: #fbf8f3;
+  --surface: #f3ece2;
+  --surface-raised: #ffffff;
+  --border: #e8e0d5;
+  --border-strong: #8e8173;
+  --ink: #26221f;
+  --ink-muted: #6c625a;
+  --primary: #1f3a4d;
+  --primary-hover: #142a39;
+  --primary-soft: #e3ebf0;
+  --on-primary: #ffffff;
+  --coffee: #6b4430;
+  --coffee-soft: #f1e4d8;
+  --on-coffee: #ffffff;
+  --brass: #b07a1c;
+  --success: #2b6a45;
+  --success-soft: #e2eee5;
+  --warning: #875800;
+  --warning-soft: #f6ead0;
+  --danger: #a8291f;
+  --danger-soft: #f7e0dc;
+  --focus: #1f3a4d;
+  --overlay: rgba(17, 24, 30, 0.45);
+  --pack-kraft: #c9a57d;
+  --pack-shade: #a98560;
+  --pack-label: #1f3a4d;
+  --pack-paper: #fbf8f3;
+  --shadow-sm-v: 0 2px 8px rgba(38, 34, 31, 0.06);
+  --shadow-md-v: 0 16px 40px rgba(31, 58, 77, 0.14);
+}
+
+[data-theme="dark"] {
+  --background: #11181e;
+  --surface: #172129;
+  --surface-raised: #1e2a33;
+  --border: #2b3842;
+  --border-strong: #6f7f8b;
+  --ink: #f3eee7;
+  --ink-muted: #b2a99f;
+  --primary: #9cc3d9;
+  --primary-hover: #b9d6e6;
+  --primary-soft: #1d3140;
+  --on-primary: #11181e;
+  --coffee: #dcab8c;
+  --coffee-soft: #382a21;
+  --on-coffee: #11181e;
+  --brass: #e3b65c;
+  --success: #86cda0;
+  --success-soft: #1c2c22;
+  --warning: #e9bc63;
+  --warning-soft: #33280f;
+  --danger: #f2928a;
+  --danger-soft: #3a1d1a;
+  --focus: #9cc3d9;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --pack-kraft: #c9a57d;
+  --pack-shade: #a98560;
+  --pack-label: #1f3a4d;
+  --pack-paper: #fbf8f3;
+  --shadow-sm-v: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md-v: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --background: #11181e;
+    --surface: #172129;
+    --surface-raised: #1e2a33;
+    --border: #2b3842;
+    --border-strong: #6f7f8b;
+    --ink: #f3eee7;
+    --ink-muted: #b2a99f;
+    --primary: #9cc3d9;
+    --primary-hover: #b9d6e6;
+    --primary-soft: #1d3140;
+    --on-primary: #11181e;
+    --coffee: #dcab8c;
+    --coffee-soft: #382a21;
+    --on-coffee: #11181e;
+    --brass: #e3b65c;
+    --success: #86cda0;
+    --success-soft: #1c2c22;
+    --warning: #e9bc63;
+    --warning-soft: #33280f;
+    --danger: #f2928a;
+    --danger-soft: #3a1d1a;
+    --focus: #9cc3d9;
+    --overlay: rgba(0, 0, 0, 0.6);
+    --pack-kraft: #c9a57d;
+    --pack-shade: #a98560;
+    --pack-label: #1f3a4d;
+    --pack-paper: #fbf8f3;
+    --shadow-sm-v: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-md-v: 0 16px 40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-coffee: var(--coffee);
+  --color-coffee-soft: var(--coffee-soft);
+  --color-on-coffee: var(--on-coffee);
+  --color-brass: var(--brass);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-focus: var(--focus);
+  --color-overlay: var(--overlay);
+  --color-pack-kraft: var(--pack-kraft);
+  --color-pack-shade: var(--pack-shade);
+  --color-pack-label: var(--pack-label);
+  --color-pack-paper: var(--pack-paper);
+
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display: 64px;
+  --text-display--line-height: 68px;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: 48px;
+  --text-h1--line-height: 54px;
+  --text-h1--font-weight: 600;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: 36px;
+  --text-h2--line-height: 42px;
+  --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: 24px;
+  --text-h3--line-height: 30px;
+  --text-h3--font-weight: 600;
+  --text-h4: 19px;
+  --text-h4--line-height: 26px;
+  --text-h4--font-weight: 600;
+  --text-eyebrow: 13px;
+  --text-eyebrow--line-height: 18px;
+  --text-eyebrow--font-weight: 600;
+  --text-eyebrow--letter-spacing: 0.12em;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 400;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-label: 15px;
+  --text-label--line-height: 20px;
+  --text-label--font-weight: 600;
+  --text-price: 18px;
+  --text-price--line-height: 24px;
+  --text-price--font-weight: 700;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 500;
+
+  --spacing: 4px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --shadow-sm: var(--shadow-sm-v);
+  --shadow-md: var(--shadow-md-v);
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  --container-max: 1280px;
+}
+
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--focus);
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
