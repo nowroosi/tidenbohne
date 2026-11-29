@@ -1,5 +1,7 @@
 import {
+  BADGES,
   CATEGORY_TREE,
+  CUSTOM_FIELDS,
   flattenCategories,
   PROPERTY_GROUPS,
   SEARCH_FIELDS,
@@ -100,6 +102,28 @@ function buildPropertyGroups(context: SeedContext) {
   }));
 }
 
+function buildTags() {
+  return BADGES.map((name) => ({ id: ids.tag(name), name }));
+}
+
+function buildCustomFieldSet() {
+  const label = (text: string) => Object.fromEntries(["en-GB", "de-DE"].map((l) => [l, text]));
+  return {
+    id: ids.customFieldSet(CUSTOM_FIELDS.set),
+    name: CUSTOM_FIELDS.set,
+    config: { label: label("Tidenbohne Storefront") },
+    relations: [{ id: ids.customFieldSet(`${CUSTOM_FIELDS.set}:product`), entityName: "product" }],
+    customFields: [
+      {
+        id: ids.customField(CUSTOM_FIELDS.slug),
+        name: CUSTOM_FIELDS.slug,
+        type: "text",
+        config: { label: label("URL-Slug"), customFieldPosition: 1 },
+      },
+    ],
+  };
+}
+
 function buildSearchConfigFields(context: SeedContext) {
   return context.searchConfigFields.map(({ id, field }) => {
     const wanted = SEARCH_FIELDS.find((f) => f.field === field);
@@ -128,6 +152,8 @@ function buildProduct(context: SeedContext, row: ProductRow) {
       description: `<p>${escapeHtml(row.description)}</p>`,
     }),
     customSearchKeywords: row.searchKeywords,
+    customFields: { [CUSTOM_FIELDS.slug]: row.slug },
+    tags: row.badges.map((badge) => ({ id: ids.tag(badge) })),
     categories: row.categoryKeys.map((key) => ({ id: ids.category(key) })),
     properties: Object.entries(row.properties).flatMap(([groupKey, options]) =>
       options.map((option) => ({ id: ids.propertyOption(groupKey, option) })),
@@ -190,6 +216,13 @@ export function buildSyncOperations(context: SeedContext, rows: ProductRow[]): S
       entity: "product_search_config_field",
       payload: buildSearchConfigFields(context),
     },
+    { key: "tags", action: "upsert", entity: "tag", payload: buildTags() },
+    {
+      key: "custom-fields",
+      action: "upsert",
+      entity: "custom_field_set",
+      payload: [buildCustomFieldSet()],
+    },
     {
       key: "property-groups",
       action: "upsert",
@@ -202,6 +235,13 @@ export function buildSyncOperations(context: SeedContext, rows: ProductRow[]): S
       key: "clear-product-properties",
       action: "delete",
       entity: "product_property",
+      payload: [],
+      criteria: byParent,
+    },
+    {
+      key: "clear-product-tags",
+      action: "delete",
+      entity: "product_tag",
       payload: [],
       criteria: byParent,
     },

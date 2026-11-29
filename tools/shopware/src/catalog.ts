@@ -156,3 +156,31 @@ export const SEARCH_FIELDS: ReadonlyArray<{
   { field: "categories.name", searchable: true, tokenize: true, ranking: 300 },
   { field: "description", searchable: true, tokenize: true, ranking: 100 },
 ];
+
+/** Product badges ("Neu", "Bestseller"), stored as Shopware tags. */
+export const BADGES = ["Neu", "Bestseller"] as const;
+export type Badge = (typeof BADGES)[number];
+
+/**
+ * Custom field set for storefront data. `tidenbohne_slug` holds the URL slug
+ * (/produkt/<slug>), so the storefront resolves a product by URL with one
+ * filtered request instead of loading the whole catalog.
+ */
+export const CUSTOM_FIELDS = {
+  set: "tidenbohne",
+  slug: "tidenbohne_slug",
+} as const;
+
+/** URL slug: lowercase ASCII, German umlauts transliterated, words joined by "-". */
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replaceAll("ä", "ae")
+    .replaceAll("ö", "oe")
+    .replaceAll("ü", "ue")
+    .replaceAll("ß", "ss")
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}

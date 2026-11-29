@@ -120,6 +120,15 @@ describe("buildSyncOperations", () => {
     );
   });
 
+  it("stores badges as tags and the URL slug as custom field", () => {
+    const coffee = product("TB-ESP-001");
+    assert.deepEqual(coffee.tags, [{ id: ids.tag("Bestseller") }]);
+    assert.deepEqual(coffee.customFields, { tidenbohne_slug: "speicherstadt-espresso" });
+    const order = operations.map((op) => op.key);
+    assert.ok(order.indexOf("clear-product-tags") < order.indexOf("products"));
+    assert.ok(order.indexOf("tags") < order.indexOf("products"));
+  });
+
   it("passes search keywords from the CSV to the product", () => {
     assert.ok(product("TB-DEC-001").customSearchKeywords.includes("koffeinfrei"));
   });

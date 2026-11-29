@@ -1,9 +1,12 @@
 import { parse } from "csv-parse/sync";
 import {
+  BADGES,
   flattenCategories,
+  slugify,
   PROPERTY_GROUPS,
   TAX_RATE_BY_TYPE,
   WEIGHT_VARIANTS,
+  type Badge,
   type PropertyGroupKey,
   type ProductType,
 } from "./catalog.js";
@@ -28,6 +31,10 @@ export interface ProductRow {
   stock: number;
   /** Additional search terms (synonyms), e.g. "koffeinfrei" for decaf coffee. */
   searchKeywords: string[];
+  /** Badges shown on the product card ("Neu", "Bestseller"). */
+  badges: Badge[];
+  /** URL slug derived from the name, unique across the catalog. */
+  slug: string;
 }
 
 export const CSV_COLUMNS = [
@@ -47,6 +54,7 @@ export const CSV_COLUMNS = [
   "stock",
   "description",
   "searchKeywords",
+  "badges",
 ] as const;
 
 type RawRow = Record<(typeof CSV_COLUMNS)[number], string>;
@@ -82,6 +90,7 @@ export function parseProductsCsv(content: string): ProductRow[] {
 
   const categoryKeyByName = new Map(flattenCategories().map((c) => [c.name, c.key]));
   const seenNumbers = new Set<string>();
+  const seenSlugs = new Set<string>();
 
   const rows = records.map((raw, index): ProductRow => {
     const line = index + 2; // header is line 1
@@ -92,6 +101,14 @@ export function parseProductsCsv(content: string): ProductRow[] {
     if (seenNumbers.has(raw.productNumber)) at("duplicate productNumber");
     seenNumbers.add(raw.productNumber);
     if (!raw.name) at("name is required");
+    const slug = slugify(raw.name);
+    if (seenSlugs.has(slug)) at(`name gives a duplicate URL slug "${slug}"`);
+    seenSlugs.add(slug);
+
+    const badges = splitList(raw.badges) as Badge[];
+    for (const badge of badges) {
+      if (!BADGES.includes(badge)) at(`unknown badge "${badge}"`);
+    }
     if (!raw.description) at("description is required");
 
     const type = raw.type as ProductType;
@@ -149,6 +166,8 @@ export function parseProductsCsv(content: string): ProductRow[] {
       prices,
       stock,
       searchKeywords: splitList(raw.searchKeywords),
+      badges,
+      slug,
     };
   });
 

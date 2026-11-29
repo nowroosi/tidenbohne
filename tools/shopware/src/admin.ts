@@ -42,15 +42,22 @@ export async function sync(client: AdminClient, operations: SyncOperation[]): Pr
  * the queue through the same endpoint the admin's browser worker uses, so the
  * data is complete when a script returns.
  */
-export async function drainMessageQueue(client: AdminClient, maxRounds = 50): Promise<number> {
+export async function drainMessageQueue(client: AdminClient, maxRounds = 120): Promise<number> {
   let total = 0;
   for (let round = 0; round < maxRounds; round++) {
-    const { data } = await client.invoke("consumeMessages post /_action/message-queue/consume", {
-      body: { receiver: "async" },
-    });
-    const handled = data.handledMessages ?? 0;
-    if (handled === 0) return total;
-    total += handled;
+    try {
+      const { data } = await client.invoke("consumeMessages post /_action/message-queue/consume", {
+        body: { receiver: "async" },
+      });
+      const handled = data.handledMessages ?? 0;
+      if (handled === 0) return total;
+      total += handled;
+    } catch (error) {
+      // 409: the container's cron worker is consuming right now (queue locked).
+      // It processes the same messages, so wait briefly and try again.
+      if (!(error instanceof ApiClientError) || error.status !== 409) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
   }
   throw new Error(`Message queue not empty after ${maxRounds} rounds; is a message failing?`);
 }
