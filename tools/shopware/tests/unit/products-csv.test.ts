@@ -22,18 +22,19 @@ describe("parseProductsCsv", () => {
   it("maps a coffee row with weight prices and multi-value properties", () => {
     const [row] = parseProductsCsv(
       csv(
-        "TB-T-1;coffee;Test;Espresso|Entkoffeiniert;dunkel;niedrig;Siebträger|Vollautomat;Blend;Nuss;9,90;18.50;34.90;;5;Text",
+        "TB-T-1;coffee;Test;Espresso|Entkoffeiniert;dunkel;niedrig;Siebträger|Vollautomat;Blend;Nuss;9,90;18.50;34.90;;5;Text;koffeinfrei|Decaf",
       ),
     );
 
     assert.deepEqual(row?.categoryKeys, ["espresso", "decaf"]);
     assert.deepEqual(row?.properties.brewing, ["Siebträger", "Vollautomat"]);
     assert.deepEqual(row?.prices.byWeight, { "250": 9.9, "500": 18.5, "1000": 34.9 });
+    assert.deepEqual(row?.searchKeywords, ["koffeinfrei", "Decaf"]);
   });
 
   it("parses quoted fields containing the delimiter", () => {
     const [row] = parseProductsCsv(
-      csv('TB-T-1;accessory;Test;Mühlen;;;;;;;;;10;1;"Mit Semikolon; und ""Zitat"""'),
+      csv('TB-T-1;accessory;Test;Mühlen;;;;;;;;;10;1;"Mit Semikolon; und ""Zitat""";'),
     );
     assert.equal(row?.description, 'Mit Semikolon; und "Zitat"');
   });
@@ -43,8 +44,8 @@ describe("parseProductsCsv", () => {
       () =>
         parseProductsCsv(
           csv(
-            "TB-T-1;coffee;Test;Espresso;extra-dunkel;niedrig;;Mars;;9.90;;34.90;;5;Text",
-            "TB-T-1;gift;Test;Unbekannt;;;;;;;;;;-1;Text",
+            "TB-T-1;coffee;Test;Espresso;extra-dunkel;niedrig;;Mars;;9.90;;34.90;;5;Text;",
+            "TB-T-1;gift;Test;Unbekannt;;;;;;;;;;-1;Text;",
           ),
         ),
       (error: unknown) => {

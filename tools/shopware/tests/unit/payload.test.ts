@@ -11,6 +11,11 @@ const context: SeedContext = {
   currencyId: "eur",
   taxIdByRate: { 7: "tax-7", 19: "tax-19" },
   languageIds: ["lang-system", "lang-de"],
+  searchConfigFields: [
+    { id: "sf-de-name", field: "name" },
+    { id: "sf-de-properties", field: "properties.name" },
+    { id: "sf-de-ean", field: "ean" },
+  ],
 };
 
 const rows = parseProductsCsv(
@@ -94,6 +99,29 @@ describe("buildSyncOperations", () => {
       for (const property of p.properties) assert.ok(optionIds.has(property.id), p.productNumber);
       for (const category of p.categories) assert.ok(categoryIds.has(category.id), p.productNumber);
     }
+  });
+
+  it("enables search on properties and switches off unlisted fields", () => {
+    const order = operations.map((op) => op.key);
+    assert.ok(order.indexOf("search-config") < order.indexOf("products"));
+    const fields = byKey("search-config").payload as Payload[];
+    assert.deepEqual(
+      fields.find((f) => f.id === "sf-de-properties"),
+      {
+        id: "sf-de-properties",
+        searchable: true,
+        tokenize: true,
+        ranking: 500,
+      },
+    );
+    assert.deepEqual(
+      fields.find((f) => f.id === "sf-de-ean"),
+      { id: "sf-de-ean", searchable: false },
+    );
+  });
+
+  it("passes search keywords from the CSV to the product", () => {
+    assert.ok(product("TB-DEC-001").customSearchKeywords.includes("koffeinfrei"));
   });
 
   it("makes every product visible in the headless sales channel and sets its navigation root", () => {

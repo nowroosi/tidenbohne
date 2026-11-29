@@ -2,6 +2,7 @@ import {
   CATEGORY_TREE,
   flattenCategories,
   PROPERTY_GROUPS,
+  SEARCH_FIELDS,
   TAX_RATE_BY_TYPE,
   WEIGHT_VARIANTS,
 } from "./catalog.js";
@@ -19,6 +20,11 @@ export interface SeedContext {
    * (a translation for it is mandatory) and German, which the sales channel uses.
    */
   languageIds: string[];
+  /**
+   * Existing search config fields of the languages above (Shopware creates them
+   * on installation; we only update them). One entry per language and field.
+   */
+  searchConfigFields: { id: string; field: string }[];
 }
 
 export interface SyncOperation {
@@ -94,6 +100,16 @@ function buildPropertyGroups(context: SeedContext) {
   }));
 }
 
+function buildSearchConfigFields(context: SeedContext) {
+  return context.searchConfigFields.map(({ id, field }) => {
+    const wanted = SEARCH_FIELDS.find((f) => f.field === field);
+    // Fields not listed in SEARCH_FIELDS are switched off to keep results precise.
+    return wanted
+      ? { id, searchable: wanted.searchable, tokenize: wanted.tokenize, ranking: wanted.ranking }
+      : { id, searchable: false };
+  });
+}
+
 function buildProduct(context: SeedContext, row: ProductRow) {
   const taxRate = TAX_RATE_BY_TYPE[row.type];
   const taxId = context.taxIdByRate[taxRate];
@@ -111,6 +127,7 @@ function buildProduct(context: SeedContext, row: ProductRow) {
       name: row.name,
       description: `<p>${escapeHtml(row.description)}</p>`,
     }),
+    customSearchKeywords: row.searchKeywords,
     categories: row.categoryKeys.map((key) => ({ id: ids.category(key) })),
     properties: Object.entries(row.properties).flatMap(([groupKey, options]) =>
       options.map((option) => ({ id: ids.propertyOption(groupKey, option) })),
@@ -166,6 +183,13 @@ export function buildSyncOperations(context: SeedContext, rows: ProductRow[]): S
   return [
     { key: "unit", action: "upsert", entity: "unit", payload: [buildUnit(context)] },
     { key: "categories", action: "upsert", entity: "category", payload: buildCategories(context) },
+    // Before the products, so their search keywords are built with this configuration.
+    {
+      key: "search-config",
+      action: "upsert",
+      entity: "product_search_config_field",
+      payload: buildSearchConfigFields(context),
+    },
     {
       key: "property-groups",
       action: "upsert",

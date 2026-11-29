@@ -26,6 +26,8 @@ export interface ProductRow {
     byWeight?: Record<(typeof WEIGHT_VARIANTS)[number]["suffix"], number>;
   };
   stock: number;
+  /** Additional search terms (synonyms), e.g. "koffeinfrei" for decaf coffee. */
+  searchKeywords: string[];
 }
 
 export const CSV_COLUMNS = [
@@ -44,6 +46,7 @@ export const CSV_COLUMNS = [
   "price",
   "stock",
   "description",
+  "searchKeywords",
 ] as const;
 
 type RawRow = Record<(typeof CSV_COLUMNS)[number], string>;
@@ -145,6 +148,7 @@ export function parseProductsCsv(content: string): ProductRow[] {
       properties,
       prices,
       stock,
+      searchKeywords: splitList(raw.searchKeywords),
     };
   });
 

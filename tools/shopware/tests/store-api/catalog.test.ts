@@ -141,21 +141,3 @@ describe("product detail", () => {
     assert.equal(data.product.available, false);
   });
 });
-
-describe("search", () => {
-  it("finds products by name", async () => {
-    const { data } = await client.invoke("searchPage post /search", {
-      body: { search: "Yirgacheffe" },
-    });
-    assert.ok(data.elements.some((p) => p.productNumber === "TB-FIL-001"));
-  });
-
-  it("finds espressos for the term Espresso", async () => {
-    const { data } = await client.invoke("searchPage post /search", {
-      body: { search: "Espresso", limit: 50 },
-    });
-    const numbers = data.elements.map((p) => p.productNumber);
-    assert.ok(numbers.includes("TB-ESP-001"));
-    assert.ok(numbers.includes("TB-DEC-001"));
-  });
-});

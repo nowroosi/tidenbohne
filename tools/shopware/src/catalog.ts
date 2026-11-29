@@ -136,3 +136,23 @@ export function flattenCategories(
     ...(node.children ?? []).flatMap((child) => flattenCategories(child, node.key)),
   ];
 }
+
+/**
+ * Storefront search configuration (Shopware "Search" settings, per language).
+ * Shopware's default only searches name, product number and manufacturer, so a
+ * search for a flavor ("Schokolade") or an origin ("Kenia") found nothing.
+ * Higher ranking = stronger influence on the result order.
+ */
+export const SEARCH_FIELDS: ReadonlyArray<{
+  field: string;
+  searchable: boolean;
+  tokenize: boolean;
+  ranking: number;
+}> = [
+  { field: "productNumber", searchable: true, tokenize: false, ranking: 1000 },
+  { field: "customSearchKeywords", searchable: true, tokenize: true, ranking: 800 },
+  { field: "name", searchable: true, tokenize: true, ranking: 700 },
+  { field: "properties.name", searchable: true, tokenize: true, ranking: 500 },
+  { field: "categories.name", searchable: true, tokenize: true, ranking: 300 },
+  { field: "description", searchable: true, tokenize: true, ranking: 100 },
+];
