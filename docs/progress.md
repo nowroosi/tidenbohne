@@ -3,7 +3,7 @@
 | Phase | Thema               | Status        |
 | ----- | ------------------- | ------------- |
 | 0     | Setup               | abgeschlossen |
-| 1     | Shopware            | offen         |
+| 1     | Shopware            | in Arbeit     |
 | 2     | Storefront          | offen         |
 | 3     | KI-Kaufberater      | offen         |
 | 4     | Qualität und Launch | offen         |
@@ -17,7 +17,7 @@
 - Advisor: TypeScript-Service (ESM) mit `GET /health`, Konfiguration über Env
 - ESLint (Flat Config) und Prettier (inkl. Tailwind-Klassensortierung), Root-Skripte `dev`, `build`, `lint`, `typecheck`, `format`, `check`
 - `.env.example` (Root) und `storefront/.env.example`, `.gitignore`, `.editorconfig`, `.nvmrc`
-- `CLAUDE.md`, `README.md`, `LICENSE` (All rights reserved), `docs/design-system.md` (Platzhalter), `docs/decisions.md` (001–005)
+- Projektregeln für die Entwicklung, `README.md`, `LICENSE` (All rights reserved), `docs/design-system.md` (Platzhalter), `docs/decisions.md` (001–005)
 
 **Geprüft**
 

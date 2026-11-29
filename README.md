@@ -20,12 +20,13 @@ Headless e-commerce demo for **Tidenbohne**, a fictional coffee roastery from Ha
                                         └──────────────────┘
 ```
 
-| Package       | Description                                                                 |
-| ------------- | --------------------------------------------------------------------------- |
-| `storefront/` | Next.js (App Router, TypeScript, Tailwind CSS), Shopware Store API client   |
-| `advisor/`    | Node.js/TypeScript service: product sync, embeddings, retrieval, LLM answer |
-| `infra/`      | Docker Compose for Shopware and PostgreSQL/pgvector                         |
-| `docs/`       | Design system, progress, architecture decisions                             |
+| Package           | Description                                                                 |
+| ----------------- | --------------------------------------------------------------------------- |
+| `storefront/`     | Next.js (App Router, TypeScript, Tailwind CSS), Shopware Store API client   |
+| `advisor/`        | Node.js/TypeScript service: product sync, embeddings, retrieval, LLM answer |
+| `infra/`          | Docker Compose for Shopware and PostgreSQL/pgvector                         |
+| `tools/shopware/` | Catalog seed (Admin Sync API) and Store API tests                           |
+| `docs/`           | Design system, progress, architecture decisions                             |
 
 ## Getting started
 
@@ -41,7 +42,14 @@ pnpm dev
 - Storefront: http://localhost:3000
 - Advisor health check: http://localhost:4000/health
 
-Shopware setup follows in phase 1 (see `infra/README.md`).
+Shopware (http://localhost:8090/admin):
+
+```bash
+pnpm infra:up         # start Shopware 6.7 (dockware)
+# create the headless sales channel + integration: docs/shopware-setup.md
+pnpm shopware:seed    # import 40 products, categories and properties
+pnpm shopware:test    # Store API tests against the running instance
+```
 
 ## Scripts
 
@@ -56,6 +64,8 @@ Shopware setup follows in phase 1 (see `infra/README.md`).
 
 ## Documentation
 
+- [Shopware setup](docs/shopware-setup.md)
+- [Catalog](docs/catalog.md)
 - [Design system](docs/design-system.md)
 - [Architecture decisions](docs/decisions.md)
 - [Progress](docs/progress.md)
