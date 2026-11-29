@@ -7,6 +7,7 @@ import type {
   CategoryNode,
   Price,
   ProductDetail,
+  ProductKind,
   ProductSummary,
   ProductVariant,
   PropertyKey,
@@ -72,6 +73,9 @@ export function mapProductSummary(product: ShopwareProduct): ProductSummary {
   const tagNames = (product.tags ?? []).map((tag) => tag.name);
   return {
     id: product.id,
+    cartItemId: product.calculatedCheapestPrice?.variantId ?? product.id,
+    // Coffee is the only kind with weight variants; tasting sets carry taste properties.
+    kind: hasVariants ? "coffee" : properties.roastLevel ? "bundle" : "accessory",
     productNumber: product.productNumber,
     slug: String(
       translatedCustomFields(product)[SLUG_FIELD] ??

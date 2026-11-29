@@ -23,8 +23,14 @@ export interface TasteProfile {
   roast?: number;
 }
 
+/** coffee = weight variants, bundle = tasting set, accessory = equipment. */
+export type ProductKind = "coffee" | "bundle" | "accessory";
+
 export interface ProductSummary {
   id: string;
+  /** What "In den Warenkorb" on a card adds: the cheapest (250 g) variant or the product itself. */
+  cartItemId: string;
+  kind: ProductKind;
   productNumber: string;
   slug: string;
   name: string;

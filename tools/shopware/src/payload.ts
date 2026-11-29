@@ -2,6 +2,7 @@ import {
   BADGES,
   CATEGORY_TREE,
   CUSTOM_FIELDS,
+  SHIPPING,
   flattenCategories,
   PROPERTY_GROUPS,
   SEARCH_FIELDS,
@@ -14,6 +15,8 @@ import type { ProductRow } from "./products-csv.js";
 /** Values that differ per Shopware instance and are looked up before building the payload. */
 export interface SeedContext {
   salesChannelId: string;
+  /** Default shipping method of the sales channel; its prices are set by the seed. */
+  shippingMethodId: string;
   currencyId: string;
   /** Tax IDs keyed by rate (7, 19). */
   taxIdByRate: Record<number, string>;
@@ -100,6 +103,38 @@ function buildPropertyGroups(context: SeedContext) {
       translations: translations(context, { name: option, position: index + 1 }),
     })),
   }));
+}
+
+// calculation 2 = by cart value (1 = quantity, 3 = weight, 4 = volume).
+const CALCULATION_BY_PRICE = 2;
+
+function buildShippingPrices(context: SeedContext) {
+  const price = (gross: number) => [
+    {
+      currencyId: context.currencyId,
+      gross,
+      net: gross / (1 + SHIPPING.taxRate / 100),
+      linked: false,
+    },
+  ];
+  return [
+    {
+      id: ids.shippingPrice(context.shippingMethodId, "below-free"),
+      shippingMethodId: context.shippingMethodId,
+      calculation: CALCULATION_BY_PRICE,
+      quantityStart: 0,
+      quantityEnd: SHIPPING.freeFrom - 0.01,
+      currencyPrice: price(SHIPPING.cost),
+    },
+    {
+      id: ids.shippingPrice(context.shippingMethodId, "free"),
+      shippingMethodId: context.shippingMethodId,
+      calculation: CALCULATION_BY_PRICE,
+      quantityStart: SHIPPING.freeFrom,
+      quantityEnd: null,
+      currencyPrice: price(0),
+    },
+  ];
 }
 
 function buildTags() {
@@ -257,6 +292,20 @@ export function buildSyncOperations(context: SeedContext, rows: ProductRow[]): S
       action: "upsert",
       entity: "product",
       payload: rows.map((row) => buildProduct(context, row)),
+    },
+    // Replace the shipping method's price rows (installation default: always 0 €).
+    {
+      key: "clear-shipping-prices",
+      action: "delete",
+      entity: "shipping_method_price",
+      payload: [],
+      criteria: [{ type: "equalsAny", field: "shippingMethodId", value: context.shippingMethodId }],
+    },
+    {
+      key: "shipping-prices",
+      action: "upsert",
+      entity: "shipping_method_price",
+      payload: buildShippingPrices(context),
     },
     {
       key: "sales-channel",

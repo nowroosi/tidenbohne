@@ -184,3 +184,14 @@ export function slugify(text: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
+
+/**
+ * Shipping costs of the sales channel's shipping method, calculated by cart
+ * value: 4,90 € below 39 €, free from 39 € (must match SHOP.freeShippingFrom in
+ * the storefront, which shows the "free shipping from" progress).
+ */
+export const SHIPPING = {
+  cost: 4.9,
+  freeFrom: 39,
+  taxRate: 19,
+} as const;

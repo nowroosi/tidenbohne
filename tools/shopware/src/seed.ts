@@ -69,6 +69,7 @@ async function lookupContext(client: AdminClient, accessKey: string): Promise<Se
 
   return {
     salesChannelId: salesChannel.id,
+    shippingMethodId: salesChannel.shippingMethodId,
     currencyId: DEFAULT_CURRENCY_ID,
     taxIdByRate,
     languageIds,

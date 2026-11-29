@@ -44,6 +44,27 @@ describe("cart", () => {
     assert.ok(Object.keys(data.errors ?? {}).length > 0, "cart reports an error");
   });
 
+  it("charges 4,90 € shipping below 39 € and nothing from 39 €", async () => {
+    const client = createStoreClient();
+    const id = ids.product("TB-ESP-001-250"); // 9,90 €
+    const add = (quantity: number) =>
+      client.invoke("addLineItem post /checkout/cart/line-item", {
+        body: { items: [{ id, referencedId: id, type: "product", quantity }] },
+      });
+    const shipping = (cart: { deliveries?: { shippingCosts?: { totalPrice?: number } }[] }) =>
+      cart.deliveries?.[0]?.shippingCosts?.totalPrice;
+
+    const small = await add(1);
+    assert.equal(shipping(small.data), 4.9);
+    assert.equal(small.data.price.totalPrice, 9.9 + 4.9);
+
+    const updated = await client.invoke("updateLineItem patch /checkout/cart/line-item", {
+      body: { items: [{ id, quantity: 4 }] }, // 39,60 €
+    });
+    assert.equal(shipping(updated.data), 0);
+    assert.equal(updated.data.price.totalPrice, 39.6);
+  });
+
   it("keeps carts of different sessions separate", async () => {
     const first = createStoreClient();
     const second = createStoreClient();

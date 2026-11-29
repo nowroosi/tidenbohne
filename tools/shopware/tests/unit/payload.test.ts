@@ -8,6 +8,7 @@ import { parseProductsCsv } from "../../src/products-csv.js";
 
 const context: SeedContext = {
   salesChannelId: "sales-channel",
+  shippingMethodId: "shipping-method",
   currencyId: "eur",
   taxIdByRate: { 7: "tax-7", 19: "tax-19" },
   languageIds: ["lang-system", "lang-de"],
@@ -135,6 +136,19 @@ describe("buildSyncOperations", () => {
         ["dunkel", 3],
       ],
     );
+  });
+
+  it("sets shipping costs by cart value: 4,90 € below 39 €, free from 39 €", () => {
+    const prices = byKey("shipping-prices").payload as Payload[];
+    assert.deepEqual(
+      prices.map((p) => [p.calculation, p.quantityStart, p.quantityEnd, p.currencyPrice[0].gross]),
+      [
+        [2, 0, 38.99, 4.9],
+        [2, 39, null, 0],
+      ],
+    );
+    const order = operations.map((op) => op.key);
+    assert.ok(order.indexOf("clear-shipping-prices") < order.indexOf("shipping-prices"));
   });
 
   it("stores badges as tags and the URL slug as custom field", () => {

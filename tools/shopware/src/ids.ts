@@ -21,6 +21,8 @@ export const ids = {
     stableId("visibility", `${productNumber}:${salesChannelId}`),
   unit: (shortCode: string) => stableId("unit", shortCode),
   tag: (name: string) => stableId("tag", name),
+  shippingPrice: (shippingMethodId: string, key: string) =>
+    stableId("shipping-price", `${shippingMethodId}:${key}`),
   customFieldSet: (name: string) => stableId("custom-field-set", name),
   customField: (name: string) => stableId("custom-field", name),
 };

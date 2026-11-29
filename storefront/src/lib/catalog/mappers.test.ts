@@ -28,6 +28,8 @@ describe("mapProductSummary", () => {
     assert.equal(product.name, "Speicherstadt Espresso");
     assert.equal(product.slug, "speicherstadt-espresso");
     assert.equal(product.hasVariants, true);
+    assert.equal(product.kind, "coffee");
+    assert.equal(product.cartItemId, fixture.coffeeVariants.find((v) => v.productNumber === "TB-ESP-001-250")?.id);
     assert.deepEqual(product.badges, ["Bestseller"]);
     assert.deepEqual(product.flavor.sort(), ["Nuss", "Schokolade"]);
     assert.equal(product.roastLevel, "dunkel");
@@ -42,6 +44,8 @@ describe("mapProductSummary", () => {
   it("maps an accessory without unit price", () => {
     const product = mapProductSummary(fixture.accessory);
     assert.equal(product.hasVariants, false);
+    assert.equal(product.kind, "accessory");
+    assert.equal(product.cartItemId, fixture.accessory.id);
     assert.deepEqual(product.price, { amount: 69 });
     assert.deepEqual(product.badges, []);
     assert.equal(product.available, true);
