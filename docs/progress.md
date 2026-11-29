@@ -4,7 +4,7 @@
 | ----- | ------------------- | ------------- |
 | 0     | Setup               | abgeschlossen |
 | 1     | Shopware            | abgeschlossen |
-| 2     | Storefront          | in Arbeit     |
+| 2     | Storefront          | abgeschlossen |
 | 3     | KI-Kaufberater      | offen         |
 | 4     | Qualität und Launch | offen         |
 
@@ -61,6 +61,24 @@
 - `docs/design-system.md` angelegt (Brand Book, alle Tokens, 33 Komponenten, Assets, offene Punkte)
 - Theme `storefront/src/app/tidenbohne.css` (Tailwind v4) und Schriften Fraunces / DM Sans über `next/font`; Platzhalter-Theme entfernt
 - Offene Punkte zum Abgleich Design System ↔ Shop: siehe Ende von `docs/design-system.md`
+
+## Phase 2 – Storefront (abgeschlossen 2026-11-29)
+
+**Gebaut**
+
+- Datenlayer: Server-Client für die Store API, eigene Domänentypen, Mapper (getestet gegen echte API-Antworten), Caching mit `"use cache"`
+- Design-System-Komponenten in Tailwind: Icon, Logo, Button, Badge, Skeleton, Toast, Reveal, PhotoSlot, ProductImage, Marquee, BenefitList, QuantityStepper, WeightSelector, TasteProfile, FilterChip, SortSelect, ProductCard, CartDrawer u. a.
+- Seiten: Startseite, Kategorien (Filter, Sortierung, Paginierung, mobiles Filter-Panel), Produktseite (Gewicht, Menge, Geschmacksprofil, „Passt gut zu“), Suche (Live-Vorschläge per Tastatur, Ergebnisseite), Warenkorb als Drawer, Service- und Rechtsseiten (Platzhalter), 404 und Fehlerseite
+- Shopware-Seed erweitert: Badges (Tags), URL-Slugs (Zusatzfeld), Versandkosten 4,90 € unter 39 €, korrekte Sortierung der Eigenschaften
+
+**Geprüft (Production-Build, `next start`)**
+
+- Build grün, 64 Seiten vorgerendert (Partial Prerender), vorgerenderte Seiten ca. 20 ms
+- Im echten Browser (headless Chrome) durchgespielt: Warenkorb (Hinzufügen, Toast, Menge, Versand 4,90 € → kostenlos ab 39 €, Neuladen behält Warenkorb, Entfernen, Escape), Produktseite (Gewicht per Klick und Pfeiltaste, Menge), Filter und Zurücksetzen, Sortierung, Live-Suche mit Tastatur, mobiles Menü und Filter-Panel; keine Konsolenfehler
+- Hell und Dunkel, Desktop (1280 px) und mobil (390 px, ohne horizontalen Überlauf)
+- 15 Storefront-Unit-Tests, 19 Seed-Unit-Tests, 26 Store-API-Tests grün; `pnpm check` grün
+
+**Offen:** siehe Backlog
 
 ## Backlog (bewusst verschoben, nicht vergessen)
 

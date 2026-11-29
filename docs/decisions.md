@@ -79,3 +79,33 @@ Kurznotizen zu wichtigen Entscheidungen, Grundlage für die Case Study. Format: 
 - **Kontext:** Das Design System liefert Tokens (Farben Hell/Dunkel, Typografie, Abstände, Radien, Schatten, Breakpoints, Maße, Bewegung), 33 Komponenten-Beschreibungen und ein fertiges Tailwind-v4-Theme.
 - **Entscheidung:** `docs/design-system.md` ist die einzige Quelle der Wahrheit. Die Token-Tabellen sind per Skript direkt aus `tokens.json` erzeugt, nicht abgetippt. Das Theme (`tidenbohne.css`) ist wörtlich übernommen, nur die Schriften zeigen auf `next/font` (Fraunces, DM Sans, selbst gehostet). Dark Mode über `data-theme` mit Fallback auf `prefers-color-scheme`.
 - **Begründung:** Gleiche Token-Namen in Design und Code (`bg-primary`, `text-h2`) machen Reviews und spätere Updates einfach. Ohne Abtippen gibt es keine Übertragungsfehler. `next/font` vermeidet Layout-Shift und externe Font-Requests (DSGVO, Lighthouse). Stellen, an denen das Design System Daten voraussetzt, die der Shop nicht hat (Bewertungen, Mahlgrad, „Körper“), stehen als offene Punkte im Dokument statt stillschweigend erfunden zu werden.
+
+## 014 – Eigene Domänentypen und Mapper, getestet gegen echte API-Antworten
+
+- **Kontext:** Die generierten Typen von `@shopware/api-client` sind an einigen Stellen ungenau (z. B. fehlt `translated.customFields`, `calculatedCheapestPrice` hat einen eigenen Typ, `GenericRecord` kennt keine Booleans).
+- **Entscheidung:** UI-Komponenten kennen nur eigene Typen (`ProductSummary`, `ProductDetail`, `Cart` …). Mapper übersetzen Shopware-Entities und werden mit **echten, gespeicherten Store-API-Antworten** als Fixtures getestet. Abweichungen der generierten Typen werden an genau einer Stelle mit Kommentar gecastet.
+- **Begründung:** Die Oberfläche hängt nicht an der Shopware-API, und der Kaufberater (Phase 3) nutzt dieselben Typen. Fixtures aus echten Antworten fangen Fehler, die erfundene Testdaten nicht zeigen (z. B. fehlender Grundpreis bei 1 kg).
+
+## 015 – Warenkorb: Context-Token im httpOnly-Cookie, Server Actions, Streaming
+
+- **Kontext:** Shopware ordnet den Warenkorb über ein Context-Token zu, der Access Key soll nie in den Browser.
+- **Entscheidung:** Alle Store-API-Aufrufe laufen auf dem Server. Das Token liegt in einem `httpOnly`-, `SameSite=Lax`-Cookie. Hinzufügen, Ändern und Entfernen laufen als Server Actions mit Eingabeprüfung. Der Warenkorb wird hinter `<Suspense>` gestreamt, damit der Seitenrahmen statisch bleibt. Versandkosten (4,90 € unter 39 €) kommen aus Shopware (Seed), nicht aus der Storefront.
+- **Begründung:** Kein Geheimnis im Client, kein XSS-Zugriff auf die Sitzung. Shopware bleibt die einzige Quelle für Preise und Summen, also stimmen Anzeige und Berechnung immer überein.
+
+## 016 – Filter als GET-Formular, Facetten mit reduce-aggregations
+
+- **Kontext:** Filter sollen teilbar, indexierbar und ohne JavaScript nutzbar sein; Chips ohne Treffer werden laut Design System deaktiviert.
+- **Entscheidung:** Filter stehen in der URL (`?roestgrad=hell,mittel`) und sind ein GET-Formular aus Checkboxen in `fieldset`/`legend`, gestaltet als Chips. Verfügbarkeit: Shopware `reduce-aggregations` für Gruppen ohne Auswahl; in Gruppen mit Auswahl bleiben alle Optionen wählbar, weil eine weitere Option (ODER) nie zu 0 Treffern führt.
+- **Begründung:** Semantisch korrekte Mehrfachauswahl, funktioniert ohne JavaScript, eine Anfrage pro Seitenaufruf statt einer pro Filtergruppe.
+
+## 017 – Partial Prerendering und sofortige Navigation (Next 16)
+
+- **Kontext:** Mit Cache Components und Partial Prefetching teilen sich alle Seiten einer Route eine App-Shell.
+- **Entscheidung:** Katalogdaten werden mit `"use cache"` und dem Tag `catalog` gecacht. `params` und `searchParams` werden nur innerhalb von `<Suspense>` gelesen (Next-Empfehlung). Alle Kategorien und Produkte werden per `generateStaticParams` vorgerendert.
+- **Begründung:** Vorgerenderte Seiten antworten in ca. 20 ms, und Navigation zeigt sofort einen Platzhalter. Bekannter Kompromiss (laut Next-Doku): Unbekannte URLs liefern eine 404-Seite mit `noindex`, aber Status 200. Ein echter 404-Status per `proxy.ts` steht im Backlog (Phase 4).
+
+## 018 – Slugs als Zusatzfeld, Badges als Tags, übersetzte Positionen
+
+- **Kontext:** Sprechende URLs (`/produkt/speicherstadt-espresso`), Badges „Neu“/„Bestseller“ und die Reihenfolge der Filter brauchen Daten in Shopware.
+- **Entscheidung:** Der Seed schreibt den Slug in ein eigenes Zusatzfeld (`tidenbohne_slug`) und die Badges als Tags (CSV-Spalte `badges`). Positionen von Eigenschaften werden als übersetztes Feld geschrieben.
+- **Begründung:** Ein Produkt lässt sich mit einer gefilterten Anfrage per URL finden, statt den ganzen Katalog zu laden. Tags und Zusatzfelder kann ein Shop-Betreiber im Admin selbst pflegen. Positionen sind in Shopware 6.7 pro Sprache gespeichert; vorher sortierten die Filter alphabetisch (dunkel, hell, mittel).

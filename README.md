@@ -39,7 +39,7 @@ cp storefront/.env.example storefront/.env.local
 pnpm dev
 ```
 
-- Storefront: http://localhost:3000
+- Storefront: http://localhost:3100
 - Advisor health check: http://localhost:4000/health
 
 Shopware (http://localhost:8090/admin):
