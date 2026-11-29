@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3100",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 3100",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --import tsx --test 'src/**/*.test.ts'"
   },
   "dependencies": {
     "@shopware/api-client": "^1.8.0",
@@ -25,6 +26,7 @@
     "eslint-config-next": "16.4.6",
     "eslint-config-prettier": "^10",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23",
     "typescript": "^5"
   },
   "license": "UNLICENSED"

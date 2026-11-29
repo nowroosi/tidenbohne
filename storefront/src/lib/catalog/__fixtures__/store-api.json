@@ -1,0 +1,1929 @@
+{
+  "coffee": {
+    "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+    "translated": {
+      "metaDescription": null,
+      "name": "Speicherstadt Espresso",
+      "keywords": null,
+      "description": "<p>Unser Hausespresso aus brasilianischem Arabica und einem kleinen Anteil indischem Robusta. Kräftiger Körper, dichte Crema und Noten von Zartbitterschokolade und gerösteten Haselnüssen. Gelingt zuverlässig im Siebträger und im Vollautomaten und trägt auch viel Milch.</p>",
+      "descriptionTeaser": "Unser Hausespresso aus brasilianischem Arabica und einem kleinen Anteil indischem Robusta. Kräftiger Körper, dichte Crema und Noten von Zartbitterschokolade und gerösteten Haselnüssen. Gelingt zuverlässig im Siebträger und im Vollautomaten und trägt auch viel Milch.",
+      "metaTitle": null,
+      "packUnit": null,
+      "packUnitPlural": null,
+      "customFields": {
+        "tidenbohne_slug": "speicherstadt-espresso"
+      },
+      "ogTitle": null,
+      "ogDescription": null
+    },
+    "parentId": null,
+    "childCount": 3,
+    "taxId": "01a20e4b981b7912b12579502bc8e2e9",
+    "manufacturerId": null,
+    "unitId": null,
+    "active": true,
+    "displayGroup": null,
+    "manufacturerNumber": null,
+    "guaranteeMonths": null,
+    "guaranteeConfirmed": null,
+    "guaranteeTermsMediaId": null,
+    "guaranteeTermsMedia": null,
+    "guaranteeTermsUrl": null,
+    "ean": null,
+    "sales": 0,
+    "productNumber": "TB-ESP-001",
+    "stock": 120,
+    "availableStock": 120,
+    "available": true,
+    "type": "physical",
+    "deliveryTimeId": null,
+    "deliveryTime": null,
+    "restockTime": null,
+    "isCloseout": true,
+    "purchaseSteps": 1,
+    "maxPurchase": null,
+    "minPurchase": 1,
+    "purchaseUnit": null,
+    "referenceUnit": null,
+    "shippingFree": false,
+    "markAsTopseller": false,
+    "weight": null,
+    "width": null,
+    "height": null,
+    "length": null,
+    "releaseDate": null,
+    "optionIds": null,
+    "propertyIds": [
+      "156f2347948f709251b6df85a094daad",
+      "2e0180957d72b5af3c6702b3d6c248ae",
+      "51a428d92408edd1edaa98b768aa160b",
+      "6fa967544c16e729b6141a50fda0a9bd",
+      "7e993a77ad983507c4dc442d821b08d3",
+      "804d466848efb5148ab029c7cc689c6a",
+      "b1bd445ca6c00d34cb2428880a97e7fe",
+      "e453c141f38b3c9b52f772b4433f20db"
+    ],
+    "name": "Speicherstadt Espresso",
+    "keywords": null,
+    "description": "<p>Unser Hausespresso aus brasilianischem Arabica und einem kleinen Anteil indischem Robusta. Kräftiger Körper, dichte Crema und Noten von Zartbitterschokolade und gerösteten Haselnüssen. Gelingt zuverlässig im Siebträger und im Vollautomaten und trägt auch viel Milch.</p>",
+    "descriptionTeaser": "Unser Hausespresso aus brasilianischem Arabica und einem kleinen Anteil indischem Robusta. Kräftiger Körper, dichte Crema und Noten von Zartbitterschokolade und gerösteten Haselnüssen. Gelingt zuverlässig im Siebträger und im Vollautomaten und trägt auch viel Milch.",
+    "metaDescription": null,
+    "metaTitle": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "packUnit": null,
+    "packUnitPlural": null,
+    "tax": {
+      "translated": [],
+      "taxRate": 7,
+      "name": "Reduced rate",
+      "position": 2,
+      "customFields": null,
+      "id": "01a20e4b981b7912b12579502bc8e2e9"
+    },
+    "manufacturer": null,
+    "unit": null,
+    "cover": null,
+    "parent": null,
+    "children": null,
+    "media": null,
+    "cmsPageId": "7a6d253a67204037966f42b0119704d5",
+    "categories": null,
+    "tags": [
+      {
+        "translated": [],
+        "name": "Bestseller",
+        "id": "0e949f8a94c2d91a724641f4ad8409fd"
+      }
+    ],
+    "properties": [
+      {
+        "translated": {
+          "name": "Schokolade",
+          "position": 5,
+          "customFields": {}
+        },
+        "groupId": "cba0b1f27a9d084ddb750edeb65a490b",
+        "name": "Schokolade",
+        "position": 5,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Geschmack",
+            "description": null,
+            "position": 5,
+            "customFields": {}
+          },
+          "name": "Geschmack",
+          "displayType": "text",
+          "sortingType": "alphanumeric",
+          "description": null,
+          "position": 5,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "cba0b1f27a9d084ddb750edeb65a490b"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "156f2347948f709251b6df85a094daad"
+      },
+      {
+        "translated": {
+          "name": "Blend",
+          "position": 2,
+          "customFields": {}
+        },
+        "groupId": "f7a8d8e601669279267fe1976f531896",
+        "name": "Blend",
+        "position": 2,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Herkunft",
+            "description": null,
+            "position": 4,
+            "customFields": {}
+          },
+          "name": "Herkunft",
+          "displayType": "text",
+          "sortingType": "alphanumeric",
+          "description": null,
+          "position": 4,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "f7a8d8e601669279267fe1976f531896"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "2e0180957d72b5af3c6702b3d6c248ae"
+      },
+      {
+        "translated": {
+          "name": "dunkel",
+          "position": 3,
+          "customFields": {}
+        },
+        "groupId": "baf90e5050e99767ed8b0ad31aeb0d7d",
+        "name": "dunkel",
+        "position": 3,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Röstgrad",
+            "description": null,
+            "position": 1,
+            "customFields": {}
+          },
+          "name": "Röstgrad",
+          "displayType": "text",
+          "sortingType": "position",
+          "description": null,
+          "position": 1,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "baf90e5050e99767ed8b0ad31aeb0d7d"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "51a428d92408edd1edaa98b768aa160b"
+      },
+      {
+        "translated": {
+          "name": "Siebträger",
+          "position": 7,
+          "customFields": {}
+        },
+        "groupId": "8877ded278ebf5a5cd7f7896d9da093b",
+        "name": "Siebträger",
+        "position": 7,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Zubereitung",
+            "description": null,
+            "position": 3,
+            "customFields": {}
+          },
+          "name": "Zubereitung",
+          "displayType": "text",
+          "sortingType": "alphanumeric",
+          "description": null,
+          "position": 3,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "8877ded278ebf5a5cd7f7896d9da093b"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "6fa967544c16e729b6141a50fda0a9bd"
+      },
+      {
+        "translated": {
+          "name": "Vollautomat",
+          "position": 8,
+          "customFields": {}
+        },
+        "groupId": "8877ded278ebf5a5cd7f7896d9da093b",
+        "name": "Vollautomat",
+        "position": 8,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Zubereitung",
+            "description": null,
+            "position": 3,
+            "customFields": {}
+          },
+          "name": "Zubereitung",
+          "displayType": "text",
+          "sortingType": "alphanumeric",
+          "description": null,
+          "position": 3,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "8877ded278ebf5a5cd7f7896d9da093b"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "7e993a77ad983507c4dc442d821b08d3"
+      },
+      {
+        "translated": {
+          "name": "Nuss",
+          "position": 4,
+          "customFields": {}
+        },
+        "groupId": "cba0b1f27a9d084ddb750edeb65a490b",
+        "name": "Nuss",
+        "position": 4,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Geschmack",
+            "description": null,
+            "position": 5,
+            "customFields": {}
+          },
+          "name": "Geschmack",
+          "displayType": "text",
+          "sortingType": "alphanumeric",
+          "description": null,
+          "position": 5,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "cba0b1f27a9d084ddb750edeb65a490b"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "804d466848efb5148ab029c7cc689c6a"
+      },
+      {
+        "translated": {
+          "name": "Herdkanne",
+          "position": 6,
+          "customFields": {}
+        },
+        "groupId": "8877ded278ebf5a5cd7f7896d9da093b",
+        "name": "Herdkanne",
+        "position": 6,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Zubereitung",
+            "description": null,
+            "position": 3,
+            "customFields": {}
+          },
+          "name": "Zubereitung",
+          "displayType": "text",
+          "sortingType": "alphanumeric",
+          "description": null,
+          "position": 3,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "8877ded278ebf5a5cd7f7896d9da093b"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "b1bd445ca6c00d34cb2428880a97e7fe"
+      },
+      {
+        "translated": {
+          "name": "niedrig",
+          "position": 1,
+          "customFields": {}
+        },
+        "groupId": "30c070fca43a1fd94bca217b8f0a8bb3",
+        "name": "niedrig",
+        "position": 1,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Säure",
+            "description": null,
+            "position": 2,
+            "customFields": {}
+          },
+          "name": "Säure",
+          "displayType": "text",
+          "sortingType": "position",
+          "description": null,
+          "position": 2,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "30c070fca43a1fd94bca217b8f0a8bb3"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "e453c141f38b3c9b52f772b4433f20db"
+      }
+    ],
+    "options": null,
+    "configuratorSettings": null,
+    "categoriesRo": null,
+    "coverId": null,
+    "tagIds": ["0e949f8a94c2d91a724641f4ad8409fd"],
+    "productReviews": null,
+    "mainCategories": null,
+    "crossSellings": null,
+    "canonicalProductId": null,
+    "canonicalProduct": null,
+    "streams": null,
+    "downloads": null,
+    "openGraphMediaId": null,
+    "openGraphMedia": null,
+    "customFields": {},
+    "id": "dba59f0abdbd4a0b86ea89cfdf1da848",
+    "calculatedPrice": {
+      "unitPrice": 9.9,
+      "totalPrice": 9.9,
+      "calculatedTaxes": [
+        {
+          "tax": 0.65,
+          "taxRate": 7,
+          "price": 9.9,
+          "label": null
+        }
+      ],
+      "taxRules": [
+        {
+          "taxRate": 7,
+          "percentage": 100
+        }
+      ],
+      "quantity": 1,
+      "referencePrice": null,
+      "listPrice": null,
+      "regulationPrice": null
+    },
+    "calculatedCheapestPrice": {
+      "unitPrice": 9.9,
+      "totalPrice": 9.9,
+      "calculatedTaxes": [
+        {
+          "tax": 0.65,
+          "taxRate": 7,
+          "price": 9.9,
+          "label": null
+        }
+      ],
+      "taxRules": [
+        {
+          "taxRate": 7,
+          "percentage": 100
+        }
+      ],
+      "quantity": 1,
+      "referencePrice": {
+        "purchaseUnit": 0.25,
+        "referenceUnit": 1,
+        "unitName": "Kilogramm",
+        "price": 39.6
+      },
+      "listPrice": null,
+      "regulationPrice": null,
+      "hasRange": true,
+      "variantId": "7730ae45f74ab555a6b46a99c49f542f"
+    },
+    "isNew": false,
+    "calculatedMaxPurchase": 100,
+    "seoCategory": null,
+    "measurements": {}
+  },
+  "coffeeVariants": [
+    {
+      "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+      "translated": {
+        "metaDescription": null,
+        "name": "Speicherstadt Espresso",
+        "keywords": null,
+        "description": "<p>Unser Hausespresso aus brasilianischem Arabica und einem kleinen Anteil indischem Robusta. Kräftiger Körper, dichte Crema und Noten von Zartbitterschokolade und gerösteten Haselnüssen. Gelingt zuverlässig im Siebträger und im Vollautomaten und trägt auch viel Milch.</p>",
+        "descriptionTeaser": "Unser Hausespresso aus brasilianischem Arabica und einem kleinen Anteil indischem Robusta. Kräftiger Körper, dichte Crema und Noten von Zartbitterschokolade und gerösteten Haselnüssen. Gelingt zuverlässig im Siebträger und im Vollautomaten und trägt auch viel Milch.",
+        "metaTitle": null,
+        "packUnit": null,
+        "packUnitPlural": null,
+        "customFields": {
+          "tidenbohne_slug": "speicherstadt-espresso"
+        },
+        "ogTitle": null,
+        "ogDescription": null
+      },
+      "parentId": "dba59f0abdbd4a0b86ea89cfdf1da848",
+      "childCount": 0,
+      "taxId": "01a20e4b981b7912b12579502bc8e2e9",
+      "manufacturerId": null,
+      "unitId": "e23a8c762354471fa45a71da7f109c6f",
+      "active": true,
+      "displayGroup": "b4bca1cdf80fb47a6f0bff677ffc04ff8b43b476f0806070e4bd8fa20fcc8fdc",
+      "manufacturerNumber": null,
+      "guaranteeMonths": null,
+      "guaranteeConfirmed": null,
+      "guaranteeTermsMediaId": null,
+      "guaranteeTermsMedia": null,
+      "guaranteeTermsUrl": null,
+      "ean": null,
+      "sales": 0,
+      "productNumber": "TB-ESP-001-500",
+      "stock": 120,
+      "availableStock": 120,
+      "available": true,
+      "type": "physical",
+      "deliveryTimeId": null,
+      "deliveryTime": null,
+      "restockTime": null,
+      "isCloseout": true,
+      "purchaseSteps": 1,
+      "maxPurchase": null,
+      "minPurchase": 1,
+      "purchaseUnit": 0.5,
+      "referenceUnit": 1,
+      "shippingFree": false,
+      "markAsTopseller": false,
+      "weight": 0.5,
+      "width": null,
+      "height": null,
+      "length": null,
+      "releaseDate": null,
+      "optionIds": ["0b6b4004b2d34c043a532897bd93a436"],
+      "propertyIds": [
+        "156f2347948f709251b6df85a094daad",
+        "2e0180957d72b5af3c6702b3d6c248ae",
+        "51a428d92408edd1edaa98b768aa160b",
+        "6fa967544c16e729b6141a50fda0a9bd",
+        "7e993a77ad983507c4dc442d821b08d3",
+        "804d466848efb5148ab029c7cc689c6a",
+        "b1bd445ca6c00d34cb2428880a97e7fe",
+        "e453c141f38b3c9b52f772b4433f20db"
+      ],
+      "name": null,
+      "keywords": null,
+      "description": null,
+      "descriptionTeaser": null,
+      "metaDescription": null,
+      "metaTitle": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "packUnit": null,
+      "packUnitPlural": null,
+      "tax": {
+        "translated": [],
+        "taxRate": 7,
+        "name": "Reduced rate",
+        "position": 2,
+        "customFields": null,
+        "id": "01a20e4b981b7912b12579502bc8e2e9"
+      },
+      "manufacturer": null,
+      "unit": {
+        "translated": {
+          "shortCode": "kg",
+          "name": "Kilogramm",
+          "customFields": {}
+        },
+        "shortCode": "kg",
+        "name": "Kilogramm",
+        "customFields": null,
+        "id": "e23a8c762354471fa45a71da7f109c6f"
+      },
+      "cover": null,
+      "parent": null,
+      "children": null,
+      "media": null,
+      "cmsPageId": "7a6d253a67204037966f42b0119704d5",
+      "categories": null,
+      "tags": null,
+      "properties": null,
+      "options": [
+        {
+          "translated": {
+            "name": "500 g",
+            "position": 2,
+            "customFields": {}
+          },
+          "groupId": "befdfd66b14718c0f51eb2fcff140e7e",
+          "name": "500 g",
+          "position": 2,
+          "colorHexCode": null,
+          "mediaId": null,
+          "group": {
+            "translated": {
+              "name": "Gewicht",
+              "description": null,
+              "position": 6,
+              "customFields": {}
+            },
+            "name": "Gewicht",
+            "displayType": "text",
+            "sortingType": "position",
+            "description": null,
+            "position": 6,
+            "filterable": true,
+            "visibleOnProductDetailPage": true,
+            "options": null,
+            "customFields": null,
+            "id": "befdfd66b14718c0f51eb2fcff140e7e"
+          },
+          "media": null,
+          "combinable": false,
+          "customFields": null,
+          "id": "0b6b4004b2d34c043a532897bd93a436"
+        }
+      ],
+      "configuratorSettings": null,
+      "categoriesRo": null,
+      "coverId": null,
+      "tagIds": ["0e949f8a94c2d91a724641f4ad8409fd"],
+      "productReviews": null,
+      "mainCategories": null,
+      "crossSellings": null,
+      "canonicalProductId": null,
+      "canonicalProduct": null,
+      "streams": null,
+      "downloads": null,
+      "openGraphMediaId": null,
+      "openGraphMedia": null,
+      "customFields": {},
+      "id": "02515574ae98fd9dce145dd16c5a485f",
+      "calculatedPrice": {
+        "unitPrice": 18.5,
+        "totalPrice": 18.5,
+        "calculatedTaxes": [
+          {
+            "tax": 1.21,
+            "taxRate": 7,
+            "price": 18.5,
+            "label": null
+          }
+        ],
+        "taxRules": [
+          {
+            "taxRate": 7,
+            "percentage": 100
+          }
+        ],
+        "quantity": 1,
+        "referencePrice": {
+          "purchaseUnit": 0.5,
+          "referenceUnit": 1,
+          "unitName": "Kilogramm",
+          "price": 37
+        },
+        "listPrice": null,
+        "regulationPrice": null
+      },
+      "calculatedCheapestPrice": {
+        "unitPrice": 9.9,
+        "totalPrice": 9.9,
+        "calculatedTaxes": [
+          {
+            "tax": 0.65,
+            "taxRate": 7,
+            "price": 9.9,
+            "label": null
+          }
+        ],
+        "taxRules": [
+          {
+            "taxRate": 7,
+            "percentage": 100
+          }
+        ],
+        "quantity": 1,
+        "referencePrice": {
+          "purchaseUnit": 0.25,
+          "referenceUnit": 1,
+          "unitName": "Kilogramm",
+          "price": 39.6
+        },
+        "listPrice": null,
+        "regulationPrice": null,
+        "hasRange": true,
+        "variantId": "7730ae45f74ab555a6b46a99c49f542f"
+      },
+      "isNew": false,
+      "calculatedMaxPurchase": 100,
+      "seoCategory": null,
+      "measurements": {
+        "weight": {
+          "value": 0.5,
+          "unit": "kg"
+        }
+      }
+    },
+    {
+      "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+      "translated": {
+        "metaDescription": null,
+        "name": "Speicherstadt Espresso",
+        "keywords": null,
+        "description": "<p>Unser Hausespresso aus brasilianischem Arabica und einem kleinen Anteil indischem Robusta. Kräftiger Körper, dichte Crema und Noten von Zartbitterschokolade und gerösteten Haselnüssen. Gelingt zuverlässig im Siebträger und im Vollautomaten und trägt auch viel Milch.</p>",
+        "descriptionTeaser": "Unser Hausespresso aus brasilianischem Arabica und einem kleinen Anteil indischem Robusta. Kräftiger Körper, dichte Crema und Noten von Zartbitterschokolade und gerösteten Haselnüssen. Gelingt zuverlässig im Siebträger und im Vollautomaten und trägt auch viel Milch.",
+        "metaTitle": null,
+        "packUnit": null,
+        "packUnitPlural": null,
+        "customFields": {
+          "tidenbohne_slug": "speicherstadt-espresso"
+        },
+        "ogTitle": null,
+        "ogDescription": null
+      },
+      "parentId": "dba59f0abdbd4a0b86ea89cfdf1da848",
+      "childCount": 0,
+      "taxId": "01a20e4b981b7912b12579502bc8e2e9",
+      "manufacturerId": null,
+      "unitId": "e23a8c762354471fa45a71da7f109c6f",
+      "active": true,
+      "displayGroup": "b4bca1cdf80fb47a6f0bff677ffc04ff8b43b476f0806070e4bd8fa20fcc8fdc",
+      "manufacturerNumber": null,
+      "guaranteeMonths": null,
+      "guaranteeConfirmed": null,
+      "guaranteeTermsMediaId": null,
+      "guaranteeTermsMedia": null,
+      "guaranteeTermsUrl": null,
+      "ean": null,
+      "sales": 0,
+      "productNumber": "TB-ESP-001-1000",
+      "stock": 120,
+      "availableStock": 120,
+      "available": true,
+      "type": "physical",
+      "deliveryTimeId": null,
+      "deliveryTime": null,
+      "restockTime": null,
+      "isCloseout": true,
+      "purchaseSteps": 1,
+      "maxPurchase": null,
+      "minPurchase": 1,
+      "purchaseUnit": 1,
+      "referenceUnit": 1,
+      "shippingFree": false,
+      "markAsTopseller": false,
+      "weight": 1,
+      "width": null,
+      "height": null,
+      "length": null,
+      "releaseDate": null,
+      "optionIds": ["81ce1904f59931aba4b4b3d7f437e413"],
+      "propertyIds": [
+        "156f2347948f709251b6df85a094daad",
+        "2e0180957d72b5af3c6702b3d6c248ae",
+        "51a428d92408edd1edaa98b768aa160b",
+        "6fa967544c16e729b6141a50fda0a9bd",
+        "7e993a77ad983507c4dc442d821b08d3",
+        "804d466848efb5148ab029c7cc689c6a",
+        "b1bd445ca6c00d34cb2428880a97e7fe",
+        "e453c141f38b3c9b52f772b4433f20db"
+      ],
+      "name": null,
+      "keywords": null,
+      "description": null,
+      "descriptionTeaser": null,
+      "metaDescription": null,
+      "metaTitle": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "packUnit": null,
+      "packUnitPlural": null,
+      "tax": {
+        "translated": [],
+        "taxRate": 7,
+        "name": "Reduced rate",
+        "position": 2,
+        "customFields": null,
+        "id": "01a20e4b981b7912b12579502bc8e2e9"
+      },
+      "manufacturer": null,
+      "unit": {
+        "translated": {
+          "shortCode": "kg",
+          "name": "Kilogramm",
+          "customFields": {}
+        },
+        "shortCode": "kg",
+        "name": "Kilogramm",
+        "customFields": null,
+        "id": "e23a8c762354471fa45a71da7f109c6f"
+      },
+      "cover": null,
+      "parent": null,
+      "children": null,
+      "media": null,
+      "cmsPageId": "7a6d253a67204037966f42b0119704d5",
+      "categories": null,
+      "tags": null,
+      "properties": null,
+      "options": [
+        {
+          "translated": {
+            "name": "1 kg",
+            "position": 3,
+            "customFields": {}
+          },
+          "groupId": "befdfd66b14718c0f51eb2fcff140e7e",
+          "name": "1 kg",
+          "position": 3,
+          "colorHexCode": null,
+          "mediaId": null,
+          "group": {
+            "translated": {
+              "name": "Gewicht",
+              "description": null,
+              "position": 6,
+              "customFields": {}
+            },
+            "name": "Gewicht",
+            "displayType": "text",
+            "sortingType": "position",
+            "description": null,
+            "position": 6,
+            "filterable": true,
+            "visibleOnProductDetailPage": true,
+            "options": null,
+            "customFields": null,
+            "id": "befdfd66b14718c0f51eb2fcff140e7e"
+          },
+          "media": null,
+          "combinable": false,
+          "customFields": null,
+          "id": "81ce1904f59931aba4b4b3d7f437e413"
+        }
+      ],
+      "configuratorSettings": null,
+      "categoriesRo": null,
+      "coverId": null,
+      "tagIds": ["0e949f8a94c2d91a724641f4ad8409fd"],
+      "productReviews": null,
+      "mainCategories": null,
+      "crossSellings": null,
+      "canonicalProductId": null,
+      "canonicalProduct": null,
+      "streams": null,
+      "downloads": null,
+      "openGraphMediaId": null,
+      "openGraphMedia": null,
+      "customFields": {},
+      "id": "69245a927c70d433086effb19ae2db9c",
+      "calculatedPrice": {
+        "unitPrice": 34.9,
+        "totalPrice": 34.9,
+        "calculatedTaxes": [
+          {
+            "tax": 2.28,
+            "taxRate": 7,
+            "price": 34.9,
+            "label": null
+          }
+        ],
+        "taxRules": [
+          {
+            "taxRate": 7,
+            "percentage": 100
+          }
+        ],
+        "quantity": 1,
+        "referencePrice": null,
+        "listPrice": null,
+        "regulationPrice": null
+      },
+      "calculatedCheapestPrice": {
+        "unitPrice": 9.9,
+        "totalPrice": 9.9,
+        "calculatedTaxes": [
+          {
+            "tax": 0.65,
+            "taxRate": 7,
+            "price": 9.9,
+            "label": null
+          }
+        ],
+        "taxRules": [
+          {
+            "taxRate": 7,
+            "percentage": 100
+          }
+        ],
+        "quantity": 1,
+        "referencePrice": {
+          "purchaseUnit": 0.25,
+          "referenceUnit": 1,
+          "unitName": "Kilogramm",
+          "price": 39.6
+        },
+        "listPrice": null,
+        "regulationPrice": null,
+        "hasRange": true,
+        "variantId": "7730ae45f74ab555a6b46a99c49f542f"
+      },
+      "isNew": false,
+      "calculatedMaxPurchase": 100,
+      "seoCategory": null,
+      "measurements": {
+        "weight": {
+          "value": 1,
+          "unit": "kg"
+        }
+      }
+    },
+    {
+      "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+      "translated": {
+        "metaDescription": null,
+        "name": "Speicherstadt Espresso",
+        "keywords": null,
+        "description": "<p>Unser Hausespresso aus brasilianischem Arabica und einem kleinen Anteil indischem Robusta. Kräftiger Körper, dichte Crema und Noten von Zartbitterschokolade und gerösteten Haselnüssen. Gelingt zuverlässig im Siebträger und im Vollautomaten und trägt auch viel Milch.</p>",
+        "descriptionTeaser": "Unser Hausespresso aus brasilianischem Arabica und einem kleinen Anteil indischem Robusta. Kräftiger Körper, dichte Crema und Noten von Zartbitterschokolade und gerösteten Haselnüssen. Gelingt zuverlässig im Siebträger und im Vollautomaten und trägt auch viel Milch.",
+        "metaTitle": null,
+        "packUnit": null,
+        "packUnitPlural": null,
+        "customFields": {
+          "tidenbohne_slug": "speicherstadt-espresso"
+        },
+        "ogTitle": null,
+        "ogDescription": null
+      },
+      "parentId": "dba59f0abdbd4a0b86ea89cfdf1da848",
+      "childCount": 0,
+      "taxId": "01a20e4b981b7912b12579502bc8e2e9",
+      "manufacturerId": null,
+      "unitId": "e23a8c762354471fa45a71da7f109c6f",
+      "active": true,
+      "displayGroup": "b4bca1cdf80fb47a6f0bff677ffc04ff8b43b476f0806070e4bd8fa20fcc8fdc",
+      "manufacturerNumber": null,
+      "guaranteeMonths": null,
+      "guaranteeConfirmed": null,
+      "guaranteeTermsMediaId": null,
+      "guaranteeTermsMedia": null,
+      "guaranteeTermsUrl": null,
+      "ean": null,
+      "sales": 0,
+      "productNumber": "TB-ESP-001-250",
+      "stock": 120,
+      "availableStock": 120,
+      "available": true,
+      "type": "physical",
+      "deliveryTimeId": null,
+      "deliveryTime": null,
+      "restockTime": null,
+      "isCloseout": true,
+      "purchaseSteps": 1,
+      "maxPurchase": null,
+      "minPurchase": 1,
+      "purchaseUnit": 0.25,
+      "referenceUnit": 1,
+      "shippingFree": false,
+      "markAsTopseller": false,
+      "weight": 0.25,
+      "width": null,
+      "height": null,
+      "length": null,
+      "releaseDate": null,
+      "optionIds": ["70404f0c1d24385bebc99e3f46d122d0"],
+      "propertyIds": [
+        "156f2347948f709251b6df85a094daad",
+        "2e0180957d72b5af3c6702b3d6c248ae",
+        "51a428d92408edd1edaa98b768aa160b",
+        "6fa967544c16e729b6141a50fda0a9bd",
+        "7e993a77ad983507c4dc442d821b08d3",
+        "804d466848efb5148ab029c7cc689c6a",
+        "b1bd445ca6c00d34cb2428880a97e7fe",
+        "e453c141f38b3c9b52f772b4433f20db"
+      ],
+      "name": null,
+      "keywords": null,
+      "description": null,
+      "descriptionTeaser": null,
+      "metaDescription": null,
+      "metaTitle": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "packUnit": null,
+      "packUnitPlural": null,
+      "tax": {
+        "translated": [],
+        "taxRate": 7,
+        "name": "Reduced rate",
+        "position": 2,
+        "customFields": null,
+        "id": "01a20e4b981b7912b12579502bc8e2e9"
+      },
+      "manufacturer": null,
+      "unit": {
+        "translated": {
+          "shortCode": "kg",
+          "name": "Kilogramm",
+          "customFields": {}
+        },
+        "shortCode": "kg",
+        "name": "Kilogramm",
+        "customFields": null,
+        "id": "e23a8c762354471fa45a71da7f109c6f"
+      },
+      "cover": null,
+      "parent": null,
+      "children": null,
+      "media": null,
+      "cmsPageId": "7a6d253a67204037966f42b0119704d5",
+      "categories": null,
+      "tags": null,
+      "properties": null,
+      "options": [
+        {
+          "translated": {
+            "name": "250 g",
+            "position": 1,
+            "customFields": {}
+          },
+          "groupId": "befdfd66b14718c0f51eb2fcff140e7e",
+          "name": "250 g",
+          "position": 1,
+          "colorHexCode": null,
+          "mediaId": null,
+          "group": {
+            "translated": {
+              "name": "Gewicht",
+              "description": null,
+              "position": 6,
+              "customFields": {}
+            },
+            "name": "Gewicht",
+            "displayType": "text",
+            "sortingType": "position",
+            "description": null,
+            "position": 6,
+            "filterable": true,
+            "visibleOnProductDetailPage": true,
+            "options": null,
+            "customFields": null,
+            "id": "befdfd66b14718c0f51eb2fcff140e7e"
+          },
+          "media": null,
+          "combinable": false,
+          "customFields": null,
+          "id": "70404f0c1d24385bebc99e3f46d122d0"
+        }
+      ],
+      "configuratorSettings": null,
+      "categoriesRo": null,
+      "coverId": null,
+      "tagIds": ["0e949f8a94c2d91a724641f4ad8409fd"],
+      "productReviews": null,
+      "mainCategories": null,
+      "crossSellings": null,
+      "canonicalProductId": null,
+      "canonicalProduct": null,
+      "streams": null,
+      "downloads": null,
+      "openGraphMediaId": null,
+      "openGraphMedia": null,
+      "customFields": {},
+      "id": "7730ae45f74ab555a6b46a99c49f542f",
+      "calculatedPrice": {
+        "unitPrice": 9.9,
+        "totalPrice": 9.9,
+        "calculatedTaxes": [
+          {
+            "tax": 0.65,
+            "taxRate": 7,
+            "price": 9.9,
+            "label": null
+          }
+        ],
+        "taxRules": [
+          {
+            "taxRate": 7,
+            "percentage": 100
+          }
+        ],
+        "quantity": 1,
+        "referencePrice": {
+          "purchaseUnit": 0.25,
+          "referenceUnit": 1,
+          "unitName": "Kilogramm",
+          "price": 39.6
+        },
+        "listPrice": null,
+        "regulationPrice": null
+      },
+      "calculatedCheapestPrice": {
+        "unitPrice": 9.9,
+        "totalPrice": 9.9,
+        "calculatedTaxes": [
+          {
+            "tax": 0.65,
+            "taxRate": 7,
+            "price": 9.9,
+            "label": null
+          }
+        ],
+        "taxRules": [
+          {
+            "taxRate": 7,
+            "percentage": 100
+          }
+        ],
+        "quantity": 1,
+        "referencePrice": {
+          "purchaseUnit": 0.25,
+          "referenceUnit": 1,
+          "unitName": "Kilogramm",
+          "price": 39.6
+        },
+        "listPrice": null,
+        "regulationPrice": null,
+        "hasRange": true,
+        "variantId": "7730ae45f74ab555a6b46a99c49f542f"
+      },
+      "isNew": false,
+      "calculatedMaxPurchase": 100,
+      "seoCategory": null,
+      "measurements": {
+        "weight": {
+          "value": 0.25,
+          "unit": "kg"
+        }
+      }
+    }
+  ],
+  "accessory": {
+    "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+    "translated": {
+      "metaDescription": null,
+      "name": "Handmühle Kaffeekapitän",
+      "keywords": null,
+      "description": "<p>Handmühle mit Kegelmahlwerk aus Edelstahl und stufenloser Einstellung von fein bis grob. Robustes Aluminiumgehäuse, fasst 25 g Bohnen. Ideal für Handfilter, AeroPress und French Press, auch auf Reisen.</p>",
+      "descriptionTeaser": "Handmühle mit Kegelmahlwerk aus Edelstahl und stufenloser Einstellung von fein bis grob. Robustes Aluminiumgehäuse, fasst 25 g Bohnen. Ideal für Handfilter, AeroPress und French Press, auch auf Reisen.",
+      "metaTitle": null,
+      "packUnit": null,
+      "packUnitPlural": null,
+      "customFields": {
+        "tidenbohne_slug": "handmuehle-kaffeekapitaen"
+      },
+      "ogTitle": null,
+      "ogDescription": null
+    },
+    "parentId": null,
+    "childCount": 0,
+    "taxId": "01a20e4b981b7841b12579502b36da2e",
+    "manufacturerId": null,
+    "unitId": null,
+    "active": true,
+    "displayGroup": "a977bc3f20a2996ebf7b0138c9652d829dc9a3e7f0a6e4149e93ba7042d33b3b",
+    "manufacturerNumber": null,
+    "guaranteeMonths": null,
+    "guaranteeConfirmed": null,
+    "guaranteeTermsMediaId": null,
+    "guaranteeTermsMedia": null,
+    "guaranteeTermsUrl": null,
+    "ean": null,
+    "sales": 0,
+    "productNumber": "TB-ACC-001",
+    "stock": 40,
+    "availableStock": 40,
+    "available": true,
+    "type": "physical",
+    "deliveryTimeId": null,
+    "deliveryTime": null,
+    "restockTime": null,
+    "isCloseout": true,
+    "purchaseSteps": 1,
+    "maxPurchase": null,
+    "minPurchase": 1,
+    "purchaseUnit": null,
+    "referenceUnit": null,
+    "shippingFree": false,
+    "markAsTopseller": false,
+    "weight": null,
+    "width": null,
+    "height": null,
+    "length": null,
+    "releaseDate": null,
+    "optionIds": null,
+    "propertyIds": [
+      "891c40e9f3ef87b119711250df213917",
+      "c1135029e0aa6e0a7b02d953074e7b27",
+      "c5fab4134444271d50b91783c9e386d0"
+    ],
+    "name": "Handmühle Kaffeekapitän",
+    "keywords": null,
+    "description": "<p>Handmühle mit Kegelmahlwerk aus Edelstahl und stufenloser Einstellung von fein bis grob. Robustes Aluminiumgehäuse, fasst 25 g Bohnen. Ideal für Handfilter, AeroPress und French Press, auch auf Reisen.</p>",
+    "descriptionTeaser": "Handmühle mit Kegelmahlwerk aus Edelstahl und stufenloser Einstellung von fein bis grob. Robustes Aluminiumgehäuse, fasst 25 g Bohnen. Ideal für Handfilter, AeroPress und French Press, auch auf Reisen.",
+    "metaDescription": null,
+    "metaTitle": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "packUnit": null,
+    "packUnitPlural": null,
+    "tax": {
+      "translated": [],
+      "taxRate": 19,
+      "name": "Standard rate",
+      "position": 1,
+      "customFields": null,
+      "id": "01a20e4b981b7841b12579502b36da2e"
+    },
+    "manufacturer": null,
+    "unit": null,
+    "cover": null,
+    "parent": null,
+    "children": null,
+    "media": null,
+    "cmsPageId": "7a6d253a67204037966f42b0119704d5",
+    "categories": null,
+    "tags": [],
+    "properties": [
+      {
+        "translated": {
+          "name": "AeroPress",
+          "position": 1,
+          "customFields": {}
+        },
+        "groupId": "8877ded278ebf5a5cd7f7896d9da093b",
+        "name": "AeroPress",
+        "position": 1,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Zubereitung",
+            "description": null,
+            "position": 3,
+            "customFields": {}
+          },
+          "name": "Zubereitung",
+          "displayType": "text",
+          "sortingType": "alphanumeric",
+          "description": null,
+          "position": 3,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "8877ded278ebf5a5cd7f7896d9da093b"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "891c40e9f3ef87b119711250df213917"
+      },
+      {
+        "translated": {
+          "name": "Handfilter",
+          "position": 5,
+          "customFields": {}
+        },
+        "groupId": "8877ded278ebf5a5cd7f7896d9da093b",
+        "name": "Handfilter",
+        "position": 5,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Zubereitung",
+            "description": null,
+            "position": 3,
+            "customFields": {}
+          },
+          "name": "Zubereitung",
+          "displayType": "text",
+          "sortingType": "alphanumeric",
+          "description": null,
+          "position": 3,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "8877ded278ebf5a5cd7f7896d9da093b"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "c1135029e0aa6e0a7b02d953074e7b27"
+      },
+      {
+        "translated": {
+          "name": "French Press",
+          "position": 4,
+          "customFields": {}
+        },
+        "groupId": "8877ded278ebf5a5cd7f7896d9da093b",
+        "name": "French Press",
+        "position": 4,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Zubereitung",
+            "description": null,
+            "position": 3,
+            "customFields": {}
+          },
+          "name": "Zubereitung",
+          "displayType": "text",
+          "sortingType": "alphanumeric",
+          "description": null,
+          "position": 3,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "8877ded278ebf5a5cd7f7896d9da093b"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "c5fab4134444271d50b91783c9e386d0"
+      }
+    ],
+    "options": null,
+    "configuratorSettings": null,
+    "categoriesRo": null,
+    "coverId": null,
+    "tagIds": null,
+    "productReviews": null,
+    "mainCategories": null,
+    "crossSellings": null,
+    "canonicalProductId": null,
+    "canonicalProduct": null,
+    "streams": null,
+    "downloads": null,
+    "openGraphMediaId": null,
+    "openGraphMedia": null,
+    "customFields": {},
+    "id": "0f8abcd21b5d04b2b26235d25529130c",
+    "calculatedPrice": {
+      "unitPrice": 69,
+      "totalPrice": 69,
+      "calculatedTaxes": [
+        {
+          "tax": 11.02,
+          "taxRate": 19,
+          "price": 69,
+          "label": null
+        }
+      ],
+      "taxRules": [
+        {
+          "taxRate": 19,
+          "percentage": 100
+        }
+      ],
+      "quantity": 1,
+      "referencePrice": null,
+      "listPrice": null,
+      "regulationPrice": null
+    },
+    "calculatedCheapestPrice": {
+      "unitPrice": 69,
+      "totalPrice": 69,
+      "calculatedTaxes": [
+        {
+          "tax": 11.02,
+          "taxRate": 19,
+          "price": 69,
+          "label": null
+        }
+      ],
+      "taxRules": [
+        {
+          "taxRate": 19,
+          "percentage": 100
+        }
+      ],
+      "quantity": 1,
+      "referencePrice": null,
+      "listPrice": null,
+      "regulationPrice": null,
+      "hasRange": false,
+      "variantId": "0f8abcd21b5d04b2b26235d25529130c"
+    },
+    "isNew": false,
+    "calculatedMaxPurchase": 40,
+    "seoCategory": null,
+    "measurements": {}
+  },
+  "soldOutAccessory": {
+    "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+    "translated": {
+      "metaDescription": null,
+      "name": "Espressomühle Barkasse",
+      "keywords": null,
+      "description": "<p>Espressomühle mit 54-mm-Flachmahlwerk, stufenloser Mahlgradeinstellung und Direktausgabe in den Siebträger. Leise, präzise und für den täglichen Einsatz zu Hause gebaut.</p>",
+      "descriptionTeaser": "Espressomühle mit 54-mm-Flachmahlwerk, stufenloser Mahlgradeinstellung und Direktausgabe in den Siebträger. Leise, präzise und für den täglichen Einsatz zu Hause gebaut.",
+      "metaTitle": null,
+      "packUnit": null,
+      "packUnitPlural": null,
+      "customFields": {
+        "tidenbohne_slug": "espressomuehle-barkasse"
+      },
+      "ogTitle": null,
+      "ogDescription": null
+    },
+    "parentId": null,
+    "childCount": 0,
+    "taxId": "01a20e4b981b7841b12579502b36da2e",
+    "manufacturerId": null,
+    "unitId": null,
+    "active": true,
+    "displayGroup": "79f1eeeb47096ecf23c723ca371dd5eb0dd260817cd4a2709b2491d389b9dbf4",
+    "manufacturerNumber": null,
+    "guaranteeMonths": null,
+    "guaranteeConfirmed": null,
+    "guaranteeTermsMediaId": null,
+    "guaranteeTermsMedia": null,
+    "guaranteeTermsUrl": null,
+    "ean": null,
+    "sales": 0,
+    "productNumber": "TB-ACC-003",
+    "stock": 0,
+    "availableStock": 0,
+    "available": false,
+    "type": "physical",
+    "deliveryTimeId": null,
+    "deliveryTime": null,
+    "restockTime": null,
+    "isCloseout": true,
+    "purchaseSteps": 1,
+    "maxPurchase": null,
+    "minPurchase": 1,
+    "purchaseUnit": null,
+    "referenceUnit": null,
+    "shippingFree": false,
+    "markAsTopseller": false,
+    "weight": null,
+    "width": null,
+    "height": null,
+    "length": null,
+    "releaseDate": null,
+    "optionIds": null,
+    "propertyIds": ["6fa967544c16e729b6141a50fda0a9bd"],
+    "name": "Espressomühle Barkasse",
+    "keywords": null,
+    "description": "<p>Espressomühle mit 54-mm-Flachmahlwerk, stufenloser Mahlgradeinstellung und Direktausgabe in den Siebträger. Leise, präzise und für den täglichen Einsatz zu Hause gebaut.</p>",
+    "descriptionTeaser": "Espressomühle mit 54-mm-Flachmahlwerk, stufenloser Mahlgradeinstellung und Direktausgabe in den Siebträger. Leise, präzise und für den täglichen Einsatz zu Hause gebaut.",
+    "metaDescription": null,
+    "metaTitle": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "packUnit": null,
+    "packUnitPlural": null,
+    "tax": {
+      "translated": [],
+      "taxRate": 19,
+      "name": "Standard rate",
+      "position": 1,
+      "customFields": null,
+      "id": "01a20e4b981b7841b12579502b36da2e"
+    },
+    "manufacturer": null,
+    "unit": null,
+    "cover": null,
+    "parent": null,
+    "children": null,
+    "media": null,
+    "cmsPageId": "7a6d253a67204037966f42b0119704d5",
+    "categories": null,
+    "tags": [],
+    "properties": [
+      {
+        "translated": {
+          "name": "Siebträger",
+          "position": 7,
+          "customFields": {}
+        },
+        "groupId": "8877ded278ebf5a5cd7f7896d9da093b",
+        "name": "Siebträger",
+        "position": 7,
+        "colorHexCode": null,
+        "mediaId": null,
+        "group": {
+          "translated": {
+            "name": "Zubereitung",
+            "description": null,
+            "position": 3,
+            "customFields": {}
+          },
+          "name": "Zubereitung",
+          "displayType": "text",
+          "sortingType": "alphanumeric",
+          "description": null,
+          "position": 3,
+          "filterable": true,
+          "visibleOnProductDetailPage": true,
+          "options": null,
+          "customFields": null,
+          "id": "8877ded278ebf5a5cd7f7896d9da093b"
+        },
+        "media": null,
+        "combinable": false,
+        "customFields": null,
+        "id": "6fa967544c16e729b6141a50fda0a9bd"
+      }
+    ],
+    "options": null,
+    "configuratorSettings": null,
+    "categoriesRo": null,
+    "coverId": null,
+    "tagIds": null,
+    "productReviews": null,
+    "mainCategories": null,
+    "crossSellings": null,
+    "canonicalProductId": null,
+    "canonicalProduct": null,
+    "streams": null,
+    "downloads": null,
+    "openGraphMediaId": null,
+    "openGraphMedia": null,
+    "customFields": {},
+    "id": "3c2657e2b047880f5b89ce2cd81c4745",
+    "calculatedPrice": {
+      "unitPrice": 349,
+      "totalPrice": 349,
+      "calculatedTaxes": [
+        {
+          "tax": 55.72,
+          "taxRate": 19,
+          "price": 349,
+          "label": null
+        }
+      ],
+      "taxRules": [
+        {
+          "taxRate": 19,
+          "percentage": 100
+        }
+      ],
+      "quantity": 1,
+      "referencePrice": null,
+      "listPrice": null,
+      "regulationPrice": null
+    },
+    "calculatedCheapestPrice": {
+      "unitPrice": 349,
+      "totalPrice": 349,
+      "calculatedTaxes": [
+        {
+          "tax": 55.72,
+          "taxRate": 19,
+          "price": 349,
+          "label": null
+        }
+      ],
+      "taxRules": [
+        {
+          "taxRate": 19,
+          "percentage": 100
+        }
+      ],
+      "quantity": 1,
+      "referencePrice": null,
+      "listPrice": null,
+      "regulationPrice": null,
+      "hasRange": false,
+      "variantId": "3c2657e2b047880f5b89ce2cd81c4745"
+    },
+    "isNew": false,
+    "calculatedMaxPurchase": 0,
+    "seoCategory": null,
+    "measurements": {}
+  },
+  "navigation": [
+    {
+      "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+      "translated": {
+        "breadcrumb": ["Tidenbohne", "Kaffee"],
+        "name": "Kaffee",
+        "customFields": {},
+        "linkType": null,
+        "internalLink": null,
+        "externalLink": null,
+        "linkNewTab": null,
+        "description": null,
+        "metaTitle": null,
+        "metaDescription": null,
+        "keywords": null
+      },
+      "afterCategoryId": null,
+      "parentId": "cdafe03723d21f61aa14e96ec002471c",
+      "mediaId": null,
+      "name": "Kaffee",
+      "breadcrumb": ["Tidenbohne", "Kaffee"],
+      "path": "|cdafe03723d21f61aa14e96ec002471c|",
+      "level": 2,
+      "active": true,
+      "childCount": 3,
+      "visibleChildCount": 3,
+      "displayNestedProducts": true,
+      "parent": null,
+      "children": [
+        {
+          "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+          "translated": {
+            "breadcrumb": ["Tidenbohne", "Kaffee", "Espresso"],
+            "name": "Espresso",
+            "customFields": {},
+            "linkType": null,
+            "internalLink": null,
+            "externalLink": null,
+            "linkNewTab": null,
+            "description": null,
+            "metaTitle": null,
+            "metaDescription": null,
+            "keywords": null
+          },
+          "afterCategoryId": null,
+          "parentId": "dd16ee504458c23f3950a82a79ddd7b4",
+          "mediaId": null,
+          "name": "Espresso",
+          "breadcrumb": ["Tidenbohne", "Kaffee", "Espresso"],
+          "path": "|cdafe03723d21f61aa14e96ec002471c|dd16ee504458c23f3950a82a79ddd7b4|",
+          "level": 3,
+          "active": true,
+          "childCount": 0,
+          "visibleChildCount": 0,
+          "displayNestedProducts": true,
+          "parent": null,
+          "children": [],
+          "media": null,
+          "tags": null,
+          "cmsPageId": "01a20e4b9f577cd99952bc796d16fba5",
+          "cmsPageIdSwitched": false,
+          "linkType": null,
+          "linkNewTab": null,
+          "internalLink": null,
+          "externalLink": null,
+          "visible": true,
+          "type": "page",
+          "productAssignmentType": "product",
+          "description": null,
+          "metaTitle": null,
+          "metaDescription": null,
+          "keywords": null,
+          "customEntityTypeId": null,
+          "customFields": null,
+          "id": "0e58f1586404560ec346a69d9d2717f0",
+          "seoUrl": "/store-api/category/0e58f1586404560ec346a69d9d2717f0"
+        },
+        {
+          "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+          "translated": {
+            "breadcrumb": ["Tidenbohne", "Kaffee", "Filterkaffee"],
+            "name": "Filterkaffee",
+            "customFields": {},
+            "linkType": null,
+            "internalLink": null,
+            "externalLink": null,
+            "linkNewTab": null,
+            "description": null,
+            "metaTitle": null,
+            "metaDescription": null,
+            "keywords": null
+          },
+          "afterCategoryId": "0e58f1586404560ec346a69d9d2717f0",
+          "parentId": "dd16ee504458c23f3950a82a79ddd7b4",
+          "mediaId": null,
+          "name": "Filterkaffee",
+          "breadcrumb": ["Tidenbohne", "Kaffee", "Filterkaffee"],
+          "path": "|cdafe03723d21f61aa14e96ec002471c|dd16ee504458c23f3950a82a79ddd7b4|",
+          "level": 3,
+          "active": true,
+          "childCount": 0,
+          "visibleChildCount": 0,
+          "displayNestedProducts": true,
+          "parent": null,
+          "children": [],
+          "media": null,
+          "tags": null,
+          "cmsPageId": "01a20e4b9f577cd99952bc796d16fba5",
+          "cmsPageIdSwitched": false,
+          "linkType": null,
+          "linkNewTab": null,
+          "internalLink": null,
+          "externalLink": null,
+          "visible": true,
+          "type": "page",
+          "productAssignmentType": "product",
+          "description": null,
+          "metaTitle": null,
+          "metaDescription": null,
+          "keywords": null,
+          "customEntityTypeId": null,
+          "customFields": null,
+          "id": "4ed1f3a272d2dedaca4cb0cb8780ef62",
+          "seoUrl": "/store-api/category/4ed1f3a272d2dedaca4cb0cb8780ef62"
+        },
+        {
+          "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+          "translated": {
+            "breadcrumb": ["Tidenbohne", "Kaffee", "Entkoffeiniert"],
+            "name": "Entkoffeiniert",
+            "customFields": {},
+            "linkType": null,
+            "internalLink": null,
+            "externalLink": null,
+            "linkNewTab": null,
+            "description": null,
+            "metaTitle": null,
+            "metaDescription": null,
+            "keywords": null
+          },
+          "afterCategoryId": "4ed1f3a272d2dedaca4cb0cb8780ef62",
+          "parentId": "dd16ee504458c23f3950a82a79ddd7b4",
+          "mediaId": null,
+          "name": "Entkoffeiniert",
+          "breadcrumb": ["Tidenbohne", "Kaffee", "Entkoffeiniert"],
+          "path": "|cdafe03723d21f61aa14e96ec002471c|dd16ee504458c23f3950a82a79ddd7b4|",
+          "level": 3,
+          "active": true,
+          "childCount": 0,
+          "visibleChildCount": 0,
+          "displayNestedProducts": true,
+          "parent": null,
+          "children": [],
+          "media": null,
+          "tags": null,
+          "cmsPageId": "01a20e4b9f577cd99952bc796d16fba5",
+          "cmsPageIdSwitched": false,
+          "linkType": null,
+          "linkNewTab": null,
+          "internalLink": null,
+          "externalLink": null,
+          "visible": true,
+          "type": "page",
+          "productAssignmentType": "product",
+          "description": null,
+          "metaTitle": null,
+          "metaDescription": null,
+          "keywords": null,
+          "customEntityTypeId": null,
+          "customFields": null,
+          "id": "4ff1e954350a0991716e4622a5c7ea7f",
+          "seoUrl": "/store-api/category/4ff1e954350a0991716e4622a5c7ea7f"
+        }
+      ],
+      "media": null,
+      "tags": null,
+      "cmsPageId": "01a20e4b9f577cd99952bc796d16fba5",
+      "cmsPageIdSwitched": false,
+      "linkType": null,
+      "linkNewTab": null,
+      "internalLink": null,
+      "externalLink": null,
+      "visible": true,
+      "type": "page",
+      "productAssignmentType": "product",
+      "description": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "keywords": null,
+      "customEntityTypeId": null,
+      "customFields": null,
+      "id": "dd16ee504458c23f3950a82a79ddd7b4",
+      "seoUrl": "/store-api/category/dd16ee504458c23f3950a82a79ddd7b4"
+    },
+    {
+      "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+      "translated": {
+        "breadcrumb": ["Tidenbohne", "Probierpakete"],
+        "name": "Probierpakete",
+        "customFields": {},
+        "linkType": null,
+        "internalLink": null,
+        "externalLink": null,
+        "linkNewTab": null,
+        "description": null,
+        "metaTitle": null,
+        "metaDescription": null,
+        "keywords": null
+      },
+      "afterCategoryId": "dd16ee504458c23f3950a82a79ddd7b4",
+      "parentId": "cdafe03723d21f61aa14e96ec002471c",
+      "mediaId": null,
+      "name": "Probierpakete",
+      "breadcrumb": ["Tidenbohne", "Probierpakete"],
+      "path": "|cdafe03723d21f61aa14e96ec002471c|",
+      "level": 2,
+      "active": true,
+      "childCount": 0,
+      "visibleChildCount": 0,
+      "displayNestedProducts": true,
+      "parent": null,
+      "children": [],
+      "media": null,
+      "tags": null,
+      "cmsPageId": "01a20e4b9f577cd99952bc796d16fba5",
+      "cmsPageIdSwitched": false,
+      "linkType": null,
+      "linkNewTab": null,
+      "internalLink": null,
+      "externalLink": null,
+      "visible": true,
+      "type": "page",
+      "productAssignmentType": "product",
+      "description": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "keywords": null,
+      "customEntityTypeId": null,
+      "customFields": null,
+      "id": "8b39b704ba87e5f67998b82182eeeff4",
+      "seoUrl": "/store-api/category/8b39b704ba87e5f67998b82182eeeff4"
+    },
+    {
+      "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+      "translated": {
+        "breadcrumb": ["Tidenbohne", "Zubehör"],
+        "name": "Zubehör",
+        "customFields": {},
+        "linkType": null,
+        "internalLink": null,
+        "externalLink": null,
+        "linkNewTab": null,
+        "description": null,
+        "metaTitle": null,
+        "metaDescription": null,
+        "keywords": null
+      },
+      "afterCategoryId": "8b39b704ba87e5f67998b82182eeeff4",
+      "parentId": "cdafe03723d21f61aa14e96ec002471c",
+      "mediaId": null,
+      "name": "Zubehör",
+      "breadcrumb": ["Tidenbohne", "Zubehör"],
+      "path": "|cdafe03723d21f61aa14e96ec002471c|",
+      "level": 2,
+      "active": true,
+      "childCount": 2,
+      "visibleChildCount": 2,
+      "displayNestedProducts": true,
+      "parent": null,
+      "children": [
+        {
+          "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+          "translated": {
+            "breadcrumb": ["Tidenbohne", "Zubehör", "Mühlen"],
+            "name": "Mühlen",
+            "customFields": {},
+            "linkType": null,
+            "internalLink": null,
+            "externalLink": null,
+            "linkNewTab": null,
+            "description": null,
+            "metaTitle": null,
+            "metaDescription": null,
+            "keywords": null
+          },
+          "afterCategoryId": null,
+          "parentId": "fc8edac59f429e1a9249139bea6d785a",
+          "mediaId": null,
+          "name": "Mühlen",
+          "breadcrumb": ["Tidenbohne", "Zubehör", "Mühlen"],
+          "path": "|cdafe03723d21f61aa14e96ec002471c|fc8edac59f429e1a9249139bea6d785a|",
+          "level": 3,
+          "active": true,
+          "childCount": 0,
+          "visibleChildCount": 0,
+          "displayNestedProducts": true,
+          "parent": null,
+          "children": [],
+          "media": null,
+          "tags": null,
+          "cmsPageId": "01a20e4b9f577cd99952bc796d16fba5",
+          "cmsPageIdSwitched": false,
+          "linkType": null,
+          "linkNewTab": null,
+          "internalLink": null,
+          "externalLink": null,
+          "visible": true,
+          "type": "page",
+          "productAssignmentType": "product",
+          "description": null,
+          "metaTitle": null,
+          "metaDescription": null,
+          "keywords": null,
+          "customEntityTypeId": null,
+          "customFields": null,
+          "id": "b80927e200f00d9bad272248d5785119",
+          "seoUrl": "/store-api/category/b80927e200f00d9bad272248d5785119"
+        },
+        {
+          "versionId": "0fa91ce3e96a4bc2be4bd9ce752c3425",
+          "translated": {
+            "breadcrumb": ["Tidenbohne", "Zubehör", "Filter & Kannen"],
+            "name": "Filter & Kannen",
+            "customFields": {},
+            "linkType": null,
+            "internalLink": null,
+            "externalLink": null,
+            "linkNewTab": null,
+            "description": null,
+            "metaTitle": null,
+            "metaDescription": null,
+            "keywords": null
+          },
+          "afterCategoryId": "b80927e200f00d9bad272248d5785119",
+          "parentId": "fc8edac59f429e1a9249139bea6d785a",
+          "mediaId": null,
+          "name": "Filter & Kannen",
+          "breadcrumb": ["Tidenbohne", "Zubehör", "Filter & Kannen"],
+          "path": "|cdafe03723d21f61aa14e96ec002471c|fc8edac59f429e1a9249139bea6d785a|",
+          "level": 3,
+          "active": true,
+          "childCount": 0,
+          "visibleChildCount": 0,
+          "displayNestedProducts": true,
+          "parent": null,
+          "children": [],
+          "media": null,
+          "tags": null,
+          "cmsPageId": "01a20e4b9f577cd99952bc796d16fba5",
+          "cmsPageIdSwitched": false,
+          "linkType": null,
+          "linkNewTab": null,
+          "internalLink": null,
+          "externalLink": null,
+          "visible": true,
+          "type": "page",
+          "productAssignmentType": "product",
+          "description": null,
+          "metaTitle": null,
+          "metaDescription": null,
+          "keywords": null,
+          "customEntityTypeId": null,
+          "customFields": null,
+          "id": "dd34804a7d599780b8203a0940473d7e",
+          "seoUrl": "/store-api/category/dd34804a7d599780b8203a0940473d7e"
+        }
+      ],
+      "media": null,
+      "tags": null,
+      "cmsPageId": "01a20e4b9f577cd99952bc796d16fba5",
+      "cmsPageIdSwitched": false,
+      "linkType": null,
+      "linkNewTab": null,
+      "internalLink": null,
+      "externalLink": null,
+      "visible": true,
+      "type": "page",
+      "productAssignmentType": "product",
+      "description": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "keywords": null,
+      "customEntityTypeId": null,
+      "customFields": null,
+      "id": "fc8edac59f429e1a9249139bea6d785a",
+      "seoUrl": "/store-api/category/fc8edac59f429e1a9249139bea6d785a"
+    }
+  ]
+}

@@ -1,0 +1,526 @@
+{
+  "definitions": [
+    {
+      "id": "baf90e5050e99767ed8b0ad31aeb0d7d",
+      "name": "Röstgrad",
+      "translated": {
+        "name": "Röstgrad"
+      },
+      "position": 1,
+      "options": [
+        {
+          "id": "428eca09d2cf7be7927a8ae2012d9c7a",
+          "name": "hell",
+          "position": 1,
+          "translated": {
+            "name": "hell"
+          }
+        },
+        {
+          "id": "5155c4b03f5ce2bdfaf80640f44675a4",
+          "name": "mittel",
+          "position": 2,
+          "translated": {
+            "name": "mittel"
+          }
+        },
+        {
+          "id": "51a428d92408edd1edaa98b768aa160b",
+          "name": "dunkel",
+          "position": 3,
+          "translated": {
+            "name": "dunkel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "30c070fca43a1fd94bca217b8f0a8bb3",
+      "name": "Säure",
+      "translated": {
+        "name": "Säure"
+      },
+      "position": 2,
+      "options": [
+        {
+          "id": "e453c141f38b3c9b52f772b4433f20db",
+          "name": "niedrig",
+          "position": 1,
+          "translated": {
+            "name": "niedrig"
+          }
+        },
+        {
+          "id": "a2cf17f189ff8abaa80549b216cda39e",
+          "name": "mittel",
+          "position": 2,
+          "translated": {
+            "name": "mittel"
+          }
+        },
+        {
+          "id": "61253c3935664446462aea69a80d7ff0",
+          "name": "hoch",
+          "position": 3,
+          "translated": {
+            "name": "hoch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8877ded278ebf5a5cd7f7896d9da093b",
+      "name": "Zubereitung",
+      "translated": {
+        "name": "Zubereitung"
+      },
+      "position": 3,
+      "options": [
+        {
+          "id": "891c40e9f3ef87b119711250df213917",
+          "name": "AeroPress",
+          "position": 1,
+          "translated": {
+            "name": "AeroPress"
+          }
+        },
+        {
+          "id": "2c43ac9c8eec2c2779f4656695719f1e",
+          "name": "Cold Brew",
+          "position": 2,
+          "translated": {
+            "name": "Cold Brew"
+          }
+        },
+        {
+          "id": "ed9ef0df83ce8dd1f833e8211800c400",
+          "name": "Filtermaschine",
+          "position": 3,
+          "translated": {
+            "name": "Filtermaschine"
+          }
+        },
+        {
+          "id": "c5fab4134444271d50b91783c9e386d0",
+          "name": "French Press",
+          "position": 4,
+          "translated": {
+            "name": "French Press"
+          }
+        },
+        {
+          "id": "c1135029e0aa6e0a7b02d953074e7b27",
+          "name": "Handfilter",
+          "position": 5,
+          "translated": {
+            "name": "Handfilter"
+          }
+        },
+        {
+          "id": "b1bd445ca6c00d34cb2428880a97e7fe",
+          "name": "Herdkanne",
+          "position": 6,
+          "translated": {
+            "name": "Herdkanne"
+          }
+        },
+        {
+          "id": "6fa967544c16e729b6141a50fda0a9bd",
+          "name": "Siebträger",
+          "position": 7,
+          "translated": {
+            "name": "Siebträger"
+          }
+        },
+        {
+          "id": "7e993a77ad983507c4dc442d821b08d3",
+          "name": "Vollautomat",
+          "position": 8,
+          "translated": {
+            "name": "Vollautomat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f7a8d8e601669279267fe1976f531896",
+      "name": "Herkunft",
+      "translated": {
+        "name": "Herkunft"
+      },
+      "position": 4,
+      "options": [
+        {
+          "id": "2748587b501dabc90dab65f04ad79354",
+          "name": "Äthiopien",
+          "position": 1,
+          "translated": {
+            "name": "Äthiopien"
+          }
+        },
+        {
+          "id": "2e0180957d72b5af3c6702b3d6c248ae",
+          "name": "Blend",
+          "position": 2,
+          "translated": {
+            "name": "Blend"
+          }
+        },
+        {
+          "id": "fa19c76cd5cb304fa5f944016ab6954b",
+          "name": "Brasilien",
+          "position": 3,
+          "translated": {
+            "name": "Brasilien"
+          }
+        },
+        {
+          "id": "df1c951af5e94d932025c51bfb201053",
+          "name": "Guatemala",
+          "position": 4,
+          "translated": {
+            "name": "Guatemala"
+          }
+        },
+        {
+          "id": "d1574fe717fbc58198b3034068b93771",
+          "name": "Honduras",
+          "position": 5,
+          "translated": {
+            "name": "Honduras"
+          }
+        },
+        {
+          "id": "0b25ea6a5f7c94645ebf03194ea29c6d",
+          "name": "Indien",
+          "position": 6,
+          "translated": {
+            "name": "Indien"
+          }
+        },
+        {
+          "id": "a9574a6d3073ebb864e25f747ba44aa1",
+          "name": "Kenia",
+          "position": 7,
+          "translated": {
+            "name": "Kenia"
+          }
+        },
+        {
+          "id": "f26dbf117c1cec2d9f9844905cafb813",
+          "name": "Kolumbien",
+          "position": 8,
+          "translated": {
+            "name": "Kolumbien"
+          }
+        },
+        {
+          "id": "d4e8b672200ef7986eadf17491d336b0",
+          "name": "Peru",
+          "position": 9,
+          "translated": {
+            "name": "Peru"
+          }
+        },
+        {
+          "id": "776988d2fea01099e924f3cb014972ee",
+          "name": "Ruanda",
+          "position": 10,
+          "translated": {
+            "name": "Ruanda"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cba0b1f27a9d084ddb750edeb65a490b",
+      "name": "Geschmack",
+      "translated": {
+        "name": "Geschmack"
+      },
+      "position": 5,
+      "options": [
+        {
+          "id": "df79ea5dbc39d51411d5a0d49e8434f2",
+          "name": "Beere",
+          "position": 1,
+          "translated": {
+            "name": "Beere"
+          }
+        },
+        {
+          "id": "20ac3f775315066c130c7498ca901808",
+          "name": "Blumig",
+          "position": 2,
+          "translated": {
+            "name": "Blumig"
+          }
+        },
+        {
+          "id": "e1ccd959b6f293e89bd9e4a20f70c59e",
+          "name": "Karamell",
+          "position": 3,
+          "translated": {
+            "name": "Karamell"
+          }
+        },
+        {
+          "id": "804d466848efb5148ab029c7cc689c6a",
+          "name": "Nuss",
+          "position": 4,
+          "translated": {
+            "name": "Nuss"
+          }
+        },
+        {
+          "id": "156f2347948f709251b6df85a094daad",
+          "name": "Schokolade",
+          "position": 5,
+          "translated": {
+            "name": "Schokolade"
+          }
+        },
+        {
+          "id": "a903de42f2eca81c93c5f6bb21227186",
+          "name": "Würzig",
+          "position": 6,
+          "translated": {
+            "name": "Würzig"
+          }
+        },
+        {
+          "id": "a00815d20302a1ed45fa750ea4e6f54c",
+          "name": "Zitrus",
+          "position": 7,
+          "translated": {
+            "name": "Zitrus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "befdfd66b14718c0f51eb2fcff140e7e",
+      "name": "Gewicht",
+      "translated": {
+        "name": "Gewicht"
+      },
+      "position": 6,
+      "options": [
+        {
+          "id": "70404f0c1d24385bebc99e3f46d122d0",
+          "name": "250 g",
+          "position": 1,
+          "translated": {
+            "name": "250 g"
+          }
+        },
+        {
+          "id": "0b6b4004b2d34c043a532897bd93a436",
+          "name": "500 g",
+          "position": 2,
+          "translated": {
+            "name": "500 g"
+          }
+        },
+        {
+          "id": "81ce1904f59931aba4b4b3d7f437e413",
+          "name": "1 kg",
+          "position": 3,
+          "translated": {
+            "name": "1 kg"
+          }
+        }
+      ]
+    }
+  ],
+  "reducedHell": [
+    {
+      "id": "baf90e5050e99767ed8b0ad31aeb0d7d",
+      "name": "Röstgrad",
+      "translated": {
+        "name": "Röstgrad"
+      },
+      "position": 1,
+      "options": [
+        {
+          "id": "428eca09d2cf7be7927a8ae2012d9c7a",
+          "name": "hell",
+          "position": 1,
+          "translated": {
+            "name": "hell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "30c070fca43a1fd94bca217b8f0a8bb3",
+      "name": "Säure",
+      "translated": {
+        "name": "Säure"
+      },
+      "position": 2,
+      "options": [
+        {
+          "id": "a2cf17f189ff8abaa80549b216cda39e",
+          "name": "mittel",
+          "position": 2,
+          "translated": {
+            "name": "mittel"
+          }
+        },
+        {
+          "id": "61253c3935664446462aea69a80d7ff0",
+          "name": "hoch",
+          "position": 3,
+          "translated": {
+            "name": "hoch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8877ded278ebf5a5cd7f7896d9da093b",
+      "name": "Zubereitung",
+      "translated": {
+        "name": "Zubereitung"
+      },
+      "position": 3,
+      "options": [
+        {
+          "id": "891c40e9f3ef87b119711250df213917",
+          "name": "AeroPress",
+          "position": 1,
+          "translated": {
+            "name": "AeroPress"
+          }
+        },
+        {
+          "id": "ed9ef0df83ce8dd1f833e8211800c400",
+          "name": "Filtermaschine",
+          "position": 3,
+          "translated": {
+            "name": "Filtermaschine"
+          }
+        },
+        {
+          "id": "c5fab4134444271d50b91783c9e386d0",
+          "name": "French Press",
+          "position": 4,
+          "translated": {
+            "name": "French Press"
+          }
+        },
+        {
+          "id": "c1135029e0aa6e0a7b02d953074e7b27",
+          "name": "Handfilter",
+          "position": 5,
+          "translated": {
+            "name": "Handfilter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f7a8d8e601669279267fe1976f531896",
+      "name": "Herkunft",
+      "translated": {
+        "name": "Herkunft"
+      },
+      "position": 4,
+      "options": [
+        {
+          "id": "2748587b501dabc90dab65f04ad79354",
+          "name": "Äthiopien",
+          "position": 1,
+          "translated": {
+            "name": "Äthiopien"
+          }
+        },
+        {
+          "id": "a9574a6d3073ebb864e25f747ba44aa1",
+          "name": "Kenia",
+          "position": 7,
+          "translated": {
+            "name": "Kenia"
+          }
+        },
+        {
+          "id": "776988d2fea01099e924f3cb014972ee",
+          "name": "Ruanda",
+          "position": 10,
+          "translated": {
+            "name": "Ruanda"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cba0b1f27a9d084ddb750edeb65a490b",
+      "name": "Geschmack",
+      "translated": {
+        "name": "Geschmack"
+      },
+      "position": 5,
+      "options": [
+        {
+          "id": "df79ea5dbc39d51411d5a0d49e8434f2",
+          "name": "Beere",
+          "position": 1,
+          "translated": {
+            "name": "Beere"
+          }
+        },
+        {
+          "id": "20ac3f775315066c130c7498ca901808",
+          "name": "Blumig",
+          "position": 2,
+          "translated": {
+            "name": "Blumig"
+          }
+        },
+        {
+          "id": "a00815d20302a1ed45fa750ea4e6f54c",
+          "name": "Zitrus",
+          "position": 7,
+          "translated": {
+            "name": "Zitrus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "befdfd66b14718c0f51eb2fcff140e7e",
+      "name": "Gewicht",
+      "translated": {
+        "name": "Gewicht"
+      },
+      "position": 6,
+      "options": [
+        {
+          "id": "70404f0c1d24385bebc99e3f46d122d0",
+          "name": "250 g",
+          "position": 1,
+          "translated": {
+            "name": "250 g"
+          }
+        },
+        {
+          "id": "0b6b4004b2d34c043a532897bd93a436",
+          "name": "500 g",
+          "position": 2,
+          "translated": {
+            "name": "500 g"
+          }
+        },
+        {
+          "id": "81ce1904f59931aba4b4b3d7f437e413",
+          "name": "1 kg",
+          "position": 3,
+          "translated": {
+            "name": "1 kg"
+          }
+        }
+      ]
+    }
+  ]
+}
