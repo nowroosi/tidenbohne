@@ -42,11 +42,45 @@ importers:
         specifier: ^8
         version: 8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
 
+  packages/catalog:
+    dependencies:
+      '@shopware/api-client':
+        specifier: ^1.8.0
+        version: 1.8.0
+    devDependencies:
+      '@eslint/js':
+        specifier: ^9
+        version: 9.39.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      eslint:
+        specifier: ^9
+        version: 9.39.5(jiti@2.7.0)
+      eslint-config-prettier:
+        specifier: ^10
+        version: 10.1.9(eslint@9.39.5(jiti@2.7.0))
+      globals:
+        specifier: ^17
+        version: 17.14.0
+      tsx:
+        specifier: ^4.23
+        version: 4.23.15
+      typescript:
+        specifier: ^5.9
+        version: 5.9.3
+      typescript-eslint:
+        specifier: ^8
+        version: 8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+
   storefront:
     dependencies:
       '@shopware/api-client':
         specifier: ^1.8.0
         version: 1.8.0
+      '@tidenbohne/catalog':
+        specifier: workspace:^
+        version: link:../packages/catalog
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.16)(@types/node@24.19.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)

@@ -1,7 +1,7 @@
 import type { Schemas } from "@shopware/api-client/store-api-types";
-import { slugify } from "../slug";
-import { FILTER_GROUP_KEYS, PROPERTY_GROUPS, propertyKeyByGroupName } from "./properties";
-import type { FilterGroup, SortOption } from "./types";
+import { slugify } from "@tidenbohne/catalog";
+import { FILTER_GROUP_KEYS, PROPERTY_GROUPS, propertyKeyByGroupName } from "@tidenbohne/catalog";
+import type { FilterGroup, SortOption } from "@tidenbohne/catalog";
 
 type PropertyGroupEntity = Schemas["PropertyGroup"];
 

@@ -8,7 +8,7 @@ import { CategoryListing } from "@/components/listing/CategoryListing";
 import { ListingSkeleton } from "@/components/listing/ListingSkeleton";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { getCategoryByPath, getCategoryTree } from "@/lib/catalog/queries";
-import type { CategoryNode } from "@/lib/catalog/types";
+import type { CategoryNode } from "@tidenbohne/catalog";
 
 /** All category paths are known at build time (e.g. /kaffee/espresso). */
 export async function generateStaticParams() {

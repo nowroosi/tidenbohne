@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { CategoryNode } from "@/lib/catalog/types";
+import type { CategoryNode } from "@tidenbohne/catalog";
 import { cx } from "@/lib/cx";
 
 /** Main navigation; the active section is a primary-soft pill with aria-current. */

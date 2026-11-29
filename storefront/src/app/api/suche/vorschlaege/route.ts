@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { formatPrice } from "@/lib/catalog/format";
+import { formatPrice } from "@tidenbohne/catalog";
 import { suggestProducts } from "@/lib/catalog/queries";
 
 export interface SearchSuggestion {

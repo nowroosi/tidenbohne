@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTransition, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import type { FilterGroup } from "@/lib/catalog/types";
+import type { FilterGroup } from "@tidenbohne/catalog";
 import { cx } from "@/lib/cx";
 
 interface FilterFormProps {

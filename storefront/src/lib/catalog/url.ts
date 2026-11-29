@@ -1,4 +1,4 @@
-import type { FilterGroup } from "./types";
+import type { FilterGroup } from "@tidenbohne/catalog";
 
 /** Builds a listing URL from filter groups, with one option toggled/removed or all filters cleared. */
 export function listingHref(

@@ -1,4 +1,4 @@
-import type { Price } from "./types";
+import type { Price } from "./types.js";
 
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 

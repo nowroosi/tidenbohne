@@ -10,7 +10,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { removeCartItem, updateCartItem, type CartResult } from "@/lib/cart/actions";
 import type { CartItem } from "@/lib/cart/types";
-import { formatBasePriceLine, formatPrice } from "@/lib/catalog/format";
+import { formatBasePriceLine, formatPrice } from "@tidenbohne/catalog";
 import { cx } from "@/lib/cx";
 import { SHOP } from "@/lib/shop";
 import { useCart } from "./CartProvider";

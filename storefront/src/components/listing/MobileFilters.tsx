@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import type { FilterGroup } from "@/lib/catalog/types";
+import type { FilterGroup } from "@tidenbohne/catalog";
 import { selectionKey } from "@/lib/catalog/url";
 import { FilterForm } from "./FilterForm";
 

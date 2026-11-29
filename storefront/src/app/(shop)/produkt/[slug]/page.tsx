@@ -11,14 +11,14 @@ import { Badge } from "@/components/ui/Badge";
 import { BenefitList } from "@/components/ui/BenefitList";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { findCategoryById } from "@/lib/catalog/mappers";
+import { findCategoryById } from "@tidenbohne/catalog";
 import {
   getAllProductSlugs,
   getCategoryTree,
   getPairings,
   getProductBySlug,
 } from "@/lib/catalog/queries";
-import type { CategoryNode, ProductDetail } from "@/lib/catalog/types";
+import type { CategoryNode, ProductDetail } from "@tidenbohne/catalog";
 
 export async function generateStaticParams() {
   return (await getAllProductSlugs()).map((slug) => ({ slug }));

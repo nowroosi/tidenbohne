@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { Badge } from "@/components/ui/Badge";
-import type { ProductSummary } from "@/lib/catalog/types";
+import type { ProductSummary } from "@tidenbohne/catalog";
 import { cx } from "@/lib/cx";
 import { PriceTag } from "./PriceTag";
 import { ProductVisual } from "./ProductVisual";

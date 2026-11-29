@@ -1,6 +1,6 @@
 import { Icon } from "@/components/ui/Icon";
 import type { IconName } from "@/components/ui/icons";
-import { formatPrice } from "@/lib/catalog/format";
+import { formatPrice } from "@tidenbohne/catalog";
 import { SHOP } from "@/lib/shop";
 
 const ITEMS: Array<[IconName, string]> = [

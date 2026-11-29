@@ -1,19 +1,18 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, it } from "node:test";
 import type { Schemas } from "@shopware/api-client/store-api-types";
-import { formatBasePriceLine, formatPrice, formatWeight } from "./format";
+import { formatBasePriceLine, formatPrice, formatWeight } from "./format.js";
 import {
   findCategoryByPath,
   mapCategoryTree,
   mapProductDetail,
   mapProductSummary,
-} from "./mappers";
+} from "./mappers.js";
 
 /** Real Store API responses captured from the seeded instance. */
 const fixture = JSON.parse(
-  readFileSync(join(__dirname, "__fixtures__", "store-api.json"), "utf8"),
+  readFileSync(new URL("./__fixtures__/store-api.json", import.meta.url), "utf8"),
 ) as {
   coffee: Schemas["Product"];
   coffeeVariants: Schemas["Product"][];

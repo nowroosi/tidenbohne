@@ -1,4 +1,4 @@
-import type { PropertyKey } from "./types";
+import type { PropertyKey } from "./types.js";
 
 /**
  * Shopware property groups (German names as seeded) mapped to stable keys and

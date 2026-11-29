@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
-import { formatPrice } from "@/lib/catalog/format";
-import type { ProductVariant } from "@/lib/catalog/types";
+import { formatPrice } from "@tidenbohne/catalog";
+import type { ProductVariant } from "@tidenbohne/catalog";
 
 interface WeightSelectorProps {
   variants: ProductVariant[];

@@ -9,7 +9,7 @@ import { Marquee } from "@/components/ui/Marquee";
 import { PhotoSlot, type PhotoArt } from "@/components/ui/PhotoSlot";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { findCategoryByPath } from "@/lib/catalog/mappers";
+import { findCategoryByPath } from "@tidenbohne/catalog";
 import { getCategoryTree, getProductsByBadge } from "@/lib/catalog/queries";
 
 /**

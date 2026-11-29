@@ -1,5 +1,5 @@
-import { formatBasePriceLine, formatPrice } from "@/lib/catalog/format";
-import type { Price } from "@/lib/catalog/types";
+import { formatBasePriceLine, formatPrice } from "@tidenbohne/catalog";
+import type { Price } from "@tidenbohne/catalog";
 import { cx } from "@/lib/cx";
 
 /** Price with the base price line next to it, always (PAngV; design system: Preise). */

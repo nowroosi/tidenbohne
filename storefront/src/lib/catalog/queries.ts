@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createStoreClient } from "../shopware/client";
-import { slugify } from "../slug";
+import { slugify } from "@tidenbohne/catalog";
 import {
   aggregationGroups,
   buildFilterGroups,
@@ -16,8 +16,8 @@ import {
   mapCategoryTree,
   mapProductDetail,
   mapProductSummary,
-} from "./mappers";
-import type { CategoryNode, Listing, ProductDetail, ProductSummary } from "./types";
+} from "@tidenbohne/catalog";
+import type { CategoryNode, Listing, ProductDetail, ProductSummary } from "@tidenbohne/catalog";
 
 /**
  * Catalog queries. Catalog data is the same for every visitor, so it is cached

@@ -1,4 +1,4 @@
-import type { TasteProfile as Taste } from "@/lib/catalog/types";
+import type { TasteProfile as Taste } from "@tidenbohne/catalog";
 import { cx } from "@/lib/cx";
 
 // Labels per level from the design system (TasteProfile).

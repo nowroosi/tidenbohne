@@ -1,4 +1,4 @@
-import type { Price, ProductKind } from "../catalog/types";
+import type { Price, ProductKind } from "@tidenbohne/catalog";
 
 export interface CartItem {
   /** Line item ID (used to change or remove it). */

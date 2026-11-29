@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
-import type { FilterGroup } from "@/lib/catalog/types";
+import type { FilterGroup } from "@tidenbohne/catalog";
 import { listingHref } from "@/lib/catalog/url";
 
 /** Active filters as removable chips above the grid, plus "Alle zurücksetzen". */

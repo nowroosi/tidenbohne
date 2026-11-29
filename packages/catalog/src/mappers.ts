@@ -1,7 +1,7 @@
 import type { Schemas } from "@shopware/api-client/store-api-types";
-import { slugify } from "../slug";
-import { formatWeight } from "./format";
-import { propertyKeyByGroupName, TASTE_SCALE } from "./properties";
+import { slugify } from "./slug.js";
+import { formatWeight } from "./format.js";
+import { propertyKeyByGroupName, TASTE_SCALE } from "./properties.js";
 import type {
   Badge,
   CategoryNode,
@@ -10,7 +10,7 @@ import type {
   ProductSummary,
   ProductVariant,
   PropertyKey,
-} from "./types";
+} from "./types.js";
 
 type ShopwareProduct = Schemas["Product"];
 /** Common shape of calculatedPrice and calculatedCheapestPrice. */

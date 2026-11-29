@@ -6,7 +6,7 @@ import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
-import type { ProductDetail } from "@/lib/catalog/types";
+import type { ProductDetail } from "@tidenbohne/catalog";
 import { PriceTag } from "./PriceTag";
 import { WeightSelector } from "./WeightSelector";
 

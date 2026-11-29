@@ -10,9 +10,9 @@
     "pnpm": ">=9"
   },
   "scripts": {
-    "dev": "pnpm --parallel -r dev",
-    "dev:storefront": "pnpm --filter storefront dev",
-    "dev:advisor": "pnpm --filter advisor dev",
+    "dev": "pnpm build:packages && pnpm --parallel -r dev",
+    "dev:storefront": "pnpm build:packages && pnpm --filter storefront dev",
+    "dev:advisor": "pnpm build:packages && pnpm --filter advisor dev",
     "build": "pnpm -r build",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
@@ -26,7 +26,8 @@
     "test": "pnpm -r --if-present test",
     "shopware:seed": "pnpm --filter shopware-tools seed",
     "shopware:test": "pnpm --filter shopware-tools test:store-api",
-    "shopware:remove-demo-data": "pnpm --filter shopware-tools remove-demo-data"
+    "shopware:remove-demo-data": "pnpm --filter shopware-tools remove-demo-data",
+    "build:packages": "pnpm --filter './packages/*' build"
   },
   "devDependencies": {
     "prettier": "^3.10",

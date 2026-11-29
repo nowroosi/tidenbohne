@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { IconButton } from "@/components/ui/IconButton";
-import type { CategoryNode } from "@/lib/catalog/types";
+import type { CategoryNode } from "@tidenbohne/catalog";
 
 /** Navigation drawer for small screens, built on the native <dialog> (focus trap, Escape). */
 export function MobileMenu({ categories }: { categories: CategoryNode[] }) {

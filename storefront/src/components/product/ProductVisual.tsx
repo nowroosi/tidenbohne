@@ -1,4 +1,4 @@
-import type { ProductKind } from "@/lib/catalog/types";
+import type { ProductKind } from "@tidenbohne/catalog";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { ProductImage, type ProductImageTone } from "./ProductImage";
 

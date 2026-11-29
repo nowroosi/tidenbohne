@@ -1,6 +1,5 @@
 import type { Schemas } from "@shopware/api-client/store-api-types";
-import { mapPrice } from "../catalog/mappers";
-import type { ProductKind } from "../catalog/types";
+import { mapPrice, type ProductKind } from "@tidenbohne/catalog";
 import type { Cart, CartItem, CartMessage } from "./types";
 
 type ShopwareCart = Schemas["Cart"];

@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useId } from "react";
 import { Icon } from "@/components/ui/Icon";
-import type { SortOption } from "@/lib/catalog/types";
+import type { SortOption } from "@tidenbohne/catalog";
 
 /** Native select as a pill (design system: SortSelect); the choice goes into the URL. */
 export function SortSelect({
