@@ -31,3 +31,33 @@ Kurznotizen zu wichtigen Entscheidungen, Grundlage für die Case Study. Format: 
 - **Kontext:** In Phase 0 braucht der Advisor nur einen Health-Endpunkt.
 - **Entscheidung:** `node:http` und TypeScript (ESM, `NodeNext`), `tsx` für den Dev-Modus, `tsc` für den Build. Das Framework (z. B. Fastify oder Hono) wird in Phase 3 gewählt.
 - **Begründung:** Keine Abhängigkeit, bevor die Anforderungen (Streaming, Validierung) klar sind.
+
+## 006 – `dockware/shopware` statt `dockware/dev`
+
+- **Kontext:** `dockware/dev` und `dockware/play` werden seit September 2025 nicht mehr aktualisiert (letzter Stand Shopware 6.7.2.2).
+- **Entscheidung:** Das aktiv gepflegte Nachfolge-Image `dockware/shopware` mit fester Version (6.7.16.2), Port 8090, benannte Volumes für Datenbank und Installation.
+- **Begründung:** Aktuelle Shopware-Version mit Sicherheitsupdates. Die feste Version macht das Setup reproduzierbar, und die Volumes überleben das Neuerstellen des Containers. `SHOP_DOMAIN=localhost:8090` sorgt dafür, dass Shopware URLs (z. B. Medien) mit dem richtigen Port erzeugt.
+
+## 007 – Katalog-Seed über die Admin-Sync-API statt CSV-Import im Admin
+
+- **Kontext:** 40 Produkte mit Varianten, Eigenschaften und Kategorien sollen auf jeder frischen Instanz identisch entstehen.
+- **Entscheidung:** Eigenes TypeScript-Skript (`pnpm shopware:seed`). Es liest ein gut lesbares CSV, validiert es gegen die im Code definierte Katalogstruktur und schreibt alles in einem Request über `POST /api/_action/sync`.
+- **Begründung:** Reproduzierbar und versioniert. Deterministische IDs (MD5 aus fachlichen Schlüsseln wie der Artikelnummer) machen den Seed idempotent: Ein zweiter Lauf aktualisiert, statt zu duplizieren. Many-to-many-Zuordnungen werden vor dem Upsert per Criteria-Delete geleert, damit auch Entfernungen im CSV wirken. Das Shopware-Importprofil hätte Property- und Kategorie-IDs im CSV verlangt und lässt sich schlecht automatisieren.
+
+## 008 – Gewicht als Variante, Grundpreis pro kg
+
+- **Kontext:** Röstereien verkaufen denselben Kaffee in mehreren Größen.
+- **Entscheidung:** Kaffee ist ein Hauptprodukt mit drei Varianten (250 g, 500 g, 1 kg) mit eigenem Preis. Im Listing erscheint nur das Hauptprodukt (`variantListingConfig.displayParent`). Jede Variante hat Maßeinheit, Inhalt und Bezugsmenge für den Grundpreis.
+- **Begründung:** Realistisches Datenmodell und ein gutes Showcase für den Variantenwechsel auf der Produktseite. Der Grundpreis ist in Deutschland Pflicht (Preisangabenverordnung) und zeigt Agenturen, dass rechtliche Anforderungen mitgedacht sind. Kaffee wird mit 7 % besteuert, Zubehör mit 19 %.
+
+## 009 – Message Queue headless abarbeiten
+
+- **Kontext:** Shopware indexiert bei großen Schreibvorgängen nur einen Teil sofort und legt den Rest in die Message Queue. Ohne geöffneten Admin (Browser-Worker) lief kein Worker: Nach dem ersten Seed fehlten 27 von 40 Produkten in Listing und Suche. Gefunden haben das die Store-API-Tests.
+- **Entscheidung:** (1) Der Seed arbeitet die Queue am Ende selbst ab (`POST /api/_action/message-queue/consume`), bis sie leer ist. (2) `SW_TASKS_ENABLED=1` startet im Container Cron-Jobs für `messenger:consume` und `scheduled-task:run`.
+- **Begründung:** Der Seed ist deterministisch fertig, wenn er zurückkehrt. Der Cron-Worker entspricht dem empfohlenen Produktionsbetrieb (CLI-Worker statt Admin-Worker) und hält auch spätere Hintergrundaufgaben am Laufen.
+
+## 010 – Store-API-Tests mit `node:test` und `@shopware/api-client`
+
+- **Kontext:** Die Store API soll vor dem Bau der Storefront nachweisbar funktionieren.
+- **Entscheidung:** Integrationstests mit dem eingebauten Node-Testrunner und demselben typisierten Client, den die Storefront nutzen wird. Die Erwartungen leiten die Tests aus `products.csv` ab. Dazu kommen Unit-Tests für CSV-Validierung und Payload-Aufbau ohne laufendes Shopware.
+- **Begründung:** Kein zusätzliches Test-Framework nötig. Die Tests prüfen gleichzeitig die Client-Integration, und Katalogänderungen brechen sie nicht. Die Unit-Tests laufen in CI auch ohne Docker.
