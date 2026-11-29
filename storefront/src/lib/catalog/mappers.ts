@@ -7,7 +7,6 @@ import type {
   CategoryNode,
   Price,
   ProductDetail,
-  ProductKind,
   ProductSummary,
   ProductVariant,
   PropertyKey,

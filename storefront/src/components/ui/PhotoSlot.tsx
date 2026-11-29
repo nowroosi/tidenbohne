@@ -73,8 +73,14 @@ const RATIOS = {
   wide: "aspect-video",
 };
 
+const RADIUS = { sm: "rounded-sm", md: "rounded-md", lg: "rounded-lg", xl: "rounded-xl" };
+
 interface PhotoSlotProps {
   label: string;
+  /** Corner radius; radius-xl by default (design system: photos). */
+  radius?: keyof typeof RADIUS;
+  /** Hide the "Foto: …" label (small thumbnails). */
+  hideLabel?: boolean;
   art?: PhotoArt;
   tone?: keyof typeof TONES;
   ratio?: keyof typeof RATIOS;
@@ -87,6 +93,8 @@ export function PhotoSlot({
   art = "cup",
   tone = "coffee",
   ratio = "landscape",
+  radius = "xl",
+  hideLabel,
   className,
 }: PhotoSlotProps) {
   return (
@@ -94,7 +102,8 @@ export function PhotoSlot({
       role="img"
       aria-label={`Platzhalter: ${label}`}
       className={cx(
-        "relative flex w-full items-center justify-center overflow-hidden rounded-xl",
+        "relative flex w-full items-center justify-center overflow-hidden",
+        RADIUS[radius],
         TONES[tone],
         RATIOS[ratio],
         className,
@@ -114,6 +123,7 @@ export function PhotoSlot({
       </svg>
       <span
         aria-hidden="true"
+        hidden={hideLabel}
         className="absolute bottom-4 left-4 inline-flex h-7 items-center gap-2 rounded-full bg-surface-raised px-3 text-caption font-semibold text-ink-muted"
       >
         <Icon name="cup" size={14} />

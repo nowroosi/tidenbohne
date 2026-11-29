@@ -257,6 +257,33 @@
   }
 }
 
+/* Keyframes from the design system's component stylesheet. */
+@keyframes tb-slide-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+@keyframes tb-pop {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+@keyframes tb-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes tb-dot {
+  30% {
+    opacity: 1;
+  }
+}
+
 /* Motion is off for people who ask for it (design system: Bewegung). */
 @media (prefers-reduced-motion: reduce) {
   *,

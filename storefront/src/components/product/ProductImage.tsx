@@ -11,6 +11,8 @@ const GROUND: Record<ProductImageTone, string> = {
 
 interface ProductImageProps {
   name: string;
+  /** Corner radius; radius-md by default (design system: product images in cards). */
+  radius?: "sm" | "md" | "lg";
   tone?: ProductImageTone;
   /** Content shown on the label, e.g. "250 g". */
   content?: string;
@@ -33,6 +35,7 @@ export function ProductImage({
   tone = "neutral",
   content = "250 g",
   tall,
+  radius = "md",
   className,
 }: ProductImageProps) {
   return (
@@ -40,7 +43,8 @@ export function ProductImage({
       role="img"
       aria-label={`Kraftpapier-Beutel ${name}`}
       className={cx(
-        "relative block w-full overflow-hidden rounded-md bg-surface",
+        "relative block w-full overflow-hidden bg-surface",
+        { sm: "rounded-sm", md: "rounded-md", lg: "rounded-lg" }[radius],
         tall ? "aspect-[4/5]" : "aspect-square",
         className,
       )}

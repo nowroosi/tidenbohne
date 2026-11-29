@@ -11,6 +11,8 @@ interface ButtonStyleOptions {
   variant?: ButtonVariant;
   size?: ButtonSize;
   fullWidth?: boolean;
+  /** Tighter padding and body-sm text below the sm breakpoint (narrow product cards). */
+  compactOnMobile?: boolean;
 }
 
 // Each property is set exactly once per variant/size: Tailwind resolves
@@ -36,15 +38,18 @@ export function buttonClasses({
   variant = "primary",
   size = "md",
   fullWidth,
+  compactOnMobile,
 }: ButtonStyleOptions = {}) {
   return cx(
     "group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px]",
     "cursor-pointer transition-colors duration-(--duration-fast) focus-visible:focus-ring",
     "disabled:cursor-not-allowed disabled:border-transparent disabled:bg-surface disabled:text-ink-muted",
     "aria-busy:cursor-progress",
-    SIZES[size],
+    compactOnMobile && size === "md"
+      ? "h-(--control-md) text-body-sm font-semibold sm:text-label"
+      : SIZES[size],
     // Ghost buttons are tighter (design system: padding space-3).
-    variant === "ghost" ? "px-3" : PADDING[size],
+    variant === "ghost" ? "px-3" : compactOnMobile ? "px-4 sm:px-6" : PADDING[size],
     VARIANTS[variant],
     fullWidth && "w-full",
   );
@@ -102,6 +107,7 @@ export function Button({
   variant,
   size = "md",
   fullWidth,
+  compactOnMobile,
   loading,
   iconLeft,
   iconRight,
@@ -113,7 +119,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={cx(buttonClasses({ variant, size, fullWidth }), className)}
+      className={cx(buttonClasses({ variant, size, fullWidth, compactOnMobile }), className)}
       aria-busy={loading || undefined}
       {...rest}
     >
