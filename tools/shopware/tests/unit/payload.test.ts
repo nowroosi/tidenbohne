@@ -120,6 +120,23 @@ describe("buildSyncOperations", () => {
     );
   });
 
+  it("writes group and option positions into the translations (translated field in 6.7)", () => {
+    const groups = byKey("property-groups").payload as Payload[];
+    const roast = groups.find((g) => g.translations["lang-de"].name === "Röstgrad")!;
+    assert.equal(roast.translations["lang-de"].position, 1);
+    assert.deepEqual(
+      roast.options.map((o: Payload) => [
+        o.translations["lang-de"].name,
+        o.translations["lang-de"].position,
+      ]),
+      [
+        ["hell", 1],
+        ["mittel", 2],
+        ["dunkel", 3],
+      ],
+    );
+  });
+
   it("stores badges as tags and the URL slug as custom field", () => {
     const coffee = product("TB-ESP-001");
     assert.deepEqual(coffee.tags, [{ id: ids.tag("Bestseller") }]);

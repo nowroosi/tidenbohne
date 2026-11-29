@@ -99,6 +99,23 @@ describe("product listing", () => {
     }
   });
 
+  it("orders filter groups and options as defined in the catalog", async () => {
+    const { data } = await listing("coffee");
+    type Group = { translated: { name: string }; options: { translated: { name: string } }[] };
+    const groups = (data.aggregations as unknown as { properties: { entities: Group[] } })
+      .properties.entities;
+    const roast = groups.find((g) => g.translated.name === "Röstgrad");
+    assert.deepEqual(
+      roast?.options.map((o) => o.translated.name),
+      ["hell", "mittel", "dunkel"],
+    );
+    const weight = groups.find((g) => g.translated.name === "Gewicht");
+    assert.deepEqual(
+      weight?.options.map((o) => o.translated.name),
+      ["250 g", "500 g", "1 kg"],
+    );
+  });
+
   it("sorts by price ascending", async () => {
     const { data } = await listing("accessories", { order: "price-asc" });
     const prices = data.elements.map((p) => p.calculatedPrice?.totalPrice ?? 0);

@@ -86,18 +86,18 @@ function buildCategories(context: SeedContext) {
   });
 }
 
+// `position` is a translated field in Shopware 6.7, so it goes into the translations.
 function buildPropertyGroups(context: SeedContext) {
-  return PROPERTY_GROUPS.map((group) => ({
+  return PROPERTY_GROUPS.map((group, groupIndex) => ({
     id: ids.propertyGroup(group.key),
     displayType: "text",
     sortingType: group.sortingType,
     filterable: true,
     visibleOnProductDetailPage: true,
-    translations: translations(context, { name: group.name }),
+    translations: translations(context, { name: group.name, position: groupIndex + 1 }),
     options: group.options.map((option, index) => ({
       id: ids.propertyOption(group.key, option),
-      position: index + 1,
-      translations: translations(context, { name: option }),
+      translations: translations(context, { name: option, position: index + 1 }),
     })),
   }));
 }
