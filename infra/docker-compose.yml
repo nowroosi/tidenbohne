@@ -1,0 +1,25 @@
+name: tidenbohne
+
+services:
+  shopware:
+    # dockware/shopware is the maintained successor of dockware/dev and dockware/play.
+    # Single container: Apache, PHP, MySQL and a pre-installed Shopware.
+    image: dockware/shopware:${SHOPWARE_VERSION:-6.7.16.2}
+    container_name: tidenbohne-shopware
+    ports:
+      - "${SHOPWARE_PORT:-8090}:80"
+    environment:
+      # Sets APP_URL and the sales channel domains so that generated URLs
+      # (media, links) include the mapped host port.
+      SHOP_DOMAIN: localhost:${SHOPWARE_PORT:-8090}
+      TZ: Europe/Berlin
+    volumes:
+      # Named volumes are pre-populated from the image on first start and keep
+      # database and installation across container re-creation.
+      - shopware-db:/var/lib/mysql
+      - shopware-html:/var/www/html
+    restart: unless-stopped
+
+volumes:
+  shopware-db:
+  shopware-html:
