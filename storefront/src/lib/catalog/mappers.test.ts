@@ -64,7 +64,7 @@ describe("mapProductDetail", () => {
       ],
     );
     assert.equal(product.variants[2]?.price.content, "1 kg");
-    assert.deepEqual(product.taste, { acidity: 1, roast: 5 });
+    assert.deepEqual(product.taste, { acidity: 2, roast: 4 });
     assert.match(product.descriptionHtml, /^<p>Unser Hausespresso/);
     assert.ok(product.brewing.includes("Siebträger"));
   });

@@ -26,12 +26,14 @@ export const propertyKeyByGroupName = new Map(PROPERTY_GROUPS.map((g) => [g.name
 
 /**
  * Three-step properties on the 1–5 scale of the TasteProfile component
- * (see docs/design-system.md, open points): low → 1, medium → 3, high → 5.
+ * (see docs/design-system.md, open points). 2/3/4 so that the component's
+ * labels match the data: roast 2 = "hell", 3 = "mittel", 4 = "dunkel";
+ * acidity 2 = "mild", 3 = "ausgewogen", 4 = "lebendig".
  */
 export const TASTE_SCALE: Record<string, number> = {
-  niedrig: 1,
-  hell: 1,
+  niedrig: 2,
+  hell: 2,
   mittel: 3,
-  hoch: 5,
-  dunkel: 5,
+  hoch: 4,
+  dunkel: 4,
 };

@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
+  // Do not generate AGENTS.md on `next dev` (project rule: no tool-specific files).
+  agentRules: false,
   partialPrefetching: true,
   turbopack: {
     rules: {

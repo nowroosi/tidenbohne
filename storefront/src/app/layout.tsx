@@ -23,7 +23,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" className={`${fraunces.variable} ${dmSans.variable} h-full`}>
+    <html
+      lang="de"
+      className={`${fraunces.variable} ${dmSans.variable} h-full`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Marks that JavaScript runs, so scroll reveals may start hidden (see Reveal). */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
+      </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

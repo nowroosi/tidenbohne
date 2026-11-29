@@ -224,3 +224,47 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/*
+ * Added from the design system's tokens.json: size and motion tokens that the
+ * design system's component stylesheet uses but its Tailwind theme omitted.
+ * Same names and values as in tokens.json.
+ */
+:root {
+  --touch-min: 44px;
+  --control-sm: 36px;
+  --control-md: 46px;
+  --control-lg: 56px;
+  --topbar-height: 40px;
+  --header-height: 76px;
+  --panel-width: 420px;
+  --duration-fast: 120ms;
+  --duration-base: 240ms;
+  --duration-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes tb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tb-pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Motion is off for people who ask for it (design system: Bewegung). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
