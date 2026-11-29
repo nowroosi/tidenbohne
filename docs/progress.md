@@ -55,3 +55,9 @@
 **Offen**
 
 - Produktbilder fehlen (Storefront zeigt vorerst Platzhalter)
+
+## Design System übernommen (2026-11-29)
+
+- `docs/design-system.md` angelegt (Brand Book, alle Tokens, 33 Komponenten, Assets, offene Punkte)
+- Theme `storefront/src/app/tidenbohne.css` (Tailwind v4) und Schriften Fraunces / DM Sans über `next/font`; Platzhalter-Theme entfernt
+- Offene Punkte zum Abgleich Design System ↔ Shop: siehe Ende von `docs/design-system.md`
