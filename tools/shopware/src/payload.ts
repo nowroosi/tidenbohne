@@ -1,0 +1,206 @@
+import {
+  CATEGORY_TREE,
+  flattenCategories,
+  PROPERTY_GROUPS,
+  TAX_RATE_BY_TYPE,
+  WEIGHT_VARIANTS,
+} from "./catalog.js";
+import { ids } from "./ids.js";
+import type { ProductRow } from "./products-csv.js";
+
+/** Values that differ per Shopware instance and are looked up before building the payload. */
+export interface SeedContext {
+  salesChannelId: string;
+  currencyId: string;
+  /** Tax IDs keyed by rate (7, 19). */
+  taxIdByRate: Record<number, string>;
+  /**
+   * Languages that receive the German texts. Contains the system default language
+   * (a translation for it is mandatory) and German, which the sales channel uses.
+   */
+  languageIds: string[];
+}
+
+export interface SyncOperation {
+  key: string;
+  action: "upsert" | "delete";
+  entity: string;
+  payload: Record<string, unknown>[];
+  criteria?: { type: "equalsAny"; field: string; value: string }[];
+}
+
+/** Product visibility "all": listed, searchable and reachable by link. */
+const VISIBILITY_ALL = 30;
+
+const KILOGRAM_UNIT_ID = ids.unit("kg");
+
+const escapeHtml = (text: string) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+function translations<T extends Record<string, unknown>>(context: SeedContext, fields: T) {
+  return Object.fromEntries(context.languageIds.map((languageId) => [languageId, fields]));
+}
+
+function price(context: SeedContext, gross: number, taxRate: number) {
+  return [
+    {
+      currencyId: context.currencyId,
+      gross,
+      net: gross / (1 + taxRate / 100),
+      linked: true,
+    },
+  ];
+}
+
+function buildUnit(context: SeedContext) {
+  return {
+    id: KILOGRAM_UNIT_ID,
+    translations: translations(context, { shortCode: "kg", name: "Kilogramm" }),
+  };
+}
+
+function buildCategories(context: SeedContext) {
+  const flat = flattenCategories(CATEGORY_TREE);
+  return flat.map((category) => {
+    const siblings = flat.filter((c) => c.parentKey === category.parentKey);
+    const previous = siblings[siblings.indexOf(category) - 1];
+    return {
+      id: ids.category(category.key),
+      parentId: category.parentKey ? ids.category(category.parentKey) : null,
+      afterCategoryId: previous ? ids.category(previous.key) : null,
+      type: "page",
+      active: true,
+      visible: true,
+      displayNestedProducts: true,
+      productAssignmentType: "product",
+      translations: translations(context, { name: category.name }),
+    };
+  });
+}
+
+function buildPropertyGroups(context: SeedContext) {
+  return PROPERTY_GROUPS.map((group) => ({
+    id: ids.propertyGroup(group.key),
+    displayType: "text",
+    sortingType: group.sortingType,
+    filterable: true,
+    visibleOnProductDetailPage: true,
+    translations: translations(context, { name: group.name }),
+    options: group.options.map((option, index) => ({
+      id: ids.propertyOption(group.key, option),
+      position: index + 1,
+      translations: translations(context, { name: option }),
+    })),
+  }));
+}
+
+function buildProduct(context: SeedContext, row: ProductRow) {
+  const taxRate = TAX_RATE_BY_TYPE[row.type];
+  const taxId = context.taxIdByRate[taxRate];
+  if (!taxId) throw new Error(`No tax with rate ${taxRate} % found in Shopware`);
+
+  const base = {
+    id: ids.product(row.productNumber),
+    productNumber: row.productNumber,
+    active: true,
+    taxId,
+    stock: row.stock,
+    // Only sell what is in stock: a product with stock 0 is shown as unavailable.
+    isCloseout: true,
+    translations: translations(context, {
+      name: row.name,
+      description: `<p>${escapeHtml(row.description)}</p>`,
+    }),
+    categories: row.categoryKeys.map((key) => ({ id: ids.category(key) })),
+    properties: Object.entries(row.properties).flatMap(([groupKey, options]) =>
+      options.map((option) => ({ id: ids.propertyOption(groupKey, option) })),
+    ),
+    visibilities: [
+      {
+        id: ids.visibility(row.productNumber, context.salesChannelId),
+        salesChannelId: context.salesChannelId,
+        visibility: VISIBILITY_ALL,
+      },
+    ],
+  };
+
+  if (row.type !== "coffee" || !row.prices.byWeight) {
+    return { ...base, price: price(context, row.prices.single ?? 0, taxRate) };
+  }
+
+  const byWeight = row.prices.byWeight;
+  return {
+    ...base,
+    // The parent price is inherited by variants without an own price and used as fallback.
+    price: price(context, byWeight["250"], taxRate),
+    // List the product once (not once per weight) in listings and search.
+    variantListingConfig: { displayParent: true },
+    configuratorSettings: WEIGHT_VARIANTS.map((variant, index) => ({
+      id: ids.configuratorSetting(row.productNumber, variant.option),
+      optionId: ids.propertyOption("weight", variant.option),
+      position: index + 1,
+    })),
+    children: WEIGHT_VARIANTS.map((variant) => ({
+      id: ids.product(`${row.productNumber}-${variant.suffix}`),
+      productNumber: `${row.productNumber}-${variant.suffix}`,
+      stock: row.stock,
+      price: price(context, byWeight[variant.suffix], taxRate),
+      options: [{ id: ids.propertyOption("weight", variant.option) }],
+      weight: variant.kg,
+      // Unit price per kg (required in Germany by the Preisangabenverordnung).
+      unitId: KILOGRAM_UNIT_ID,
+      purchaseUnit: variant.kg,
+      referenceUnit: 1,
+    })),
+  };
+}
+
+/**
+ * Builds the complete, ordered list of sync operations. Pure function: no I/O,
+ * so it can be unit-tested without a Shopware instance.
+ */
+export function buildSyncOperations(context: SeedContext, rows: ProductRow[]): SyncOperation[] {
+  const parentIds = rows.map((row) => ids.product(row.productNumber));
+  const byParent = [{ type: "equalsAny" as const, field: "productId", value: parentIds.join("|") }];
+
+  return [
+    { key: "unit", action: "upsert", entity: "unit", payload: [buildUnit(context)] },
+    { key: "categories", action: "upsert", entity: "category", payload: buildCategories(context) },
+    {
+      key: "property-groups",
+      action: "upsert",
+      entity: "property_group",
+      payload: buildPropertyGroups(context),
+    },
+    // Upserts only add many-to-many assignments. Clearing them first makes removals
+    // in the CSV (e.g. a dropped flavor) take effect on the next seed run.
+    {
+      key: "clear-product-properties",
+      action: "delete",
+      entity: "product_property",
+      payload: [],
+      criteria: byParent,
+    },
+    {
+      key: "clear-product-categories",
+      action: "delete",
+      entity: "product_category",
+      payload: [],
+      criteria: byParent,
+    },
+    {
+      key: "products",
+      action: "upsert",
+      entity: "product",
+      payload: rows.map((row) => buildProduct(context, row)),
+    },
+    {
+      key: "sales-channel",
+      action: "upsert",
+      entity: "sales_channel",
+      payload: [
+        { id: context.salesChannelId, navigationCategoryId: ids.category(CATEGORY_TREE.key) },
+      ],
+    },
+  ];
+}

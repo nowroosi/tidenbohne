@@ -1,0 +1,138 @@
+/**
+ * Static catalog structure of the Tidenbohne shop: category tree and property
+ * groups. Products (data/products.csv) may only reference values defined here,
+ * which is validated before anything is sent to Shopware.
+ */
+
+export interface CategoryDefinition {
+  /** Stable key, used for deterministic IDs. Never change it once seeded. */
+  key: string;
+  name: string;
+  children?: CategoryDefinition[];
+}
+
+/** Root category, becomes the navigation entry point of the headless sales channel. */
+export const CATEGORY_TREE: CategoryDefinition = {
+  key: "root",
+  name: "Tidenbohne",
+  children: [
+    {
+      key: "coffee",
+      name: "Kaffee",
+      children: [
+        { key: "espresso", name: "Espresso" },
+        { key: "filter-coffee", name: "Filterkaffee" },
+        { key: "decaf", name: "Entkoffeiniert" },
+      ],
+    },
+    { key: "bundles", name: "Probierpakete" },
+    {
+      key: "accessories",
+      name: "Zubehör",
+      children: [
+        { key: "grinders", name: "Mühlen" },
+        { key: "brewing-gear", name: "Filter & Kannen" },
+      ],
+    },
+  ],
+};
+
+export type PropertyGroupKey =
+  "roastLevel" | "acidity" | "brewing" | "origin" | "flavor" | "weight";
+
+export interface PropertyGroupDefinition {
+  key: PropertyGroupKey;
+  name: string;
+  /**
+   * "position" keeps the order below (e.g. hell → mittel → dunkel),
+   * "alphanumeric" sorts by name.
+   */
+  sortingType: "position" | "alphanumeric";
+  options: readonly string[];
+}
+
+export const PROPERTY_GROUPS: readonly PropertyGroupDefinition[] = [
+  {
+    key: "roastLevel",
+    name: "Röstgrad",
+    sortingType: "position",
+    options: ["hell", "mittel", "dunkel"],
+  },
+  {
+    key: "acidity",
+    name: "Säure",
+    sortingType: "position",
+    options: ["niedrig", "mittel", "hoch"],
+  },
+  {
+    key: "brewing",
+    name: "Zubereitung",
+    sortingType: "alphanumeric",
+    options: [
+      "AeroPress",
+      "Cold Brew",
+      "Filtermaschine",
+      "French Press",
+      "Handfilter",
+      "Herdkanne",
+      "Siebträger",
+      "Vollautomat",
+    ],
+  },
+  {
+    key: "origin",
+    name: "Herkunft",
+    sortingType: "alphanumeric",
+    options: [
+      "Äthiopien",
+      "Blend",
+      "Brasilien",
+      "Guatemala",
+      "Honduras",
+      "Indien",
+      "Kenia",
+      "Kolumbien",
+      "Peru",
+      "Ruanda",
+    ],
+  },
+  {
+    key: "flavor",
+    name: "Geschmack",
+    sortingType: "alphanumeric",
+    options: ["Beere", "Blumig", "Karamell", "Nuss", "Schokolade", "Würzig", "Zitrus"],
+  },
+  {
+    key: "weight",
+    name: "Gewicht",
+    sortingType: "position",
+    options: ["250 g", "500 g", "1 kg"],
+  },
+];
+
+/** Weight variants of coffee products: option label, CSV price column, weight in kg. */
+export const WEIGHT_VARIANTS = [
+  { option: "250 g", priceColumn: "price250", suffix: "250", kg: 0.25 },
+  { option: "500 g", priceColumn: "price500", suffix: "500", kg: 0.5 },
+  { option: "1 kg", priceColumn: "price1000", suffix: "1000", kg: 1 },
+] as const;
+
+/** German VAT: coffee (and coffee bundles) 7 %, accessories 19 %. */
+export const TAX_RATE_BY_TYPE = {
+  coffee: 7,
+  bundle: 7,
+  accessory: 19,
+} as const;
+
+export type ProductType = keyof typeof TAX_RATE_BY_TYPE;
+
+/** Flattens the category tree into a list with parent references, depth-first. */
+export function flattenCategories(
+  node: CategoryDefinition = CATEGORY_TREE,
+  parentKey: string | null = null,
+): Array<CategoryDefinition & { parentKey: string | null }> {
+  return [
+    { ...node, parentKey },
+    ...(node.children ?? []).flatMap((child) => flattenCategories(child, node.key)),
+  ];
+}

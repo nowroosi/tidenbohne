@@ -22,7 +22,10 @@
     "infra:up": "docker compose -f infra/docker-compose.yml --env-file .env up -d",
     "infra:down": "docker compose -f infra/docker-compose.yml --env-file .env down",
     "infra:logs": "docker compose -f infra/docker-compose.yml --env-file .env logs -f",
-    "infra:ps": "docker compose -f infra/docker-compose.yml --env-file .env ps"
+    "infra:ps": "docker compose -f infra/docker-compose.yml --env-file .env ps",
+    "test": "pnpm -r --if-present test",
+    "shopware:seed": "pnpm --filter shopware-tools seed",
+    "shopware:test": "pnpm --filter shopware-tools test:store-api"
   },
   "devDependencies": {
     "prettier": "^3.10",
