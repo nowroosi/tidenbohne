@@ -27,7 +27,9 @@
     "shopware:seed": "pnpm --filter shopware-tools seed",
     "shopware:test": "pnpm --filter shopware-tools test:store-api",
     "shopware:remove-demo-data": "pnpm --filter shopware-tools remove-demo-data",
-    "build:packages": "pnpm --filter './packages/*' build"
+    "build:packages": "pnpm --filter './packages/*' build",
+    "advisor:migrate": "pnpm build:packages && pnpm --filter advisor migrate",
+    "advisor:sync": "pnpm build:packages && pnpm --filter advisor sync"
   },
   "devDependencies": {
     "prettier": "^3.10",
