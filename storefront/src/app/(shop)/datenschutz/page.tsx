@@ -61,10 +61,22 @@ export default function Page() {
       <p>
         Wenn du den Kaufberater nutzt, schicken wir deine Frage und den bisherigen Verlauf des
         Gesprächs an Anthropic, den Anbieter des Sprachmodells, damit es eine Antwort formulieren
-        kann. Anthropic sitzt in den USA. Nach den Bedingungen für Geschäftskunden verwendet
-        Anthropic die Eingaben nicht zum Training seiner Modelle. Wir selbst speichern und
-        protokollieren die Texte nicht. Bitte gib im Chat keine persönlichen Daten ein.
-        Rechtsgrundlage ist dein Wunsch nach einer Beratung (Art. 6 Abs. 1 lit. b DSGVO).
+        kann. Vorher entfernen wir automatisch E-Mail-Adressen, Telefonnummern und IBANs aus dem
+        Text. Bitte gib trotzdem keine persönlichen Daten ein. Wir selbst speichern und
+        protokollieren die Texte nicht. Rechtsgrundlage ist dein Wunsch nach einer Beratung (Art. 6
+        Abs. 1 lit. b DSGVO).
+      </p>
+      <p>
+        Anthropic verarbeitet die Texte als Auftragsverarbeiter nach Art. 28 DSGVO auf Grundlage
+        seines{" "}
+        <a href="https://www.anthropic.com/legal/data-processing-addendum" className={linkClass}>
+          Data Processing Addendum
+        </a>
+        . Anthropic sitzt in den USA. Die Übermittlung dorthin stützt sich auf die
+        Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO), die Teil dieser
+        Vereinbarung sind. Nach den Bedingungen für Geschäftskunden verwendet Anthropic die Eingaben
+        nicht zum Training seiner Modelle und speichert sie nur für einen begrenzten Zeitraum, etwa
+        zur Erkennung von Missbrauch, bevor sie gelöscht werden.
       </p>
 
       <h2>Deine Rechte</h2>
