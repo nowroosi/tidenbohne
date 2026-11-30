@@ -93,7 +93,7 @@
 **Geprüft**
 
 - 30 Advisor-Tests, 7 Katalog-Tests, 8 Storefront-Tests, 19 Seed-Tests grün; `pnpm check` grün
-- Eval mit echtem LLM: 21/21 bestanden (Ø 3,3 s pro Frage), alle Antworten zusätzlich gegengelesen; vier Eval-Läufe, zusammen ca. 8–10 Cent
+- Eval mit echtem LLM: 22/22 bestanden (Ø 3,2 s pro Frage, letzter Lauf 2026-11-30), alle Antworten zusätzlich gegengelesen; fünf Eval-Läufe, zusammen ca. 10–12 Cent
 - Im Browser (headless Chrome): Frage im Hero, Empfehlungen, „In den Korb“ aus dem Chat landet im Shopware-Warenkorb, Nachfrage, Verlauf über Navigation, „Neues Gespräch“, Launcher-Logik (nicht über dem Hero, nicht auf der Kasse), Fehlerfall ohne Advisor, mobil im Vollbild; keine Konsolenfehler
 
 ## Backlog (bewusst verschoben, nicht vergessen)
@@ -102,7 +102,7 @@ Vereinbart beim Plan für Phase 2 (2026-11-29). Vor jeder Phase prüfen, was dav
 
 | Punkt                                                                                                         | Stand                                                                                                                            | Wann                             |
 | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| Kaufberater im Hero (`AdvisorHero`), `AdvisorLauncher`, Chat                                                  | Hero zunächst nur Überschrift + Button                                                                                           | Phase 3                          |
+| Kaufberater im Hero (`AdvisorHero`), `AdvisorLauncher`, Chat                                                  | erledigt in Phase 3                                                                                                              | –                                |
 | Bewertungen (`Rating`, `ReviewCard`, Abschnitt Startseite)                                                    | ausgeblendet, bis echte Bewertungen in Shopware existieren                                                                       | offen                            |
 | Mahlgrad auf der Produktseite                                                                                 | weggelassen (wäre zweite Varianten-Dimension)                                                                                    | offen                            |
 | „Körper“ im Geschmacksprofil                                                                                  | weggelassen, nur Säure und Röstung                                                                                               | wenn Daten da sind               |
@@ -113,8 +113,8 @@ Vereinbart beim Plan für Phase 2 (2026-11-29). Vor jeder Phase prüfen, was dav
 | Über uns, Blog, Nachhaltigkeit                                                                                | nicht in der Navigation                                                                                                          | offen                            |
 | Rechtstexte (Impressum, Datenschutz, AGB, Widerruf)                                                           | statische Seiten mit Platzhaltertext                                                                                             | vor Launch echte Texte (Phase 4) |
 | Produktbilder und Fotos                                                                                       | Platzhalter (`ProductImage`, `PhotoSlot`)                                                                                        | wenn Fotos da sind               |
-| Eval-Lauf mit den zwei zuletzt ergänzten Regeln (Fall „Unter 15 €“, Karte zu jedem genannten Produkt)         | Regeln und Fall sind drin, Lauf steht aus (ca. 2 Cent, nach OK)                                                                  | nächster Eval-Lauf               |
+| Eval-Lauf mit den zwei zuletzt ergänzten Regeln (Fall „Unter 15 €“, Karte zu jedem genannten Produkt)         | erledigt: 22/22 bestanden                                                                                                        | –                                |
 | Sync per Shopware-Webhook statt stündlich                                                                     | stündlicher Sync + manueller Befehl                                                                                              | Phase 4                          |
 | Datenschutz für den Kaufberater: Anthropic als Auftragsverarbeiter (AVV), Hinweis in der Datenschutzerklärung | KI-Kennzeichnung ist da, Rechtstexte sind Platzhalter                                                                            | vor Launch (Phase 4)             |
 | Deployment des Advisors: Volume für das Embedding-Modell (145 MB), ca. 300–500 MB RAM                         | lokal getestet                                                                                                                   | Phase 4                          |
-| Streaming der Berater-Antworten                                                                               | bewusst nicht (Wächter prüft vor der Anzeige), Ø 3,3 s                                                                           | optional                         |
+| Streaming der Berater-Antworten                                                                               | bewusst nicht (Wächter prüft vor der Anzeige), Ø 3,2 s                                                                           | optional                         |
