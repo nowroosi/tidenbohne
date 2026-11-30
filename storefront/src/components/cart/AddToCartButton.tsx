@@ -57,7 +57,6 @@ export function AddToCartButton({
       compactOnMobile={compact}
       iconLeft="bag"
       loading={pending}
-      aria-label={`${label}, in den Warenkorb`}
       onClick={() =>
         startTransition(async () => {
           const result = await addToCart(productId, quantity);
@@ -90,6 +89,8 @@ export function AddToCartButton({
       ) : (
         "In den Warenkorb"
       )}
+      {/* The visible text starts the accessible name (WCAG 2.5.3), the product follows for screen readers. */}
+      <span className="sr-only"> – {label}</span>
     </Button>
   );
 }

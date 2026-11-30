@@ -49,13 +49,9 @@ export function AdvisorHero() {
           placeholder="z. B. kräftig, wenig Säure, für meinen Siebträger"
           className="h-full min-w-0 flex-1 bg-transparent text-body text-ink placeholder:text-ink-muted focus:outline-none"
         />
-        <Button
-          type="submit"
-          iconRight="arrow-right"
-          aria-label="Beratung starten"
-          className="h-(--control-md)"
-        >
-          <span className="hidden sm:inline">Beraten lassen</span>
+        <Button type="submit" iconRight="arrow-right" className="h-(--control-md)">
+          {/* Icon only on small screens; the text stays the accessible name (WCAG 2.5.3). */}
+          <span className="sr-only sm:not-sr-only">Beraten lassen</span>
         </Button>
       </form>
       <SuggestionChips items={ADVISOR_SUGGESTIONS} onPick={(text) => openAdvisor(text)} />

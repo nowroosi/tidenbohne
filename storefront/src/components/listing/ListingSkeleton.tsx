@@ -3,11 +3,8 @@ import { Skeleton } from "@/components/ui/Skeleton";
 /** Placeholder grid while the listing streams in (shown only if it takes a moment). */
 export function ListingSkeleton() {
   return (
-    <div
-      aria-busy="true"
-      aria-label="Produkte werden geladen"
-      className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3"
-    >
+    <div role="status" aria-busy="true" className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
+      <span className="sr-only">Produkte werden geladen</span>
       {Array.from({ length: 6 }, (_, i) => (
         <div
           key={i}
