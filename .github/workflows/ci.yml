@@ -1,0 +1,198 @@
+name: CI
+
+# Checks and tests on every push and pull request. On main, additionally:
+# build the four images, push them to GHCR and deploy to the server.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: ghcr.io/${{ github.repository_owner }}
+  SITE_URL: https://tidenbohne.nowroosi.com
+  RELEASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+
+jobs:
+  check:
+    name: Lint, types, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:packages
+      - run: pnpm check
+      - run: pnpm test
+
+  # End-to-end tests of the production storefront build against a real
+  # Shopware (dockware), set up like production: bootstrap, then seed.
+  # The same Shopware feeds the prerendering of the storefront image.
+  e2e:
+    name: End-to-end tests (and storefront image)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    services:
+      shopware:
+        image: dockware/shopware:6.7.16.2
+        ports:
+          - 8090:80
+    env:
+      SHOPWARE_URL: http://localhost:8090
+      SHOPWARE_ADMIN_PASSWORD: shopware
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:packages
+      - name: Wait for Shopware
+        run: |
+          for _ in $(seq 1 60); do
+            curl --silent --fail http://localhost:8090/api/_info/health-check && exit 0
+            sleep 5
+          done
+          echo "Shopware did not become healthy" >&2; exit 1
+      - name: Bootstrap and seed Shopware
+        run: |
+          echo "SHOPWARE_URL=$SHOPWARE_URL" > .env
+          printf 'SHOPWARE_STORE_API_URL=%s\n' "$SHOPWARE_URL/store-api" > storefront/.env.local
+          pnpm shopware:bootstrap -- --env-file=../../.env --env-file=../../storefront/.env.local
+          pnpm shopware:remove-demo-data -- --apply
+          pnpm shopware:seed
+      - name: Build storefront
+        run: pnpm --filter storefront build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
+      - run: pnpm --filter storefront exec playwright install --with-deps chromium
+      - name: End-to-end tests
+        run: pnpm --filter storefront test:e2e
+        env:
+          CI: "true"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: storefront/playwright-report
+          retention-days: 7
+
+      - name: Log in to GHCR
+        if: env.RELEASE == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push storefront image
+        if: env.RELEASE == 'true'
+        run: |
+          image="$REGISTRY/tidenbohne-storefront"
+          docker build --network host -f storefront/Dockerfile \
+            --secret id=storefront_env,src=storefront/.env.local \
+            --build-arg NEXT_PUBLIC_SITE_URL="$SITE_URL" \
+            --build-arg NEXT_PUBLIC_OPERATOR_IMPRINT_URL="${{ vars.OPERATOR_IMPRINT_URL }}" \
+            --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
+            --label org.opencontainers.image.revision="${{ github.sha }}" \
+            -t "$image:${{ github.sha }}" -t "$image:latest" .
+          docker push --all-tags "$image"
+
+  images:
+    name: Image ${{ matrix.name }}
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - name: shop
+            context: shop
+            file: shop/Dockerfile
+          - name: advisor
+            context: .
+            file: advisor/Dockerfile
+          - name: tools
+            context: .
+            file: tools/shopware/Dockerfile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/metadata-action@v5
+        id: meta
+        with:
+          images: ${{ env.REGISTRY }}/tidenbohne-${{ matrix.name }}
+          tags: |
+            type=sha,format=long,prefix=
+            type=raw,value=latest
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file }}
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+  # Runs once the server is set up (repository variable DEPLOY_HOST and the
+  # secrets of the "production" environment, see docs/deployment.md).
+  deploy:
+    name: Deploy to the server
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_HOST != ''
+    needs: [e2e, images]
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      packages: read
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepare SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+      - name: Copy compose file and deploy script
+        run: |
+          scp -i ~/.ssh/deploy_key infra/prod/compose.yml infra/prod/deploy.sh \
+            "${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}:tidenbohne/"
+      - name: Deploy
+        run: |
+          printf '%s' "${{ secrets.GITHUB_TOKEN }}" | ssh -i ~/.ssh/deploy_key \
+            "${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}" \
+            "IMAGE_TAG=${{ github.sha }} GHCR_USER=${{ github.actor }} bash tidenbohne/deploy.sh"
+      - name: Smoke test
+        run: |
+          for _ in $(seq 1 12); do
+            status=$(curl --silent --output /dev/null --write-out '%{http_code}' "$SITE_URL/") || true
+            [ "$status" = "200" ] && echo "storefront: 200" && exit 0
+            sleep 10
+          done
+          echo "storefront not reachable (last status $status)" >&2; exit 1
