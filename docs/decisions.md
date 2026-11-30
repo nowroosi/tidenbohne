@@ -151,3 +151,33 @@ Kurznotizen zu wichtigen Entscheidungen, Grundlage für die Case Study. Format: 
 - **Kontext:** Storefront und Advisor lesen dieselben Produkte aus der Store API.
 - **Entscheidung:** Typen, Mapper und Formatierung liegen in `packages/catalog` (`@tidenbohne/catalog`), mit `tsc` nach `dist/` gebaut. Dort steht auch der Vertrag zwischen Storefront und Advisor (`AdvisorRequest`, `AdvisorResponse`).
 - **Begründung:** Eine Quelle für Mapping-Logik und API-Vertrag; ein Feld, das die Storefront erwartet, kann der Advisor nicht anders liefern. Ein echtes Build-Artefakt statt roher TypeScript-Imports funktioniert in Next, tsx und Node gleich.
+
+## 026 – E2E- und Barrierefreiheits-Tests mit Playwright und axe
+
+- **Kontext:** Unit-Tests prüfen Mapper und Logik, aber nicht, ob man im Browser wirklich einkaufen kann. Barrierefreiheit war bisher nur von Hand geprüft.
+- **Entscheidung:** Playwright testet die Kernabläufe (Kategorie → Produkt → Gewicht → Warenkorb, Suche, Berater mit Nachfrage, Fehlerfälle) auf Desktop und Mobil gegen einen echten Shopware. Der Berater wird im Browser simuliert, die Tests kosten also nichts. axe prüft jede Seitenart und die geöffneten Dialoge nach WCAG 2.1 AA; ein weiterer Test schlägt bei Konsolenfehlern fehl (dort landen CSP-Verstöße und Hydration-Fehler).
+- **Begründung:** Gefunden und behoben: Buttons, deren sichtbarer Text nicht im zugänglichen Namen stand (WCAG 2.5.3, Sprachsteuerung „Klick auf In den Korb“ ging ins Leere), und ein `aria-label` auf einem Element ohne Rolle. Beide Abhängigkeiten sind nur Entwicklungswerkzeuge.
+
+## 027 – Unbekannte URLs: 404-Seite mit noindex statt immer Status 404
+
+- **Kontext:** Mit Cache Components streamt Next die Seite. Ruft eine Seite `notFound()` auf, ist der Status 200 oft schon gesendet.
+- **Entscheidung:** So belassen. Jede Antwort auf eine unbekannte URL trägt `noindex` und zeigt die 404-Seite; Crawler bekommen einen blockierenden Render und ab dem zweiten Aufruf einer URL einen echten 404. Ein E2E-Test sichert genau dieses Verhalten.
+- **Begründung:** Indexiert wird so eine Seite nie. Die Alternative (Slug-Prüfung in `proxy.ts` vor jedem Seitenaufruf) kostet bei jedem Request eine Abfrage und dupliziert Wissen über die Routen.
+
+## 028 – Content Security Policy ohne Nonces
+
+- **Kontext:** Eine CSP mit Nonce ist die strengste Variante, erzwingt in Next aber dynamisches Rendern jeder Seite.
+- **Entscheidung:** Strikte Same-Origin-CSP (keine fremden Quellen, kein `eval`, keine Frames, keine Plugins), Inline-Skripte bleiben erlaubt. Dazu `nosniff`, Referrer-Policy, Permissions-Policy, HSTS und kein `x-powered-by`.
+- **Begründung:** Der Browser spricht nur mit der Storefront, Store API und Advisor werden serverseitig aufgerufen. Damit ist die Angriffsfläche für eingeschleuste Skripte klein, und die Seiten bleiben vorgerendert und schnell.
+
+## 029 – Kostenschutz für den Berater
+
+- **Kontext:** Das Rate-Limit pro Besucher nahm den ersten Eintrag von `X-Forwarded-For`, den jeder Client selbst setzen kann. Und gegen viele Adressen gleichzeitig gab es keine Grenze.
+- **Entscheidung:** Die Storefront nimmt `CF-Connecting-IP` (setzt Cloudflare, nicht fälschbar, die Storefront ist nur über den Tunnel erreichbar), sonst den letzten Eintrag von `X-Forwarded-For`. Der Advisor hat zusätzlich ein Tageslimit für alle zusammen (`ADVISOR_DAILY_QUESTION_LIMIT`, Standard 500).
+- **Begründung:** Bei ca. 0,1 Cent pro Frage sind die Kosten im schlimmsten Fall auf rund 50 Cent am Tag begrenzt. Ist das Limit erreicht, zeigt der Shop die normale Meldung „gerade nicht erreichbar“.
+
+## 030 – Logo-Pfade gerundet
+
+- **Kontext:** Lighthouse zeigte auf der Startseite 1,2 s blockierten Hauptthread. Ursache war das HTML (153 KB gepackt): Der Schriftzug im Logo hatte Koordinaten mit 16 Nachkommastellen, ca. 43 KB pro Logo, dreimal pro Seite und noch einmal im RSC-Payload.
+- **Entscheidung:** Koordinaten auf 4 Nachkommastellen gerundet, alt und neu pixelgenau verglichen (höchstens 3 von 255 Stufen an Kantenpixeln).
+- **Begründung:** Optisch identisch, HTML der Startseite halbiert (77 KB gepackt), blockierte Zeit 30 ms. Lighthouse mobil: Performance 90 mit simulierter Drosselung (LCP 3,6 s, die Simulation rechnet die Webfont in den kritischen Pfad), 100 mit echter Drosselung (LCP 1,5 s); Barrierefreiheit, Best Practices und SEO jeweils 100.
