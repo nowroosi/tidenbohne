@@ -40,6 +40,8 @@ Gemessen im lokalen Probelauf: ca. 1,2 GB RAM im Betrieb.
 3. **images**: Shopware-, Advisor- und Tools-Image (`linux/amd64`) nach GHCR.
 4. **deploy**: kopiert `compose.yml` und `deploy.sh` auf den Server und startet `deploy.sh` mit dem Commit-SHA als Image-Tag. Der Server meldet sich nur für diesen Lauf mit dem kurzlebigen `GITHUB_TOKEN` bei GHCR an. `deploy.sh` wartet, bis alle Dienste gesund sind; danach prüft der Job, ob die Storefront antwortet.
 
+Von Hand (z. B. nach einer Änderung an der Server-`.env`): `gh workflow run ci.yml --ref main` baut und deployt den aktuellen Stand von `main`.
+
 Beim ersten Deploy (noch kein `SHOPWARE_ACCESS_KEY` in der `.env`) startet `deploy.sh` zuerst nur Shopware, legt mit `bootstrap` Verkaufskanal und Integration an (die Schlüssel landen direkt in der `.env`, ohne Ausgabe), spielt den Katalog ein und startet dann alles.
 
 ## Einmalige Einrichtung

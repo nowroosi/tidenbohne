@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Manual run on main: rebuild and redeploy the current commit.
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -17,7 +19,7 @@ permissions:
 env:
   REGISTRY: ghcr.io/${{ github.repository_owner }}
   SITE_URL: https://tidenbohne.nowroosi.com
-  RELEASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+  RELEASE: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
 
 jobs:
   check:
@@ -113,7 +115,7 @@ jobs:
 
   images:
     name: Image ${{ matrix.name }}
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-latest
     permissions:
@@ -161,7 +163,7 @@ jobs:
   # secrets of the "production" environment, see docs/deployment.md).
   deploy:
     name: Deploy to the server
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_HOST != ''
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DEPLOY_HOST != ''
     needs: [e2e, images]
     runs-on: ubuntu-latest
     environment: production
