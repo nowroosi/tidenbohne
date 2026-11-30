@@ -1,5 +1,5 @@
 # Context tokens of an anonymous cart in the local development Shopware,
 # recorded in a test fixture (replaced by placeholders since). Valid only
 # for that local instance, not secrets.
-aa409e5e65007a18033a3cc85345bf70edc0280f:storefront/src/lib/cart/__fixtures__/cart.json:generic-api-key:669
-aa409e5e65007a18033a3cc85345bf70edc0280f:storefront/src/lib/cart/__fixtures__/cart.json:generic-api-key:720
+d5488ec760e8fccb29c12a691729d91dbd3b066b:storefront/src/lib/cart/__fixtures__/cart.json:generic-api-key:669
+d5488ec760e8fccb29c12a691729d91dbd3b066b:storefront/src/lib/cart/__fixtures__/cart.json:generic-api-key:720
