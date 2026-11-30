@@ -12,8 +12,11 @@ interface LogoProps {
 }
 
 /**
- * Tidenbohne logo: a coffee bean whose crease is a wave. Paths come verbatim
- * from the design system. Minimum height 28px; below that use variant="icon".
+ * Tidenbohne logo: a coffee bean whose crease is a wave. Paths come from the
+ * design system, coordinates rounded to 4 decimals (the originals carried 16
+ * and cost ~43 KB of HTML per logo; renders compared pixel by pixel: at most
+ * 3/255 difference on antialiased edges). Minimum height 28px; below that use
+ * variant="icon".
  */
 export function Logo({
   variant = "full",
