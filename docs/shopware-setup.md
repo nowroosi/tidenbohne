@@ -23,6 +23,14 @@ Der Port kommt aus `SHOPWARE_PORT` in `.env` (Standard 8090, weil 8000 und 80 of
 
 > Das Image bringt Demo-Daten mit (Kategorien „Food“, „Clothing“, 16 Produkte, einen Testkunden). Sie werden in Schritt 4 entfernt.
 
+> **Kurzweg für Schritt 2 und 3:** `bootstrap` legt Verkaufskanal und Integration per Admin API an und schreibt die Schlüssel in die Env-Dateien (dasselbe Skript nutzen CI und Server):
+>
+> ```bash
+> SHOPWARE_ADMIN_PASSWORD=shopware pnpm shopware:bootstrap -- --env-file=../../.env --env-file=../../storefront/.env.local
+> ```
+>
+> Danach weiter mit Schritt 4. Die Schritte 2 und 3 beschreiben dasselbe von Hand.
+
 ## 2. Headless-Sales-Channel anlegen
 
 1. Links in der Sidebar bei **Sales Channels** auf das **+** klicken.

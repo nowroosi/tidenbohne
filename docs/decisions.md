@@ -187,3 +187,15 @@ Kurznotizen zu wichtigen Entscheidungen, Grundlage für die Case Study. Format: 
 - **Kontext:** Ein Checkout über die Store API zeigt das Zusammenspiel mit Shopware am besten. In einer öffentlichen Demo würden Besucher dabei Name, Adresse und E-Mail eingeben.
 - **Entscheidung:** Gastbestellung (Registrierung als Gast, Versand, Vorkasse, Bestellung, Zahlung starten) als Server Action, ohne JavaScript nutzbar. Die Kasse sagt deutlich „Demo, bitte keine echten Daten“ und bietet „Beispieldaten einfügen“. Bestellungen und Gastkonten werden täglich gelöscht, wenn sie älter als 24 Stunden sind (`pnpm shopware:cleanup-orders`). Shopware verschickt keine Mails, die Bestätigung erscheint als Seite. Die Gesamtsumme steht direkt über „Zahlungspflichtig bestellen“ (§ 312j BGB).
 - **Begründung:** Der vollständige Ablauf ist im Shopware-Admin nachvollziehbar, personenbezogene Daten bleiben höchstens einen Tag. Das Layout der Kasse ist aus vorhandenen Komponenten zusammengesetzt und im Design System als Vorschlag markiert.
+
+## 032 – Gecachte Daten werden beim Build ins Image gebacken
+
+- **Kontext:** Next rendert beim Build vor und speichert die Ergebnisse von `"use cache"`-Funktionen im Image. Die Storefront wird in der CI gegen eine dort laufende Shopware gebaut.
+- **Entscheidung:** Gecacht werden nur Daten mit stabilen IDs (Produkte, Kategorien, Eigenschaften: der Seed vergibt sie deterministisch). Was jede Installation selbst erzeugt (Land, Zahlungs- und Versandart), wird zur Laufzeit geholt.
+- **Begründung:** Im lokalen Probelauf schickte die Produktions-Storefront die Land-ID der Build-Shopware: „Country not found“. Die Regel steht jetzt als Kommentar an `getCheckoutOptions`.
+
+## 033 – Produktions-Setup: offizielles Shopware-Image, Tunnel, Deploy aus der CI
+
+- **Kontext:** Ein Server mit anderen Projekten (Portfolio auf 80/443, weitere Dienste), 8 GB RAM. dockware ist ein Entwicklungs-Image.
+- **Entscheidung:** Shopware als eigenes Projekt (`shop/`) auf dem offiziellen FrankenPHP-Image, headless ohne `shopware/storefront`, Installation und Updates über den Deployment Helper. Der Stack veröffentlicht keine Ports, Cloudflare Tunnel liefert HTTPS und saubere Adressen. Die CI baut alle Images, testet gegen eine wie in Produktion eingerichtete Shopware und deployt mit festem Commit-Tag; der erste Deploy richtet Shopware selbst ein (`bootstrap`, Seed).
+- **Begründung:** Zeigt echtes Shopware-Hosting statt eines Dev-Containers, stört die Nachbarprojekte nicht, und jeder Deploy ist reproduzierbar. Lokal derselbe Stack mit `compose.local.yml`: Der Probelauf fand zwei Fehler, bevor sie den Server erreichten.
