@@ -297,3 +297,29 @@ describe("trimHistory", () => {
     assert.equal(trimmed[0]?.text.length, 1000);
   });
 });
+
+describe("personal data", () => {
+  it("never reaches the LLM, neither in the message nor in the history", async () => {
+    const seen: unknown[] = [];
+    const { deps } = setup({
+      candidates: [candidate("Alster Filter", 9.5)],
+      answer: { reply: "Probier P1.", productKeys: ["P1"], why: "…", noMatch: false },
+    });
+    const extract = deps.llm.extractQuery.bind(deps.llm);
+    const answer = deps.llm.answer.bind(deps.llm);
+    deps.llm = {
+      extractQuery: async (input) => (seen.push(input), extract(input)),
+      answer: async (input) => (seen.push(input), answer(input)),
+    };
+    await advise(
+      {
+        message: "Kaffee unter 15 €, schick ihn an jana@example.de oder ruf 0170 1234567 an",
+        history: [{ role: "user", text: "Konto DE89 3704 0044 0532 0130 00" }],
+      },
+      deps,
+    );
+    const sent = JSON.stringify(seen);
+    assert.doesNotMatch(sent, /jana@example\.de|0170 1234567|DE89/);
+    assert.match(sent, /unter 15 €/);
+  });
+});

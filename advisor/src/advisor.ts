@@ -10,6 +10,7 @@ import {
 import { mergeFilters, NO_FILTERS, type SearchFilters } from "./retrieval/filters.js";
 import type { Candidate, Facets } from "./retrieval/search.js";
 import type { AdvisorLlm, PromptProduct } from "./llm/types.js";
+import { redactPersonalData } from "./privacy/redact.js";
 
 export interface AdvisorDeps {
   llm: AdvisorLlm;
@@ -33,11 +34,14 @@ const OFF_TOPIC_ALTERNATIVES = [
   { label: "Zubehör", href: "/zubehoer" },
 ];
 
-/** Keeps the last turns and bounds their length (the browser sends the history). */
+/**
+ * Keeps the last turns, bounds their length (the browser sends the history)
+ * and removes personal data before anything reaches the LLM.
+ */
 export function trimHistory(history: AdvisorTurn[]): AdvisorTurn[] {
   return history.slice(-ADVISOR_LIMITS.historyMaxTurns).map((turn) => ({
     role: turn.role,
-    text: turn.text.slice(0, 1000),
+    text: redactPersonalData(turn.text.slice(0, 1000)),
   }));
 }
 
@@ -112,7 +116,9 @@ const toAlternative = ({ summary }: Candidate) => ({
  * 4. guard: only keys of actual candidates survive; otherwise honest no-match.
  */
 export async function advise(request: AdvisorRequest, deps: AdvisorDeps): Promise<AdvisorResponse> {
-  const message = request.message.trim().slice(0, ADVISOR_LIMITS.messageMaxLength);
+  const message = redactPersonalData(
+    request.message.trim().slice(0, ADVISOR_LIMITS.messageMaxLength),
+  );
   const history = trimHistory(request.history);
 
   const extracted = await deps.llm.extractQuery({ message, history, facets: await deps.facets() });
