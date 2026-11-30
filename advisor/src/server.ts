@@ -47,6 +47,8 @@ export interface ServerDeps {
   apiSecret: string;
   advise: (request: AdvisorRequest) => Promise<AdvisorResponse>;
   rateLimiter?: RateLimiter;
+  /** Cap for all clients together (cost protection against many addresses). */
+  dailyLimiter?: RateLimiter;
   log?: (event: Record<string, unknown>) => void;
 }
 
@@ -58,6 +60,7 @@ export interface ServerDeps {
 export function buildApp(deps: ServerDeps): Hono {
   const app = new Hono();
   const limiter = deps.rateLimiter ?? new RateLimiter(20, 10 * 60 * 1000);
+  const daily = deps.dailyLimiter ?? new RateLimiter(500, 24 * 60 * 60 * 1000);
 
   app.get("/health", (c) => c.json({ status: "ok" }));
 
@@ -70,6 +73,11 @@ export function buildApp(deps: ServerDeps): Hono {
 
     const parsed = requestSchema.safeParse(await c.req.json().catch(() => null));
     if (!parsed.success) return c.json({ error: "invalid_request" }, 400);
+
+    if (!daily.allow("all")) {
+      deps.log?.({ event: "daily_limit_reached" });
+      return c.json({ error: "daily_limit" }, 503);
+    }
 
     try {
       return c.json(await deps.advise(parsed.data));

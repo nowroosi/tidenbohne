@@ -10,8 +10,9 @@ const ok = { reply: "Moin!", recommendations: [] };
 function app(
   advise: (request: AdvisorRequest) => Promise<typeof ok> = async () => ok,
   limiter?: RateLimiter,
+  dailyLimiter?: RateLimiter,
 ) {
-  return buildApp({ apiSecret: SECRET, advise, rateLimiter: limiter });
+  return buildApp({ apiSecret: SECRET, advise, rateLimiter: limiter, dailyLimiter });
 }
 
 const chat = (
@@ -79,6 +80,18 @@ describe("advisor HTTP API", () => {
     assert.equal((await api.request("/chat", asClient("a"))).status, 200);
     assert.equal((await api.request("/chat", asClient("a"))).status, 429);
     assert.equal((await api.request("/chat", asClient("b"))).status, 200);
+  });
+
+  it("stops all clients at the daily cap, without counting invalid requests", async () => {
+    const api = app(undefined, undefined, new RateLimiter(2, 60_000));
+    const asClient = (id: string, message = "Hallo") =>
+      chat({ message }, { authorization: `Bearer ${SECRET}`, "x-client-id": id });
+    assert.equal((await api.request("/chat", asClient("a", ""))).status, 400);
+    assert.equal((await api.request("/chat", asClient("a"))).status, 200);
+    assert.equal((await api.request("/chat", asClient("b"))).status, 200);
+    const capped = await api.request("/chat", asClient("c"));
+    assert.equal(capped.status, 503);
+    assert.deepEqual(await capped.json(), { error: "daily_limit" });
   });
 });
 

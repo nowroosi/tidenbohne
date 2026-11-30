@@ -12,6 +12,8 @@ export interface AdvisorConfig {
   shopware: { storeApiUrl: string; accessKey: string };
   /** Interval of the background catalog sync in minutes (0 = off). */
   syncIntervalMinutes: number;
+  /** Maximum questions per day for all clients together (LLM cost cap). */
+  dailyQuestionLimit: number;
 }
 
 function required(env: NodeJS.ProcessEnv, name: string): string {
@@ -40,5 +42,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AdvisorConfig 
       accessKey: required(env, "SHOPWARE_ACCESS_KEY"),
     },
     syncIntervalMinutes: Number(env.ADVISOR_SYNC_INTERVAL_MINUTES ?? 60),
+    dailyQuestionLimit: Number(env.ADVISOR_DAILY_QUESTION_LIMIT ?? 500),
   };
 }

@@ -8,7 +8,7 @@ import { createPool } from "./db/pool.js";
 import { createEmbeddingProvider } from "./embeddings/index.js";
 import { AnthropicAdvisorLlm } from "./llm/anthropic.js";
 import { loadFacets, searchProducts, type Facets } from "./retrieval/search.js";
-import { buildApp } from "./server.js";
+import { buildApp, RateLimiter } from "./server.js";
 
 /** Structured one-line logs; never logs customer messages. */
 const log = (event: Record<string, unknown>) =>
@@ -47,6 +47,7 @@ if (config.syncIntervalMinutes > 0) {
 
 const app = buildApp({
   apiSecret: config.apiSecret,
+  dailyLimiter: new RateLimiter(config.dailyQuestionLimit, 24 * 60 * 60 * 1000),
   log,
   advise: (request) =>
     advise(request, {
