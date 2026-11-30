@@ -666,7 +666,7 @@
     "source": null,
     "hash": "d489b5201eef6a4a224a20c4de3d0e168f66d70c45096e6905fb566149b3127f",
     "errorHash": "",
-    "token": "fI8uj7B0I0LHsHlDlyTG9PeXwEw2CZOO"
+    "token": "fixture-cart-token"
   },
   "outOfStock": {
     "price": {
@@ -717,6 +717,6 @@
     "source": null,
     "hash": "2fdb97c3ea5b2234fd518f2c0880be0d554aec22883528db226a0bfa758816b5",
     "errorHash": "9445f2cfba9ee629",
-    "token": "GoitZI03LtozbH4ZqKmnBfK7shMQ6lC5"
+    "token": "fixture-cart-token"
   }
 }
