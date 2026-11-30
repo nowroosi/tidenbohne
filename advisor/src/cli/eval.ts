@@ -40,7 +40,7 @@ async function recheck() {
 
 async function loadFacts(pool: ReturnType<typeof createPool>) {
   const { rows } = await pool.query<ProductFacts>(
-    "SELECT id, slug, kind, price::float AS price, available, decaf, roast_level, acidity, brewing, origin FROM products",
+    "SELECT id, name, slug, kind, price::float AS price, available, decaf, roast_level, acidity, brewing, origin FROM products",
   );
   return new Map(rows.map((row) => [row.id, row]));
 }
@@ -54,7 +54,7 @@ async function main() {
   const facts = new Map(
     (
       await pool.query<ProductFacts>(
-        "SELECT id, slug, kind, price::float AS price, available, decaf, roast_level, acidity, brewing, origin FROM products",
+        "SELECT id, name, slug, kind, price::float AS price, available, decaf, roast_level, acidity, brewing, origin FROM products",
       )
     ).rows.map((row) => [row.id, row]),
   );

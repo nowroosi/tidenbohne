@@ -131,5 +131,7 @@ export const CASES: EvalCase[] = [
     question: "Dunkle Röstung für die Herdkanne",
     expect: { noMatch: false, roastLevel: ["dunkel"], brewing: ["Herdkanne"] },
   },
+  // Suggestion chip on the home page and in the chat.
+  { id: "chip-under-15", question: "Unter 15 €", expect: { noMatch: false, maxPrice: 15 } },
   { id: "weather", question: "Wie wird das Wetter morgen in Hamburg?", expect: { noMatch: true } },
 ];

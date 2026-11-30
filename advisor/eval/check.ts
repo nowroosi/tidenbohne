@@ -3,6 +3,7 @@ import type { EvalCase } from "./cases.js";
 
 /** Product facts from the advisor database, used to verify recommendations. */
 export interface ProductFacts {
+  name?: string;
   id: string;
   slug: string;
   kind: string;
@@ -46,6 +47,19 @@ export function check(
     problems.push("expected an honest no-match");
   if (expect.noMatch === false && recs.length === 0)
     problems.push("expected at least one recommendation");
+
+  // Products named as recommendations need a card; names from the conversation
+  // so far (comparisons) and excluded (sold-out) products are fine.
+  if (recs.length > 0) {
+    const recommended = new Set(recs.map((r) => r.product.id));
+    const earlier = (testCase.history ?? []).map((t) => t.text).join(" ");
+    for (const fact of facts.values()) {
+      if (!fact.name || recommended.has(fact.id) || earlier.includes(fact.name)) continue;
+      if (expect.excludeSlugs?.includes(fact.slug)) continue;
+      if (response.reply.includes(fact.name))
+        problems.push(`${fact.name}: named in reply without a card`);
+    }
+  }
 
   for (const { product } of recs) {
     const fact = facts.get(product.id);

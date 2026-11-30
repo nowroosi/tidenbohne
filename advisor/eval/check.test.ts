@@ -74,6 +74,24 @@ describe("eval check", () => {
     ]);
   });
 
+  it("flags products named as recommendations without a card", () => {
+    const named = new Map([...facts, ["c", fact("c", { name: "Fischmarkt Frühstück" })]]);
+    const response: AdvisorResponse = {
+      reply: "Probier a, oder den Fischmarkt Frühstück.",
+      recommendations: [rec("a")],
+    };
+    assert.deepEqual(check({ id: "x", question: "q", expect: {} }, response, named), [
+      "Fischmarkt Frühstück: named in reply without a card",
+    ]);
+    const followUp = {
+      id: "x",
+      question: "q",
+      history: [{ role: "assistant" as const, text: "Fischmarkt Frühstück" }],
+      expect: {},
+    };
+    assert.deepEqual(check(followUp, response, named), []);
+  });
+
   it("flags formal address", () => {
     const formal: AdvisorResponse = {
       reply: "Hier finden Sie leider nichts, wir helfen Ihnen gern.",
