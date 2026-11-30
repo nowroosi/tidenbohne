@@ -36,7 +36,8 @@ test("guest checkout: validation, example data, order, empty cart afterwards", a
   await expect(page.getByRole("textbox", { name: "PLZ" })).toHaveValue("22767");
   await page.getByRole("button", { name: "Zahlungspflichtig bestellen" }).click();
 
-  await expect(page).toHaveURL(/\/kasse\/bestaetigung$/);
+  // Several Store API calls in a row; generous for a shared production server.
+  await expect(page).toHaveURL(/\/kasse\/bestaetigung$/, { timeout: 20_000 });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Danke für deine Bestellung!");
   await expect(page.getByText("Bestellnummer")).toBeVisible();
   await expect(page.getByText("erika.musterfrau@example.com")).toBeVisible();

@@ -1,4 +1,5 @@
 import "server-only";
+import { ApiClientError } from "@shopware/api-client";
 import { cacheLife, cacheTag } from "next/cache";
 import { createStoreClient } from "../shopware/client";
 import { slugify } from "@tidenbohne/catalog";
@@ -94,6 +95,14 @@ async function getFilterDefinitions(categoryId: string) {
   return aggregationGroups(data.aggregations);
 }
 
+/**
+ * Shopware answers 404 for a page beyond the last one (e.g. an old link after
+ * filters changed the result count). Such pages fall back to page 1.
+ */
+function isPageOutOfRange(error: unknown, page: number): boolean {
+  return page > 1 && error instanceof ApiClientError && error.status === 404;
+}
+
 export async function getListing(params: {
   categoryId: string;
   selection: FilterSelection;
@@ -107,21 +116,27 @@ export async function getListing(params: {
   const definitions = await getFilterDefinitions(params.categoryId);
   const optionIds = selectedOptionIds(definitions, params.selection);
 
-  const { data } = await createStoreClient().invoke(
-    "readProductListing post /product-listing/{categoryId}",
-    {
-      pathParams: { categoryId: params.categoryId },
-      body: {
-        limit: PAGE_SIZE,
-        p: page,
-        order: sort,
-        associations: PRODUCT_ASSOCIATIONS,
-        ...(optionIds.length > 0
-          ? { properties: optionIds.join("|"), "reduce-aggregations": "1" }
-          : {}),
+  let data;
+  try {
+    ({ data } = await createStoreClient().invoke(
+      "readProductListing post /product-listing/{categoryId}",
+      {
+        pathParams: { categoryId: params.categoryId },
+        body: {
+          limit: PAGE_SIZE,
+          p: page,
+          order: sort,
+          associations: PRODUCT_ASSOCIATIONS,
+          ...(optionIds.length > 0
+            ? { properties: optionIds.join("|"), "reduce-aggregations": "1" }
+            : {}),
+        },
       },
-    },
-  );
+    ));
+  } catch (error) {
+    if (isPageOutOfRange(error, page)) return getListing({ ...params, page: 1 });
+    throw error;
+  }
 
   return {
     products: data.elements.map(mapProductSummary),
@@ -141,15 +156,21 @@ export async function getListing(params: {
 export async function searchProducts(query: string, page = 1): Promise<Listing> {
   "use cache";
   catalogCache();
-  const { data } = await createStoreClient().invoke("searchPage post /search", {
-    body: {
-      search: query,
-      limit: PAGE_SIZE,
-      p: page,
-      associations: PRODUCT_ASSOCIATIONS,
-      "no-aggregations": "1",
-    },
-  });
+  let data;
+  try {
+    ({ data } = await createStoreClient().invoke("searchPage post /search", {
+      body: {
+        search: query,
+        limit: PAGE_SIZE,
+        p: page,
+        associations: PRODUCT_ASSOCIATIONS,
+        "no-aggregations": "1",
+      },
+    }));
+  } catch (error) {
+    if (isPageOutOfRange(error, page)) return searchProducts(query, 1);
+    throw error;
+  }
   return {
     products: data.elements.map(mapProductSummary),
     total: data.total ?? 0,

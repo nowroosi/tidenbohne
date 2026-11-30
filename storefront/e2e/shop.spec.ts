@@ -52,3 +52,10 @@ test("unknown pages: not-found page with noindex, 404 for crawlers", async ({ pa
     expect(again.status(), path).toBe(404);
   }
 });
+
+test("a page number beyond the last page shows the first page", async ({ page }) => {
+  const response = await page.goto("/kaffee/espresso?seite=99");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Espresso");
+  await expect(page.getByRole("link", { name: /Speicherstadt Espresso/ }).first()).toBeVisible();
+});
