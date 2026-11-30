@@ -24,6 +24,7 @@
     "infra:logs": "docker compose -f infra/docker-compose.yml --env-file .env logs -f",
     "infra:ps": "docker compose -f infra/docker-compose.yml --env-file .env ps",
     "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm build:packages && pnpm --filter storefront test:e2e",
     "shopware:seed": "pnpm --filter shopware-tools seed",
     "shopware:test": "pnpm --filter shopware-tools test:store-api",
     "shopware:remove-demo-data": "pnpm --filter shopware-tools remove-demo-data",
