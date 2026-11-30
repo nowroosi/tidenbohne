@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "migrate": "tsx --env-file-if-exists=../.env src/cli/migrate.ts",
     "sync": "tsx --env-file-if-exists=../.env src/cli/sync.ts",
-    "test": "node --import tsx --test 'src/**/*.test.ts'"
+    "test": "node --import tsx --test 'src/**/*.test.ts' 'eval/**/*.test.ts'",
+    "eval": "tsx --env-file-if-exists=../.env src/cli/eval.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9",

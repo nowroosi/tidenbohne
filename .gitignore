@@ -42,3 +42,4 @@ Thumbs.db
 
 # Advisor model cache (local embeddings)
 advisor/.cache/
+advisor/eval/results/
