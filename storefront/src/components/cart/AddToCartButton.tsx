@@ -15,6 +15,8 @@ interface AddToCartButtonProps {
   fullWidth?: boolean;
   /** Narrow cards: "In den Korb" and tighter padding below sm (wording from the design system's AdvisorProductCard). */
   compact?: boolean;
+  /** Always "In den Korb" (recommendation cards in the advisor chat). */
+  short?: boolean;
 }
 
 /**
@@ -29,6 +31,7 @@ export function AddToCartButton({
   size = "md",
   fullWidth = true,
   compact,
+  short,
 }: AddToCartButtonProps) {
   const { setCart, openDrawer, notify } = useCart();
   const [pending, startTransition] = useTransition();
@@ -77,7 +80,9 @@ export function AddToCartButton({
         })
       }
     >
-      {compact ? (
+      {short ? (
+        "In den Korb"
+      ) : compact ? (
         <>
           <span className="sm:hidden">In den Korb</span>
           <span className="hidden sm:inline">In den Warenkorb</span>

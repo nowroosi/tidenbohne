@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { AdvisorHint } from "@/components/advisor/AdvisorHint";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs, type Crumb } from "@/components/listing/Breadcrumbs";
 import { BuyBox } from "@/components/product/BuyBox";
@@ -134,6 +135,11 @@ async function ProductContent({ params }: Pick<PageProps<"/produkt/[slug]">, "pa
                 ["flame", "Röstfrisch", "Jeden Dienstag in Altona geröstet"],
                 ["truck", "Schnell bei dir", "In 1–3 Werktagen, ab 39 € versandkostenfrei"],
               ]}
+            />
+
+            <AdvisorHint
+              text={`Passt ${product.name} zu dir? Frag unseren Berater nach Alternativen oder der Zubereitung.`}
+              question={`Was ist eine gute Alternative zu ${product.name}?`}
             />
 
             {(product.taste.acidity || product.taste.roast) && (

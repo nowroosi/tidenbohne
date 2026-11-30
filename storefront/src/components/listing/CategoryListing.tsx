@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdvisorHint } from "@/components/advisor/AdvisorHint";
 import { ProductCard, ProductGrid } from "@/components/product/ProductCard";
 import { DEFAULT_SORT, parseFilterSelection } from "@/lib/catalog/listing";
 import { getListing } from "@/lib/catalog/queries";
@@ -34,8 +35,9 @@ export async function CategoryListing({
 
   return (
     <div className="grid gap-8 lg:grid-cols-[260px_1fr] lg:gap-10">
-      <aside aria-label="Filter" className="hidden lg:block">
+      <aside aria-label="Filter" className="hidden lg:flex lg:flex-col lg:gap-8">
         <FilterForm key={selectionKey(listing.filters)} {...shared} />
+        <AdvisorHint text="Unsicher, welcher passt? Beschreib, wie du deinen Kaffee trinkst." />
       </aside>
       <div className="min-w-0">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">

@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { AdvisorHero } from "@/components/advisor/AdvisorHero";
+import { AdvisorTip } from "@/components/advisor/AdvisorTip";
 import { Container } from "@/components/layout/Container";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { ProductCard, ProductGrid } from "@/components/product/ProductCard";
 import { BenefitList } from "@/components/ui/BenefitList";
-import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Marquee } from "@/components/ui/Marquee";
 import { PhotoSlot, type PhotoArt } from "@/components/ui/PhotoSlot";
@@ -13,8 +14,8 @@ import { findCategoryByPath } from "@tidenbohne/catalog";
 import { getCategoryTree, getProductsByBadge } from "@/lib/catalog/queries";
 
 /**
- * Home page after the design system's ScreenHome. Not yet included (backlog):
- * the advisor in the hero (phase 3) and reviews (no real reviews yet).
+ * Home page after the design system's ScreenHome, with the advisor in the
+ * hero. Not yet included (backlog): reviews (no real reviews yet).
  */
 
 const CATEGORIES: Array<{ path: string[]; art: PhotoArt; tone: "coffee" | "harbor" | "kraft" }> = [
@@ -43,6 +44,9 @@ export default async function HomePage() {
     getProductsByBadge("Bestseller", 4),
     getCategoryTree(),
   ]);
+  // Tip next to the hero photo: a chocolatey bestseller, the first one otherwise.
+  const tip =
+    bestsellers.find((product) => product.flavor.includes("Schokolade")) ?? bestsellers[0];
   const categories = CATEGORIES.flatMap((entry) => {
     const category = findCategoryByPath(tree, entry.path);
     return category ? [{ ...entry, category }] : [];
@@ -51,25 +55,17 @@ export default async function HomePage() {
   return (
     <>
       <Container>
-        <section className="grid items-center gap-10 pt-10 pb-6 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-16 lg:pb-12">
-          <div>
-            <p className="mb-4 text-eyebrow text-coffee uppercase">Frisch geröstet in Hamburg</p>
-            <h1 className="font-serif text-display">Kaffee, frisch aus Altona.</h1>
-            <p className="mt-6 max-w-[52ch] text-body-lg text-ink-muted">
-              Jeden Dienstag geröstet, in 48 Stunden bei dir. Von hell und blumig bis dunkel und
-              schokoladig – für Siebträger, Handfilter oder French Press.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/kaffee" size="lg" iconRight="arrow-right">
-                Kaffees entdecken
-              </ButtonLink>
-              <ButtonLink href="/probierpakete" size="lg" variant="secondary">
-                Probierpakete ansehen
-              </ButtonLink>
-            </div>
+        <div className="grid items-center gap-10 pt-10 pb-6 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-16 lg:pb-12">
+          <AdvisorHero />
+          <div className="relative">
+            <PhotoSlot label="Kaffee am Hafen" art="harbor" tone="harbor" ratio="portrait" />
+            {tip && (
+              <div className="relative -mt-12 ml-4 lg:absolute lg:-bottom-8 lg:-left-8 lg:mt-0 lg:ml-0">
+                <AdvisorTip product={tip} text="Passt, wenn du es schokoladig magst." />
+              </div>
+            )}
           </div>
-          <PhotoSlot label="Kaffee am Hafen" art="harbor" tone="harbor" ratio="portrait" />
-        </section>
+        </div>
 
         <div className="pt-6 pb-2">
           <BenefitList
