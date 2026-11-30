@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@shopware/api-client": "^1.8.0",
-    "csv-parse": "^6"
+    "csv-parse": "^7.0.3"
   },
   "devDependencies": {
     "@eslint/js": "^9",
