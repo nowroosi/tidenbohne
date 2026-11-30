@@ -181,3 +181,9 @@ Kurznotizen zu wichtigen Entscheidungen, Grundlage für die Case Study. Format: 
 - **Kontext:** Lighthouse zeigte auf der Startseite 1,2 s blockierten Hauptthread. Ursache war das HTML (153 KB gepackt): Der Schriftzug im Logo hatte Koordinaten mit 16 Nachkommastellen, ca. 43 KB pro Logo, dreimal pro Seite und noch einmal im RSC-Payload.
 - **Entscheidung:** Koordinaten auf 4 Nachkommastellen gerundet, alt und neu pixelgenau verglichen (höchstens 3 von 255 Stufen an Kantenpixeln).
 - **Begründung:** Optisch identisch, HTML der Startseite halbiert (77 KB gepackt), blockierte Zeit 30 ms. Lighthouse mobil: Performance 90 mit simulierter Drosselung (LCP 3,6 s, die Simulation rechnet die Webfont in den kritischen Pfad), 100 mit echter Drosselung (LCP 1,5 s); Barrierefreiheit, Best Practices und SEO jeweils 100.
+
+## 031 – Echter Gast-Checkout in der öffentlichen Demo
+
+- **Kontext:** Ein Checkout über die Store API zeigt das Zusammenspiel mit Shopware am besten. In einer öffentlichen Demo würden Besucher dabei Name, Adresse und E-Mail eingeben.
+- **Entscheidung:** Gastbestellung (Registrierung als Gast, Versand, Vorkasse, Bestellung, Zahlung starten) als Server Action, ohne JavaScript nutzbar. Die Kasse sagt deutlich „Demo, bitte keine echten Daten“ und bietet „Beispieldaten einfügen“. Bestellungen und Gastkonten werden täglich gelöscht, wenn sie älter als 24 Stunden sind (`pnpm shopware:cleanup-orders`). Shopware verschickt keine Mails, die Bestätigung erscheint als Seite. Die Gesamtsumme steht direkt über „Zahlungspflichtig bestellen“ (§ 312j BGB).
+- **Begründung:** Der vollständige Ablauf ist im Shopware-Admin nachvollziehbar, personenbezogene Daten bleiben höchstens einen Tag. Das Layout der Kasse ist aus vorhandenen Komponenten zusammengesetzt und im Design System als Vorschlag markiert.
