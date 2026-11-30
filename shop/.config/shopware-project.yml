@@ -1,0 +1,8 @@
+# Shopware CLI and deployment helper configuration (production container).
+compatibility_date: "2026-11-30"
+php_version: "8.3"
+deployment:
+  extension-management:
+    enabled: true
+  cache:
+    always_clear: true

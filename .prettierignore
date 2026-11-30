@@ -5,3 +5,6 @@ dist
 out
 coverage
 next-env.d.ts
+
+# Shopware project files are maintained by Composer, Symfony Flex and shopware-cli
+shop/
