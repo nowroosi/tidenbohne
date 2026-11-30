@@ -169,6 +169,10 @@ export type Badge = (typeof BADGES)[number];
 export const CUSTOM_FIELDS = {
   set: "tidenbohne",
   slug: "tidenbohne_slug",
+  /** Set on the seeded example reviews; the storefront labels them "Beispiel". */
+  reviewExample: "tidenbohne_review_example",
+  /** Brewing method of the reviewer, shown on the review card. */
+  reviewBrewing: "tidenbohne_review_brewing",
 } as const;
 
 /** URL slug: lowercase ASCII, German umlauts transliterated, words joined by "-". */

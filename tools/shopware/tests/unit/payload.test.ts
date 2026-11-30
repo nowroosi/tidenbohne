@@ -8,6 +8,7 @@ import { parseProductsCsv } from "../../src/products-csv.js";
 
 const context: SeedContext = {
   salesChannelId: "sales-channel",
+  salesChannelLanguageId: "lang-de",
   shippingMethodId: "shipping-method",
   currencyId: "eur",
   taxIdByRate: { 7: "tax-7", 19: "tax-19" },

@@ -11,10 +11,13 @@ import {
 } from "./catalog.js";
 import { ids } from "./ids.js";
 import type { ProductRow } from "./products-csv.js";
+import type { ReviewRow } from "./reviews.js";
 
 /** Values that differ per Shopware instance and are looked up before building the payload. */
 export interface SeedContext {
   salesChannelId: string;
+  /** Language of the sales channel; reviews are stored in it. */
+  salesChannelLanguageId: string;
   /** Default shipping method of the sales channel; its prices are set by the seed. */
   shippingMethodId: string;
   currencyId: string;
@@ -147,7 +150,10 @@ function buildCustomFieldSet() {
     id: ids.customFieldSet(CUSTOM_FIELDS.set),
     name: CUSTOM_FIELDS.set,
     config: { label: label("Tidenbohne Storefront") },
-    relations: [{ id: ids.customFieldSet(`${CUSTOM_FIELDS.set}:product`), entityName: "product" }],
+    relations: ["product", "product_review"].map((entityName) => ({
+      id: ids.customFieldSet(`${CUSTOM_FIELDS.set}:${entityName}`),
+      entityName,
+    })),
     customFields: [
       {
         id: ids.customField(CUSTOM_FIELDS.slug),
@@ -155,8 +161,40 @@ function buildCustomFieldSet() {
         type: "text",
         config: { label: label("URL-Slug"), customFieldPosition: 1 },
       },
+      {
+        id: ids.customField(CUSTOM_FIELDS.reviewExample),
+        name: CUSTOM_FIELDS.reviewExample,
+        type: "bool",
+        config: { label: label("Beispielbewertung"), type: "checkbox", customFieldPosition: 2 },
+      },
+      {
+        id: ids.customField(CUSTOM_FIELDS.reviewBrewing),
+        name: CUSTOM_FIELDS.reviewBrewing,
+        type: "text",
+        config: { label: label("Zubereitung"), customFieldPosition: 3 },
+      },
     ],
   };
+}
+
+/** Example reviews, published (status true) in the sales channel's language. */
+function buildReviews(context: SeedContext, reviews: ReviewRow[]) {
+  return reviews.map((review) => ({
+    id: ids.review(review.productNumber, review.index),
+    productId: ids.product(review.productNumber),
+    salesChannelId: context.salesChannelId,
+    languageId: context.salesChannelLanguageId,
+    externalUser: review.name,
+    title: review.title,
+    content: review.text,
+    points: review.points,
+    status: true,
+    createdAt: `${review.date}T09:00:00.000+00:00`,
+    customFields: {
+      [CUSTOM_FIELDS.reviewExample]: true,
+      [CUSTOM_FIELDS.reviewBrewing]: review.brewing,
+    },
+  }));
 }
 
 function buildSearchConfigFields(context: SeedContext) {
@@ -237,7 +275,11 @@ function buildProduct(context: SeedContext, row: ProductRow) {
  * Builds the complete, ordered list of sync operations. Pure function: no I/O,
  * so it can be unit-tested without a Shopware instance.
  */
-export function buildSyncOperations(context: SeedContext, rows: ProductRow[]): SyncOperation[] {
+export function buildSyncOperations(
+  context: SeedContext,
+  rows: ProductRow[],
+  reviews: ReviewRow[] = [],
+): SyncOperation[] {
   const parentIds = rows.map((row) => ids.product(row.productNumber));
   const byParent = [{ type: "equalsAny" as const, field: "productId", value: parentIds.join("|") }];
 
@@ -292,6 +334,14 @@ export function buildSyncOperations(context: SeedContext, rows: ProductRow[]): S
       action: "upsert",
       entity: "product",
       payload: rows.map((row) => buildProduct(context, row)),
+    },
+    // Upsert by stable ID: edits in reviews.json update the review, reviews
+    // written in the admin are left alone.
+    {
+      key: "reviews",
+      action: "upsert",
+      entity: "product_review",
+      payload: buildReviews(context, reviews),
     },
     // Replace the shipping method's price rows (installation default: always 0 €).
     {

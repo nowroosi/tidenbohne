@@ -25,4 +25,6 @@ export const ids = {
     stableId("shipping-price", `${shippingMethodId}:${key}`),
   customFieldSet: (name: string) => stableId("custom-field-set", name),
   customField: (name: string) => stableId("custom-field", name),
+  review: (productNumber: string, index: number) =>
+    stableId("product-review", `${productNumber}:${index}`),
 };

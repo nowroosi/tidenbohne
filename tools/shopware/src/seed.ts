@@ -1,7 +1,7 @@
 /**
  * Seeds the Tidenbohne catalog into Shopware via the Admin API:
  * unit, categories, search configuration, property groups, products with weight
- * variants, and links everything to the headless sales channel identified by
+ * variants, example reviews, and links everything to the headless sales channel identified by
  * SHOPWARE_ACCESS_KEY.
  *
  * Idempotent: all IDs are derived from stable keys, so running it again updates
@@ -18,6 +18,7 @@ import {
 import { requireEnv } from "./env.js";
 import { buildSyncOperations, type SeedContext } from "./payload.js";
 import { parseProductsCsv } from "./products-csv.js";
+import { parseReviews } from "./reviews.js";
 
 /** Shopware's fixed ID of the system default currency (EUR in a default installation). */
 const DEFAULT_CURRENCY_ID = "b7d2554b0ce847cd82f3ac9bd1c0dfca";
@@ -25,6 +26,7 @@ const DEFAULT_CURRENCY_ID = "b7d2554b0ce847cd82f3ac9bd1c0dfca";
 const SYSTEM_LANGUAGE_ID = "2fbb5fe2e29a4d70aa5854ce7ce3e20b";
 
 const csvPath = new URL("../data/products.csv", import.meta.url);
+const reviewsPath = new URL("../data/reviews.json", import.meta.url);
 
 async function lookupContext(client: AdminClient, accessKey: string): Promise<SeedContext> {
   const salesChannels = await client.invoke("searchSalesChannel post /search/sales-channel", {
@@ -69,6 +71,7 @@ async function lookupContext(client: AdminClient, accessKey: string): Promise<Se
 
   return {
     salesChannelId: salesChannel.id,
+    salesChannelLanguageId: salesChannel.languageId,
     shippingMethodId: salesChannel.shippingMethodId,
     currencyId: DEFAULT_CURRENCY_ID,
     taxIdByRate,
@@ -80,12 +83,14 @@ async function lookupContext(client: AdminClient, accessKey: string): Promise<Se
 runScript(async () => {
   const rows = parseProductsCsv(await readFile(csvPath, "utf8"));
   console.log(`products.csv: ${rows.length} products valid`);
+  const reviews = parseReviews(await readFile(reviewsPath, "utf8"), rows);
+  console.log(`reviews.json: ${reviews.length} example reviews valid`);
 
   const client = createAdminClient();
   const context = await lookupContext(client, requireEnv("SHOPWARE_ACCESS_KEY"));
   console.log(`sales channel: ${context.salesChannelId}`);
 
-  const operations = buildSyncOperations(context, rows);
+  const operations = buildSyncOperations(context, rows, reviews);
   await sync(client, operations);
   for (const operation of operations) {
     console.log(`  ${operation.action.padEnd(6)} ${operation.entity} (${operation.key})`);

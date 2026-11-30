@@ -1,0 +1,580 @@
+{
+  "TB-ESP-001": [
+    {
+      "name": "Jana K.",
+      "brewing": "Siebträger",
+      "points": 5,
+      "date": "2026-10-12",
+      "title": "Mein Hausespresso",
+      "text": "Dichte Crema, schön schokoladig und null sauer. Läuft bei mir seit Monaten jeden Morgen durch den Siebträger."
+    },
+    {
+      "name": "Mehmet A.",
+      "brewing": "Vollautomat",
+      "points": 5,
+      "date": "2026-09-03",
+      "title": "Passt zum Vollautomaten",
+      "text": "Endlich ein Espresso, der im Vollautomaten nicht bitter wird. Mit Milch schmeckt er nach Nougat."
+    },
+    {
+      "name": "Birte L.",
+      "brewing": "Herdkanne",
+      "points": 4,
+      "date": "2026-11-08",
+      "title": "Kräftig aus der Kanne",
+      "text": "In der Herdkanne kräftig und rund. Für mich etwas zu dunkel pur, als Milchkaffee perfekt."
+    }
+  ],
+  "TB-ESP-002": [
+    {
+      "name": "Tobias R.",
+      "brewing": "Siebträger",
+      "points": 5,
+      "date": "2026-10-28",
+      "title": "Würzig und lang",
+      "text": "Würzig, fast pfeffrig, mit langem Abgang. Genau das, was ich nach dem Mittag brauche."
+    },
+    {
+      "name": "Anke S.",
+      "brewing": "Vollautomat",
+      "points": 4,
+      "date": "2026-08-19",
+      "title": "Für Kräftig-Trinker",
+      "text": "Wirklich intensiv. Ich mahle ihn eine Stufe gröber, dann ist er rund."
+    }
+  ],
+  "TB-ESP-003": [
+    {
+      "name": "Lena M.",
+      "brewing": "Siebträger",
+      "points": 5,
+      "date": "2026-11-14",
+      "title": "Crema wie im Café",
+      "text": "Die Crema hält ewig, der Geschmack ist mild und nussig. Unsere Gäste fragen jedes Mal, woher der ist."
+    },
+    {
+      "name": "Holger P.",
+      "brewing": "Vollautomat",
+      "points": 5,
+      "date": "2026-09-22",
+      "title": "Unkompliziert",
+      "text": "Verzeiht viel. Egal welche Einstellung, er schmeckt immer angenehm."
+    },
+    {
+      "name": "Svenja T.",
+      "brewing": "Siebträger",
+      "points": 4,
+      "date": "2026-10-05",
+      "title": "Mild und rund",
+      "text": "Schön mild. Mir dürfte er ein bisschen mehr Charakter haben, aber für den Cappuccino top."
+    }
+  ],
+  "TB-ESP-004": [
+    {
+      "name": "Ole B.",
+      "brewing": "AeroPress",
+      "points": 5,
+      "date": "2026-10-17",
+      "title": "Überrascht in der AeroPress",
+      "text": "Hatte ihn als Espresso gekauft und in der AeroPress probiert. Fruchtig und klar, mache ich jetzt nur noch so."
+    },
+    {
+      "name": "Kristin F.",
+      "brewing": "Siebträger",
+      "points": 4,
+      "date": "2026-09-09",
+      "title": "Hell für einen Espresso",
+      "text": "Heller als erwartet, mit Beerennoten. Braucht etwas Feintuning an der Mühle, dann großartig."
+    }
+  ],
+  "TB-ESP-005": [
+    {
+      "name": "Jens W.",
+      "brewing": "Herdkanne",
+      "points": 5,
+      "date": "2026-11-02",
+      "title": "Weckt auf",
+      "text": "Hält, was der Name verspricht. In der Herdkanne richtig kräftig, mit Milch trotzdem nicht bitter."
+    },
+    {
+      "name": "Paula H.",
+      "brewing": "Siebträger",
+      "points": 3,
+      "date": "2026-08-27",
+      "title": "Sehr stark",
+      "text": "Mir ist er zu kräftig, mein Mann liebt ihn. Gut gemacht ist er auf jeden Fall."
+    }
+  ],
+  "TB-ESP-006": [
+    {
+      "name": "Frauke D.",
+      "brewing": "Vollautomat",
+      "points": 5,
+      "date": "2026-10-21",
+      "title": "Unser Büro-Kaffee",
+      "text": "Steht bei uns im Büro im Vollautomaten. Alle sind zufrieden, und das heißt bei zwölf Leuten etwas."
+    },
+    {
+      "name": "Marco G.",
+      "brewing": "Siebträger",
+      "points": 4,
+      "date": "2026-09-14",
+      "title": "Solide",
+      "text": "Ausgewogen, etwas Karamell, wenig Säure. Ein guter Alltags-Espresso."
+    }
+  ],
+  "TB-ESP-007": [
+    {
+      "name": "Nils E.",
+      "brewing": "Siebträger",
+      "points": 5,
+      "date": "2026-11-19",
+      "title": "Fruchtig",
+      "text": "Ein Espresso mit Kirsche und Kakao. Pur ein Erlebnis, im Flat White ebenfalls."
+    },
+    {
+      "name": "Imke R.",
+      "brewing": "AeroPress",
+      "points": 4,
+      "date": "2026-10-01",
+      "title": "Spannend",
+      "text": "In der AeroPress mit wenig Wasser fast wie Espresso. Spannend, nicht für jeden Tag."
+    }
+  ],
+  "TB-ESP-008": [
+    {
+      "name": "Carsten V.",
+      "brewing": "Siebträger",
+      "points": 5,
+      "date": "2026-10-09",
+      "title": "Kurz und dicht",
+      "text": "Als Ristretto sirupartig, dunkle Schokolade, kaum Säure. Ein kleiner Schluck, der lange bleibt."
+    },
+    {
+      "name": "Elif Y.",
+      "brewing": "Siebträger",
+      "points": 4,
+      "date": "2026-08-30",
+      "title": "Nur kurz",
+      "text": "Als normaler Espresso wird er schnell herb, als Ristretto ist er toll. Steht ja auch drauf."
+    }
+  ],
+  "TB-ESP-009": [
+    {
+      "name": "Moritz L.",
+      "brewing": "Herdkanne",
+      "points": 5,
+      "date": "2026-11-11",
+      "title": "Moin jeden Morgen",
+      "text": "Der Name passt. Mein Morgenkaffee aus der Herdkanne, kräftig und trotzdem freundlich."
+    },
+    {
+      "name": "Hanna J.",
+      "brewing": "Vollautomat",
+      "points": 5,
+      "date": "2026-09-26",
+      "title": "Für Milchgetränke",
+      "text": "Im Latte macchiato schmeckt er nach Haselnuss. Gibt es bei uns jetzt im Abo."
+    },
+    {
+      "name": "Peter K.",
+      "brewing": "Siebträger",
+      "points": 4,
+      "date": "2026-10-30",
+      "title": "Guter Allrounder",
+      "text": "Kein Spektakel, aber immer gut. Genau das will ich von einem Hausespresso."
+    }
+  ],
+  "TB-ESP-010": [
+    {
+      "name": "Sophie N.",
+      "brewing": "Siebträger",
+      "points": 5,
+      "date": "2026-10-14",
+      "title": "Sortenrein und schön",
+      "text": "Schmeckt nach Kakao und etwas Orange. Für einen sortenreinen Espresso erstaunlich ausgewogen."
+    },
+    {
+      "name": "Ben T.",
+      "brewing": "AeroPress",
+      "points": 4,
+      "date": "2026-09-05",
+      "title": "Auch in der AeroPress",
+      "text": "Klappt auch in der AeroPress gut, dann eher süß als kräftig."
+    }
+  ],
+  "TB-FIL-001": [
+    {
+      "name": "Mareike S.",
+      "brewing": "Handfilter",
+      "points": 5,
+      "date": "2026-11-05",
+      "title": "Wie Tee mit Zitrone",
+      "text": "Blumig, hell und fast teeartig. Mein liebster Sonntagskaffee aus dem Handfilter."
+    },
+    {
+      "name": "Lukas F.",
+      "brewing": "AeroPress",
+      "points": 5,
+      "date": "2026-10-03",
+      "title": "Klar und fruchtig",
+      "text": "In der AeroPress unglaublich klar. Jasmin und Zitrone, wie beschrieben."
+    },
+    {
+      "name": "Gabi W.",
+      "brewing": "Filtermaschine",
+      "points": 3,
+      "date": "2026-09-18",
+      "title": "Für mich zu hell",
+      "text": "Gut gemacht, aber mir zu säuerlich. Wer helle Röstungen mag, wird ihn lieben."
+    }
+  ],
+  "TB-FIL-002": [
+    {
+      "name": "Arne H.",
+      "brewing": "French Press",
+      "points": 5,
+      "date": "2026-10-24",
+      "title": "Blaubeere!",
+      "text": "Riecht schon beim Mahlen nach Blaubeeren. In der French Press süß und vollmundig."
+    },
+    {
+      "name": "Clara B.",
+      "brewing": "Handfilter",
+      "points": 4,
+      "date": "2026-09-11",
+      "title": "Besonders",
+      "text": "Sehr fruchtig, fast weinig. Kein Kaffee für jeden Tag, aber ein schöner für besondere Tage."
+    }
+  ],
+  "TB-FIL-003": [
+    {
+      "name": "Daniel O.",
+      "brewing": "Handfilter",
+      "points": 5,
+      "date": "2026-11-16",
+      "title": "Johannisbeere pur",
+      "text": "Saftig, mit schwarzer Johannisbeere. Braucht etwas Übung am Handfilter, lohnt sich."
+    },
+    {
+      "name": "Wiebke M.",
+      "brewing": "AeroPress",
+      "points": 4,
+      "date": "2026-10-07",
+      "title": "Lebendig",
+      "text": "Lebendige Säure, die man mögen muss. Ich mag sie."
+    }
+  ],
+  "TB-FIL-004": [
+    {
+      "name": "Stefan A.",
+      "brewing": "Filtermaschine",
+      "points": 5,
+      "date": "2026-10-19",
+      "title": "Endlich guter Filterkaffee",
+      "text": "Aus der Filtermaschine rund, mit Karamell und rotem Apfel. Schmeckt der ganzen Familie."
+    },
+    {
+      "name": "Nora P.",
+      "brewing": "French Press",
+      "points": 5,
+      "date": "2026-08-22",
+      "title": "Ausgewogen",
+      "text": "In der French Press weich und süß. Mein Einstieg in hellere Röstungen."
+    },
+    {
+      "name": "Rainer Z.",
+      "brewing": "Handfilter",
+      "points": 4,
+      "date": "2026-09-29",
+      "title": "Gut",
+      "text": "Ausgewogen und angenehm. Kaufe ich wieder."
+    }
+  ],
+  "TB-FIL-005": [
+    {
+      "name": "Lisa G.",
+      "brewing": "Handfilter",
+      "points": 5,
+      "date": "2026-11-09",
+      "title": "Schokolade und Kirsche",
+      "text": "Dunkle Kirsche und Kakao, dazu eine sanfte Säure. Mein Favorit unter den Filterkaffees."
+    },
+    {
+      "name": "Torben K.",
+      "brewing": "Filtermaschine",
+      "points": 4,
+      "date": "2026-10-11",
+      "title": "Rund",
+      "text": "Läuft in der Filtermaschine sehr gut. Etwas weniger spannend als im Handfilter."
+    }
+  ],
+  "TB-FIL-006": [
+    {
+      "name": "Ursula B.",
+      "brewing": "Filtermaschine",
+      "points": 5,
+      "date": "2026-10-26",
+      "title": "Mild, wie ich ihn mag",
+      "text": "Mild, nussig, keine Säure. Genau richtig für meinen Magen und für die Filtermaschine."
+    },
+    {
+      "name": "Jonas S.",
+      "brewing": "French Press",
+      "points": 4,
+      "date": "2026-09-16",
+      "title": "Gemütlich",
+      "text": "In der French Press schokoladig und schwer. Ein Kaffee zum Kuchen."
+    },
+    {
+      "name": "Ayse D.",
+      "brewing": "Vollautomat",
+      "points": 5,
+      "date": "2026-11-21",
+      "title": "Auch im Vollautomaten",
+      "text": "Funktioniert sogar im Vollautomaten als Café Crème wunderbar."
+    }
+  ],
+  "TB-FIL-007": [
+    {
+      "name": "Henrike L.",
+      "brewing": "Handfilter",
+      "points": 5,
+      "date": "2026-10-15",
+      "title": "Bio und lecker",
+      "text": "Schön, dass es ein Bio-Kaffee ist, der so gut schmeckt. Süß, mit Noten von Pflaume."
+    },
+    {
+      "name": "Matthias E.",
+      "brewing": "French Press",
+      "points": 4,
+      "date": "2026-09-07",
+      "title": "Weich",
+      "text": "Weich und angenehm, nichts sticht heraus. Ein guter Begleiter für den Tag."
+    }
+  ],
+  "TB-FIL-008": [
+    {
+      "name": "Kai R.",
+      "brewing": "Filtermaschine",
+      "points": 4,
+      "date": "2026-10-22",
+      "title": "Honig und Nuss",
+      "text": "Leicht honigsüß, sehr bekömmlich. Für den großen Kaffeebecher morgens genau richtig."
+    },
+    {
+      "name": "Merle T.",
+      "brewing": "Handfilter",
+      "points": 5,
+      "date": "2026-11-13",
+      "title": "Unterschätzt",
+      "text": "Steht etwas im Schatten der Äthiopier, dabei ist er richtig gut. Süß und sauber."
+    }
+  ],
+  "TB-FIL-009": [
+    {
+      "name": "Felix W.",
+      "brewing": "Handfilter",
+      "points": 5,
+      "date": "2026-11-03",
+      "title": "Fruchtig, aber nicht sauer",
+      "text": "Rote Früchte, schwarzer Tee, sehr sauber. Für mich die Entdeckung dieses Herbsts."
+    },
+    {
+      "name": "Jule H.",
+      "brewing": "AeroPress",
+      "points": 4,
+      "date": "2026-09-24",
+      "title": "Elegant",
+      "text": "In der AeroPress elegant und leicht. Ein bisschen mehr Körper wäre schön."
+    }
+  ],
+  "TB-FIL-010": [
+    {
+      "name": "Dirk M.",
+      "brewing": "Filtermaschine",
+      "points": 5,
+      "date": "2026-10-29",
+      "title": "Der für jeden Tag",
+      "text": "Unkompliziert, mild, schmeckt aus der Maschine einfach gut. Bei uns der Kaffee für jeden Tag."
+    },
+    {
+      "name": "Ina S.",
+      "brewing": "Handfilter",
+      "points": 4,
+      "date": "2026-08-25",
+      "title": "Freundlich",
+      "text": "Freundlicher Filterkaffee ohne Ecken. Für Gäste, die keinen ausgefallenen Kaffee wollen, ideal."
+    },
+    {
+      "name": "Hauke P.",
+      "brewing": "Filtermaschine",
+      "points": 5,
+      "date": "2026-11-17",
+      "title": "Seit einem Jahr im Abo",
+      "text": "Wir bestellen ihn regelmäßig. Konstant gute Röstung."
+    }
+  ],
+  "TB-FIL-011": [
+    {
+      "name": "Silke J.",
+      "brewing": "French Press",
+      "points": 5,
+      "date": "2026-10-10",
+      "title": "Frühstück mit Aussicht",
+      "text": "Kräftig genug fürs Brötchen mit Käse, weich genug für den zweiten Becher."
+    },
+    {
+      "name": "Erik N.",
+      "brewing": "Filtermaschine",
+      "points": 4,
+      "date": "2026-09-01",
+      "title": "Guter Start",
+      "text": "Schmeckt nach Karamell und Toast. Ein ehrlicher Frühstückskaffee."
+    }
+  ],
+  "TB-FIL-012": [
+    {
+      "name": "Mia C.",
+      "brewing": "Cold Brew",
+      "points": 5,
+      "date": "2026-08-17",
+      "title": "Sommer im Glas",
+      "text": "Über Nacht angesetzt, morgens mit Eis und etwas Milch. Schokoladig, null bitter."
+    },
+    {
+      "name": "Leon F.",
+      "brewing": "French Press",
+      "points": 4,
+      "date": "2026-09-20",
+      "title": "Auch heiß gut",
+      "text": "Eigentlich für Cold Brew, aber auch heiß aus der French Press angenehm mild."
+    }
+  ],
+  "TB-DEC-001": [
+    {
+      "name": "Christina R.",
+      "brewing": "Siebträger",
+      "points": 5,
+      "date": "2026-11-06",
+      "title": "Schmeckt nicht nach Decaf",
+      "text": "Ich trinke abends keinen Koffein mehr. Diesen Espresso merkt man den Unterschied nicht an."
+    },
+    {
+      "name": "Udo B.",
+      "brewing": "Vollautomat",
+      "points": 4,
+      "date": "2026-10-02",
+      "title": "Guter Entkoffeinierter",
+      "text": "Im Vollautomaten rund und schokoladig. Für einen Decaf sehr gut."
+    }
+  ],
+  "TB-DEC-002": [
+    {
+      "name": "Greta K.",
+      "brewing": "Handfilter",
+      "points": 5,
+      "date": "2026-10-18",
+      "title": "Für die Schwangerschaft",
+      "text": "Hat mir die Monate ohne Koffein deutlich leichter gemacht. Mild und süß."
+    },
+    {
+      "name": "Thomas L.",
+      "brewing": "Filtermaschine",
+      "points": 4,
+      "date": "2026-09-13",
+      "title": "Nachmittagskaffee",
+      "text": "Unser Nachmittagskaffee, wenn Besuch kommt. Niemand hat gemerkt, dass er entkoffeiniert ist."
+    }
+  ],
+  "TB-DEC-003": [
+    {
+      "name": "Andrea P.",
+      "brewing": "Herdkanne",
+      "points": 5,
+      "date": "2026-11-20",
+      "title": "Abends aus der Kanne",
+      "text": "Kräftig aus der Herdkanne, trotzdem kann ich danach schlafen. Genau dafür habe ich ihn gesucht."
+    },
+    {
+      "name": "Finn H.",
+      "brewing": "French Press",
+      "points": 4,
+      "date": "2026-10-08",
+      "title": "Dunkel und ruhig",
+      "text": "Dunkle Röstung, kakaoig. In der French Press etwas schwer, mir gefällt das."
+    }
+  ],
+  "TB-SET-001": [
+    {
+      "name": "Katrin S.",
+      "brewing": "Handfilter",
+      "points": 5,
+      "date": "2026-10-23",
+      "title": "Schöne Rundreise",
+      "text": "Drei Herkünfte nebeneinander zu probieren war spannend. Ein schönes Geschenk für Kaffeefreunde."
+    },
+    {
+      "name": "Robert D.",
+      "brewing": "AeroPress",
+      "points": 4,
+      "date": "2026-09-30",
+      "title": "Gute Auswahl",
+      "text": "Zwei von drei Sorten haben mich überzeugt, die dritte war mir zu fruchtig. Gute Idee."
+    }
+  ],
+  "TB-SET-002": [
+    {
+      "name": "Vanessa M.",
+      "brewing": "Siebträger",
+      "points": 5,
+      "date": "2026-11-12",
+      "title": "Ideal zum Einstieg",
+      "text": "Habe mit dem Set meinen Lieblingsespresso gefunden. Perfekt, wenn man gerade einen Siebträger gekauft hat."
+    },
+    {
+      "name": "Jan-Ole B.",
+      "brewing": "Vollautomat",
+      "points": 5,
+      "date": "2026-10-04",
+      "title": "Macht Spaß",
+      "text": "Die Beschreibungen zu jeder Sorte helfen beim Vergleichen. Würde ich wieder kaufen."
+    }
+  ],
+  "TB-SET-003": [
+    {
+      "name": "Sabine E.",
+      "brewing": "Filtermaschine",
+      "points": 5,
+      "date": "2026-10-27",
+      "title": "Mitbringsel",
+      "text": "Haben wir zum Einzug von Freunden mitgebracht. Kam sehr gut an und sieht hübsch aus."
+    },
+    {
+      "name": "Max R.",
+      "brewing": "French Press",
+      "points": 4,
+      "date": "2026-09-08",
+      "title": "Gemütliches Frühstück",
+      "text": "Netter Mix für ein langes Wochenend-Frühstück. Mehr Menge wäre schön."
+    }
+  ],
+  "TB-SET-004": [
+    {
+      "name": "Doris F.",
+      "brewing": "Handfilter",
+      "points": 5,
+      "date": "2026-11-18",
+      "title": "Endlich Auswahl ohne Koffein",
+      "text": "Ich wusste nicht, dass entkoffeinierter Kaffee so unterschiedlich schmecken kann. Toll zum Ausprobieren."
+    },
+    {
+      "name": "Ali K.",
+      "brewing": "Siebträger",
+      "points": 4,
+      "date": "2026-10-13",
+      "title": "Gute Mischung",
+      "text": "Der Espresso hat mir am besten gefallen. Das Set ist eine gute Entscheidungshilfe."
+    }
+  ]
+}
