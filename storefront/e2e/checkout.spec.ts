@@ -43,12 +43,12 @@ test("guest checkout: validation, example data, order, empty cart afterwards", a
 
   // The session ended with the order: the next visit starts with an empty cart.
   await page.goto("/kasse");
-  await expect(page.getByText("Dein Warenkorb ist leer.")).toBeVisible();
+  await expect(page.getByText("Dein Warenkorb ist leer.").first()).toBeVisible();
 });
 
 test("checkout without a cart shows the empty state", async ({ page }) => {
   await page.goto("/kasse");
-  await expect(page.getByText("Dein Warenkorb ist leer.")).toBeVisible();
+  await expect(page.getByText("Dein Warenkorb ist leer.").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Kaffee entdecken" })).toBeVisible();
 });
 

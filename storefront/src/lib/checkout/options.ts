@@ -1,5 +1,4 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
 import { createStoreClient } from "../shopware/client";
 
 export interface CheckoutOptions {
@@ -14,11 +13,13 @@ export interface CheckoutOptions {
  * Ids the guest checkout needs: salutations, the delivery country and the
  * shipping and payment method. The demo ships to Germany only and offers
  * prepayment (Vorkasse); both are configured in Shopware.
+ *
+ * Deliberately not cached: unlike products and categories (stable ids from
+ * the seed), every Shopware installation generates its own ids for these.
+ * A cached value would be computed against the build-time Shopware and baked
+ * into the image (found in the production trial run: "Country not found").
  */
 export async function getCheckoutOptions(): Promise<CheckoutOptions> {
-  "use cache";
-  cacheTag("checkout-options");
-  cacheLife("hours");
   const client = createStoreClient();
   const [salutations, countries, shipping, payment] = await Promise.all([
     client.invoke("readSalutation post /salutation", { body: {} }),
