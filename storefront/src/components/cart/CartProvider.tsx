@@ -22,6 +22,8 @@ interface ToastMessage {
 
 interface CartContextValue {
   cart: Cart;
+  /** False until the server-loaded cart arrived (cart is EMPTY_CART until then). */
+  loaded: boolean;
   setCart: (cart: Cart) => void;
   drawerOpen: boolean;
   openDrawer: () => void;
@@ -45,7 +47,7 @@ const AUTO_DISMISS_MS = 5000;
  * and toasts. The cart itself lives in Shopware; this only mirrors it.
  */
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [cart, setCart] = useState<Cart>(EMPTY_CART);
+  const [cart, setCart] = useState<Cart | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const nextId = useRef(1);
@@ -67,7 +69,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<CartContextValue>(
     () => ({
-      cart,
+      cart: cart ?? EMPTY_CART,
+      loaded: cart !== null,
       setCart,
       drawerOpen,
       openDrawer: () => setDrawerOpen(true),

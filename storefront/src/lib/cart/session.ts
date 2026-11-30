@@ -22,3 +22,8 @@ export async function writeContextToken(token: string): Promise<void> {
     maxAge: THIRTY_DAYS,
   });
 }
+
+/** Ends the visitor's Shopware session (after an order the next cart starts fresh). */
+export async function clearContextToken(): Promise<void> {
+  (await cookies()).delete(COOKIE);
+}
