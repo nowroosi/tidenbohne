@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_URL, openGraph } from "@/lib/site";
 import "./globals.css";
 
 // Fonts as defined in docs/design-system.md (self-hosted by next/font).
@@ -17,8 +18,12 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Tidenbohne – Kaffeerösterei aus Hamburg",
-  description: "Frisch gerösteter Kaffee aus Hamburg.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Tidenbohne – Kaffeerösterei aus Hamburg", template: "%s · Tidenbohne" },
+  description: SITE_DESCRIPTION,
+  applicationName: "Tidenbohne",
+  openGraph: openGraph(),
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

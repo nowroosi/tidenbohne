@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { PlaceholderNotice, StaticPage } from "@/components/content/StaticPage";
 
-export const metadata: Metadata = { title: "Datenschutz" };
+export const metadata: Metadata = {
+  title: "Datenschutz",
+  alternates: { canonical: "/datenschutz" },
+};
 
 export default function Page() {
   return (

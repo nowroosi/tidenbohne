@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/Badge";
 import { BenefitList } from "@/components/ui/BenefitList";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { findCategoryById } from "@tidenbohne/catalog";
 import {
   getAllProductSlugs,
@@ -19,24 +20,27 @@ import {
   getPairings,
   getProductBySlug,
 } from "@/lib/catalog/queries";
+import { breadcrumbJsonLd, productJsonLd, stripHtml } from "@/lib/seo/structured-data";
+import { openGraph } from "@/lib/site";
 import type { CategoryNode, ProductDetail } from "@tidenbohne/catalog";
 
 export async function generateStaticParams() {
   return (await getAllProductSlugs()).map((slug) => ({ slug }));
 }
 
-const stripHtml = (html: string) =>
-  html
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
 export async function generateMetadata({
   params,
 }: PageProps<"/produkt/[slug]">): Promise<Metadata> {
   const product = await getProductBySlug((await params).slug);
   if (!product) return {};
-  return { title: product.name, description: stripHtml(product.descriptionHtml).slice(0, 160) };
+  const description = stripHtml(product.descriptionHtml).slice(0, 160);
+  const path = `/produkt/${product.slug}`;
+  return {
+    title: product.name,
+    description,
+    alternates: { canonical: path },
+    openGraph: openGraph({ title: product.name, description, url: path }),
+  };
 }
 
 /** URL data is read inside Suspense, so navigating between products is instant (see category page). */
@@ -91,10 +95,14 @@ async function ProductContent({ params }: Pick<PageProps<"/produkt/[slug]">, "pa
     ["Zubereitung", product.brewing.join(", ")],
   ].filter((fact): fact is [string, string] => Boolean(fact[1]));
 
+  const crumbs = crumbsFor(tree, product);
+
   return (
     <>
+      <JsonLd data={productJsonLd(product)} />
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Container>
-        <Breadcrumbs items={crumbsFor(tree, product)} />
+        <Breadcrumbs items={crumbs} />
         <div className="grid gap-10 lg:grid-cols-[6fr_5fr] lg:gap-16">
           <div className="relative self-start lg:sticky lg:top-6">
             <ProductVisual

@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AdvisorHero } from "@/components/advisor/AdvisorHero";
 import { AdvisorTip } from "@/components/advisor/AdvisorTip";
 import { Container } from "@/components/layout/Container";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { ProductCard, ProductGrid } from "@/components/product/ProductCard";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { BenefitList } from "@/components/ui/BenefitList";
 import { Icon } from "@/components/ui/Icon";
 import { Marquee } from "@/components/ui/Marquee";
@@ -12,6 +14,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { findCategoryByPath } from "@tidenbohne/catalog";
 import { getCategoryTree, getProductsByBadge } from "@/lib/catalog/queries";
+import { websiteJsonLd } from "@/lib/seo/structured-data";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /**
  * Home page after the design system's ScreenHome, with the advisor in the
@@ -54,6 +59,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       <Container>
         <div className="grid items-center gap-10 pt-10 pb-6 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-16 lg:pb-12">
           <AdvisorHero />

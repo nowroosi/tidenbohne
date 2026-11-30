@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { PlaceholderNotice, StaticPage } from "@/components/content/StaticPage";
 
-export const metadata: Metadata = { title: "Allgemeine Geschäftsbedingungen" };
+export const metadata: Metadata = {
+  title: "Allgemeine Geschäftsbedingungen",
+  alternates: { canonical: "/agb" },
+};
 
 export default function Page() {
   return (

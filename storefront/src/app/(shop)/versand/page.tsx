@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { StaticPage } from "@/components/content/StaticPage";
 
-export const metadata: Metadata = { title: "Versand & Zahlung" };
+export const metadata: Metadata = {
+  title: "Versand & Zahlung",
+  alternates: { canonical: "/versand" },
+};
 
 export default function Page() {
   return (

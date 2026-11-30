@@ -6,8 +6,11 @@ import { Container } from "@/components/layout/Container";
 import { Breadcrumbs, type Crumb } from "@/components/listing/Breadcrumbs";
 import { CategoryListing } from "@/components/listing/CategoryListing";
 import { ListingSkeleton } from "@/components/listing/ListingSkeleton";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { getCategoryByPath, getCategoryTree } from "@/lib/catalog/queries";
+import { breadcrumbJsonLd } from "@/lib/seo/structured-data";
+import { openGraph } from "@/lib/site";
 import type { CategoryNode } from "@tidenbohne/catalog";
 
 /** All category paths are known at build time (e.g. /kaffee/espresso). */
@@ -25,7 +28,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[...category]">): Promise<Metadata> {
   const category = await getCategoryByPath((await params).category);
-  return category ? { title: category.name } : {};
+  if (!category) return {};
+  const description = `${category.name} im Online-Shop der Hamburger Kaffeerösterei Tidenbohne: frisch geröstet, schnell bei dir.`;
+  // Filtered, sorted and paged variants all point to the plain category URL.
+  return {
+    title: category.name,
+    description,
+    alternates: { canonical: category.path },
+    openGraph: openGraph({ title: category.name, description, url: category.path }),
+  };
 }
 
 function crumbsFor(tree: CategoryNode[], segments: string[]): Crumb[] {
@@ -75,12 +86,14 @@ async function CategoryContent({
   const segments = (await params).category;
   const [tree, category] = await Promise.all([getCategoryTree(), getCategoryByPath(segments)]);
   if (!category) notFound();
+  const crumbs = crumbsFor(tree, segments);
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <div className="bg-surface">
         <Container className="pb-10">
-          <Breadcrumbs items={crumbsFor(tree, segments)} />
+          <Breadcrumbs items={crumbs} />
           <h1 className="font-serif text-h1">{category.name}</h1>
           {category.children.length > 0 && (
             <ul className="mt-6 flex flex-wrap gap-2" aria-label={`Bereiche in ${category.name}`}>
