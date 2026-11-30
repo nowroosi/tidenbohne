@@ -6,7 +6,7 @@
 | 1     | Shopware            | abgeschlossen |
 | 2     | Storefront          | abgeschlossen |
 | 3     | KI-Kaufberater      | abgeschlossen |
-| 4     | Qualität und Launch | offen         |
+| 4     | Qualität und Launch | abgeschlossen |
 
 ## Phase 0 – Setup (abgeschlossen 2026-11-29)
 
@@ -96,25 +96,54 @@
 - Eval mit echtem LLM: 22/22 bestanden (Ø 3,2 s pro Frage, letzter Lauf 2026-11-30), alle Antworten zusätzlich gegengelesen; fünf Eval-Läufe, zusammen ca. 10–12 Cent
 - Im Browser (headless Chrome): Frage im Hero, Empfehlungen, „In den Korb“ aus dem Chat landet im Shopware-Warenkorb, Nachfrage, Verlauf über Navigation, „Neues Gespräch“, Launcher-Logik (nicht über dem Hero, nicht auf der Kasse), Fehlerfall ohne Advisor, mobil im Vollbild; keine Konsolenfehler
 
+## Phase 4 – Qualität und Launch (abgeschlossen 2026-11-30)
+
+Live: https://tidenbohne.nowroosi.com (Shopware-Admin: https://tidenbohne-admin.nowroosi.com/admin)
+
+**Gebaut**
+
+- E2E- und Barrierefreiheits-Tests (Playwright, axe) gegen den Produktions-Build, Desktop und Mobil
+- SEO: Titel-Template, Canonical-Links, Open Graph mit Vorschaubild, JSON-LD (Product, Breadcrumb, WebSite), Sitemap, robots.txt
+- Sicherheit: CSP und Security-Header, Rate-Limit-Schlüssel aus `CF-Connecting-IP`, Tageslimit für den Berater, Secret-Scan der Historie
+- Performance: Logo-Pfade gerundet (Startseite 153 → 77 KB gepackt, TBT 1.220 → 30 ms)
+- Echter Gast-Checkout über die Store API (Vorkasse, Bestätigung), Demo-Hinweis mit Beispieldaten, Löschung nach 24 h
+- Demo-Kennzeichnung in Footer und Rechtstexten, Datenschutz-Entwurf (Hosting, Cloudflare, Cookies, Checkout, Berater)
+- Produktions-Setup: Shopware-Projekt `shop/` (offizielles Image, headless), Images für Storefront, Advisor und Tools, `infra/prod/compose.yml` hinter Cloudflare Tunnel ohne veröffentlichte Ports, `pnpm shopware:bootstrap`
+- Öffentliches Repository, CI (Checks, E2E gegen eingerichtete Shopware, Images nach GHCR) und Deploy auf den Server mit festem Commit-Tag; Erstinstallation automatisch
+- Berater folgt Katalogänderungen innerhalb einer Minute (Fingerabdruck statt Webhook, Entscheidung 034); Shopware Services abgeschaltet
+- Doku: `docs/deployment.md`, README mit Live-Link, Entscheidungen 026–034
+
+**Geprüft**
+
+- Lokaler Probelauf des kompletten Produktions-Stacks: 204/204 E2E-Durchläufe, ca. 1,2 GB RAM; fand zwei Fehler vor dem Server (Theme-Compile im Update, gecachte Installations-IDs in der Kasse)
+- Gegen den Live-Shop: 51/53 E2E-Tests; die zwei übrigen scheitern am Analyse-Skript von Cloudflare, das die CSP blockiert (Cloudflare-Einstellung offen, siehe Backlog)
+- Live gefunden und behoben: Seitenzahl jenseits der letzten Seite führte zu einem Serverfehler
+- Lighthouse mobil: Barrierefreiheit, Best Practices, SEO 100; Performance 90 simuliert, 100 mit echter Drosselung
+- Server: 9 Container gesund, ca. 1,25 GB RAM, die anderen Projekte unverändert
+
 ## Backlog (bewusst verschoben, nicht vergessen)
 
 Vereinbart beim Plan für Phase 2 (2026-11-29). Vor jeder Phase prüfen, was davon dran ist.
 
-| Punkt                                                                                                         | Stand                                                                                                                            | Wann                             |
-| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| Kaufberater im Hero (`AdvisorHero`), `AdvisorLauncher`, Chat                                                  | erledigt in Phase 3                                                                                                              | –                                |
-| Bewertungen (`Rating`, `ReviewCard`, Abschnitt Startseite)                                                    | ausgeblendet, bis echte Bewertungen in Shopware existieren                                                                       | offen                            |
-| Mahlgrad auf der Produktseite                                                                                 | weggelassen (wäre zweite Varianten-Dimension)                                                                                    | offen                            |
-| „Körper“ im Geschmacksprofil                                                                                  | weggelassen, nur Säure und Röstung                                                                                               | wenn Daten da sind               |
-| Mobile Schriftgrößen                                                                                          | erledigt: Werte aus dem Komponenten-Stylesheet des Design Systems übernommen (als Tokens im Design System wäre es noch sauberer) | –                                |
-| Merkliste, Kundenkonto                                                                                        | Icons im Header ausgeblendet                                                                                                     | offen                            |
-| Checkout                                                                                                      | „Zur Kasse“ führt auf Hinweisseite                                                                                               | Phase 4 klären                   |
-| Newsletter                                                                                                    | nur Oberfläche, kein Versand                                                                                                     | offen                            |
-| Über uns, Blog, Nachhaltigkeit                                                                                | nicht in der Navigation                                                                                                          | offen                            |
-| Rechtstexte (Impressum, Datenschutz, AGB, Widerruf)                                                           | statische Seiten mit Platzhaltertext                                                                                             | vor Launch echte Texte (Phase 4) |
-| Produktbilder und Fotos                                                                                       | Platzhalter (`ProductImage`, `PhotoSlot`)                                                                                        | wenn Fotos da sind               |
-| Eval-Lauf mit den zwei zuletzt ergänzten Regeln (Fall „Unter 15 €“, Karte zu jedem genannten Produkt)         | erledigt: 22/22 bestanden                                                                                                        | –                                |
-| Sync per Shopware-Webhook statt stündlich                                                                     | stündlicher Sync + manueller Befehl                                                                                              | Phase 4                          |
-| Datenschutz für den Kaufberater: Anthropic als Auftragsverarbeiter (AVV), Hinweis in der Datenschutzerklärung | KI-Kennzeichnung ist da, Rechtstexte sind Platzhalter                                                                            | vor Launch (Phase 4)             |
-| Deployment des Advisors: Volume für das Embedding-Modell (145 MB), ca. 300–500 MB RAM                         | lokal getestet                                                                                                                   | Phase 4                          |
-| Streaming der Berater-Antworten                                                                               | bewusst nicht (Wächter prüft vor der Anzeige), Ø 3,2 s                                                                           | optional                         |
+| Punkt                                                                                                 | Stand                                                                                                                                             | Wann                      |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| Kaufberater im Hero (`AdvisorHero`), `AdvisorLauncher`, Chat                                          | erledigt in Phase 3                                                                                                                               | –                         |
+| Bewertungen (`Rating`, `ReviewCard`, Abschnitt Startseite)                                            | ausgeblendet, bis echte Bewertungen in Shopware existieren                                                                                        | offen                     |
+| Mahlgrad auf der Produktseite                                                                         | weggelassen (wäre zweite Varianten-Dimension)                                                                                                     | offen                     |
+| „Körper“ im Geschmacksprofil                                                                          | weggelassen, nur Säure und Röstung                                                                                                                | wenn Daten da sind        |
+| Mobile Schriftgrößen                                                                                  | erledigt: Werte aus dem Komponenten-Stylesheet des Design Systems übernommen (als Tokens im Design System wäre es noch sauberer)                  | –                         |
+| Merkliste, Kundenkonto                                                                                | Icons im Header ausgeblendet                                                                                                                      | offen                     |
+| Checkout                                                                                              | erledigt in Phase 4: echter Gast-Checkout (Vorkasse), Demo-Bestellungen nach 24 h gelöscht                                                        | –                         |
+| Newsletter                                                                                            | nur Oberfläche, kein Versand                                                                                                                      | offen                     |
+| Über uns, Blog, Nachhaltigkeit                                                                        | nicht in der Navigation                                                                                                                           | offen                     |
+| Rechtstexte (Impressum, Datenschutz, AGB, Widerruf)                                                   | Demo-Kennzeichnung und Datenschutz-Entwurf erledigt; Impressum verlinkt auf das Impressum des Betreibers, URL fehlt noch (`OPERATOR_IMPRINT_URL`) | sobald die URL da ist     |
+| Produktbilder und Fotos                                                                               | Platzhalter (`ProductImage`, `PhotoSlot`)                                                                                                         | wenn Fotos da sind        |
+| Eval-Lauf mit den zwei zuletzt ergänzten Regeln (Fall „Unter 15 €“, Karte zu jedem genannten Produkt) | erledigt: 22/22 bestanden                                                                                                                         | –                         |
+| Sync per Shopware-Webhook statt stündlich                                                             | erledigt anders: Fingerabdruck jede Minute (Entscheidung 034)                                                                                     | –                         |
+| Datenschutz für den Kaufberater: Anthropic als Auftragsverarbeiter (AVV)                              | Hinweis in der Datenschutzerklärung (Entwurf) steht; AVV mit Anthropic und rechtliche Prüfung vor einem echten Betrieb                            | vor echtem Betrieb        |
+| Deployment des Advisors                                                                               | erledigt in Phase 4 (Volume für das Modell, 1 GB Limit, ca. 550 MB genutzt)                                                                       | –                         |
+| Streaming der Berater-Antworten                                                                       | bewusst nicht (Wächter prüft vor der Anzeige), Ø 3,2 s                                                                                            | optional                  |
+| Cloudflare Web Analytics für `tidenbohne*.nowroosi.com` ausschließen                                  | Skript wird von der CSP blockiert (Konsolenfehler, 2 Live-Tests rot)                                                                              | Einstellung in Cloudflare |
+| Shopware-Admin-Passwort ändern, `SHOP_ADMIN_PASSWORD` aus der Server-`.env` entfernen                 | Installationspasswort stand beim Erst-Install im Log                                                                                              | sofort                    |
+| Docker-Actions auf Versionen für Node 24 heben                                                        | GitHub warnt (Node 20 deprecated), läuft noch                                                                                                     | bei nächster CI-Pflege    |
+| Live-Smoke-Test mit E2E nach jedem Deploy                                                             | Deploy prüft nur die Startseite                                                                                                                   | optional                  |
