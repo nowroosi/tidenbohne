@@ -1,0 +1,210 @@
+# Production stack on the server (see docs/deployment.md). No published
+# ports: the only way in is the Cloudflare tunnel (service "cloudflared"),
+# so the other sites on the server and their ports stay untouched.
+name: tidenbohne
+
+x-shop: &shop
+  image: ghcr.io/nowroosi/tidenbohne-shop:${IMAGE_TAG:-latest}
+  restart: unless-stopped
+  environment: &shop-env
+    APP_ENV: prod
+    APP_URL: ${SHOP_ADMIN_URL}
+    APP_SECRET: ${SHOP_APP_SECRET}
+    INSTANCE_ID: ${SHOP_INSTANCE_ID}
+    DATABASE_URL: mysql://shopware:${SHOP_DB_PASSWORD}@shop-db:3306/shopware
+    # Headless: no storefront HTTP cache; no mails from the demo.
+    SHOPWARE_HTTP_CACHE_ENABLED: "0"
+    MAILER_DSN: null://null
+    LOCK_DSN: flock
+    MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=1
+    MESSENGER_TRANSPORT_LOW_PRIORITY_DSN: doctrine://default?auto_setup=1&queue_name=low_priority
+    MESSENGER_TRANSPORT_FAILURE_DSN: doctrine://default?auto_setup=1&queue_name=failed
+    # Behind the tunnel: trust the forwarded scheme so URLs are https.
+    SYMFONY_TRUSTED_PROXIES: private_ranges
+    SYMFONY_TRUSTED_HEADERS: x-forwarded-for,x-forwarded-proto,x-forwarded-host,x-forwarded-port
+    PHP_MEMORY_LIMIT: 384m
+    INSTALL_LOCALE: de-DE
+    INSTALL_CURRENCY: EUR
+    INSTALL_ADMIN_USERNAME: admin
+    INSTALL_ADMIN_PASSWORD: ${SHOP_ADMIN_PASSWORD}
+    INSTALL_ADMIN_EMAIL: ${SHOP_ADMIN_EMAIL:-admin@example.com}
+  volumes:
+    - shop-files:/var/www/html/files
+    - shop-media:/var/www/html/public/media
+    - shop-thumbnail:/var/www/html/public/thumbnail
+    - shop-sitemap:/var/www/html/public/sitemap
+
+services:
+  shop-db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: shopware
+      MARIADB_USER: shopware
+      MARIADB_PASSWORD: ${SHOP_DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    command: ["--innodb-buffer-pool-size=192M", "--max-connections=60", "--performance-schema=OFF"]
+    volumes:
+      - shop-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    mem_limit: 512m
+
+  # Volumes are created as root; the PHP processes run as www-data (82).
+  shop-init-perm:
+    <<: *shop
+    restart: "no"
+    user: root
+    healthcheck:
+      disable: true
+    entrypoint: >
+      chown 82:82 /var/www/html/files /var/www/html/public/media
+      /var/www/html/public/thumbnail /var/www/html/public/sitemap
+
+  # Installs Shopware on the first start, runs migrations on updates.
+  # Headless: there is no storefront theme to compile.
+  # Note: on the first install the helper logs the admin password; change it
+  # in the administration afterwards (docs/deployment.md).
+  shop-init:
+    <<: *shop
+    restart: "no"
+    entrypoint: ["php", "vendor/bin/shopware-deployment-helper", "run", "--skip-theme-compile"]
+    healthcheck:
+      disable: true
+    depends_on:
+      shop-db:
+        condition: service_healthy
+      shop-init-perm:
+        condition: service_completed_successfully
+    mem_limit: 512m
+
+  shop-web:
+    <<: *shop
+    depends_on:
+      shop-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "--silent", "--fail", "http://localhost:8000/api/_info/health-check"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    mem_limit: 512m
+
+  shop-worker:
+    <<: *shop
+    entrypoint:
+      [
+        "php",
+        "bin/console",
+        "messenger:consume",
+        "async",
+        "low_priority",
+        "--time-limit=300",
+        "--memory-limit=256M",
+      ]
+    # The base image's HTTP health check only fits the web container.
+    healthcheck:
+      disable: true
+    depends_on:
+      shop-init:
+        condition: service_completed_successfully
+    mem_limit: 384m
+
+  shop-scheduler:
+    <<: *shop
+    entrypoint: ["php", "bin/console", "scheduled-task:run", "--memory-limit=256M"]
+    # The base image's HTTP health check only fits the web container.
+    healthcheck:
+      disable: true
+    depends_on:
+      shop-init:
+        condition: service_completed_successfully
+    mem_limit: 256m
+
+  advisor-db:
+    image: pgvector/pgvector:0.8.7-pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: advisor
+      POSTGRES_PASSWORD: ${ADVISOR_DB_PASSWORD}
+      POSTGRES_DB: advisor
+    volumes:
+      - advisor-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U advisor -d advisor"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    mem_limit: 256m
+
+  advisor:
+    image: ghcr.io/nowroosi/tidenbohne-advisor:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://advisor:${ADVISOR_DB_PASSWORD}@advisor-db:5432/advisor
+      SHOPWARE_URL: http://shop-web:8000
+      SHOPWARE_ACCESS_KEY: ${SHOPWARE_ACCESS_KEY}
+      ADVISOR_API_SECRET: ${ADVISOR_API_SECRET}
+      ADVISOR_DAILY_QUESTION_LIMIT: ${ADVISOR_DAILY_QUESTION_LIMIT:-500}
+      LLM_MODEL: ${LLM_MODEL:-claude-haiku-5-5}
+      LLM_API_KEY: ${LLM_API_KEY}
+    volumes:
+      - advisor-models:/models
+    depends_on:
+      advisor-db:
+        condition: service_healthy
+      shop-web:
+        condition: service_healthy
+    mem_limit: 1g
+
+  storefront:
+    image: ghcr.io/nowroosi/tidenbohne-storefront:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      SHOPWARE_STORE_API_URL: http://shop-web:8000/store-api
+      SHOPWARE_ACCESS_KEY: ${SHOPWARE_ACCESS_KEY}
+      ADVISOR_URL: http://advisor:4000
+      ADVISOR_API_SECRET: ${ADVISOR_API_SECRET}
+    depends_on:
+      shop-web:
+        condition: service_healthy
+    mem_limit: 384m
+
+  # Hourly cleanup of demo orders; also runs bootstrap and seed on demand.
+  tools:
+    image: ghcr.io/nowroosi/tidenbohne-tools:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      SHOPWARE_URL: http://shop-web:8000
+      SHOPWARE_ACCESS_KEY: ${SHOPWARE_ACCESS_KEY}
+      SHOPWARE_ADMIN_CLIENT_ID: ${SHOPWARE_ADMIN_CLIENT_ID}
+      SHOPWARE_ADMIN_CLIENT_SECRET: ${SHOPWARE_ADMIN_CLIENT_SECRET}
+    depends_on:
+      shop-web:
+        condition: service_healthy
+    mem_limit: 192m
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.0
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      storefront:
+        condition: service_started
+    profiles: ["tunnel"]
+    mem_limit: 128m
+
+volumes:
+  shop-db:
+  shop-files:
+  shop-media:
+  shop-thumbnail:
+  shop-sitemap:
+  advisor-db:
+  advisor-models:

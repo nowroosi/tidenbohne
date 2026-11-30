@@ -1,0 +1,16 @@
+# Local trial run of the production stack with locally built images:
+#   docker compose -f compose.yml -f compose.local.yml --env-file <file> up -d
+# Shopware admin on http://localhost:8091/admin, storefront on http://localhost:3300.
+services:
+  shop-init-perm: { image: tidenbohne-shop:local }
+  shop-init: { image: tidenbohne-shop:local }
+  shop-web:
+    image: tidenbohne-shop:local
+    ports: ["8091:8000"]
+  shop-worker: { image: tidenbohne-shop:local }
+  shop-scheduler: { image: tidenbohne-shop:local }
+  advisor: { image: tidenbohne-advisor:local }
+  storefront:
+    image: tidenbohne-storefront:local
+    ports: ["3300:3000"]
+  tools: { image: tidenbohne-tools:local }
