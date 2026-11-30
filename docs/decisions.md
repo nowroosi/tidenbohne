@@ -109,3 +109,45 @@ Kurznotizen zu wichtigen Entscheidungen, Grundlage für die Case Study. Format: 
 - **Kontext:** Sprechende URLs (`/produkt/speicherstadt-espresso`), Badges „Neu“/„Bestseller“ und die Reihenfolge der Filter brauchen Daten in Shopware.
 - **Entscheidung:** Der Seed schreibt den Slug in ein eigenes Zusatzfeld (`tidenbohne_slug`) und die Badges als Tags (CSV-Spalte `badges`). Positionen von Eigenschaften werden als übersetztes Feld geschrieben.
 - **Begründung:** Ein Produkt lässt sich mit einer gefilterten Anfrage per URL finden, statt den ganzen Katalog zu laden. Tags und Zusatzfelder kann ein Shop-Betreiber im Admin selbst pflegen. Positionen sind in Shopware 6.7 pro Sprache gespeichert; vorher sortierten die Filter alphabetisch (dunkel, hell, mittel).
+
+## 019 – Claude Haiku 5.5 als LLM, Embeddings lokal
+
+- **Kontext:** Für den Kaufberater braucht es ein LLM (Fragen verstehen, Antwort formulieren) und ein Embedding-Modell (semantische Suche). Geprüft wurden Mistral (EU), Anthropic (+ Voyage AI), OpenAI und lokale Modelle.
+- **Entscheidung:** LLM ist **Claude Haiku 5.5** über die Anthropic API (0,10 $ / 0,50 $ pro Mio. Tokens). Embeddings laufen **lokal** im Advisor mit `multilingual-e5-small` (quantisiert, 145 MB, ca. 2 ms pro Frage) über `@huggingface/transformers`. Beide stecken hinter kleinen Schnittstellen (`AdvisorLlm`, `EmbeddingProvider`).
+- **Begründung:** Der Gratis-Tarif von Mistral erlaubt die Nutzung von Anfragen zum Training, das passt nicht zu echten Kundenfragen. Anthropic bietet keine Embedding-API; ein zweiter Anbieter (Voyage AI) wäre ein weiterer Account und Key. Lokale Embeddings kosten nichts, und Produkttexte sowie die Suchanfrage verlassen den Server für diesen Schritt nicht. Die quantisierte Variante ordnete in Tests dieselben Produkte zuerst ein wie fp32, bei einem Drittel der Größe. Kosten pro Frage mit Haiku 5.5: Bruchteile eines Cents.
+
+## 020 – Zweistufige RAG-Pipeline mit Wächter
+
+- **Kontext:** Der Berater darf nur echte Produkte empfehlen und keine Preise oder Eigenschaften erfinden.
+- **Entscheidung:** (1) Das LLM leitet harte Filter und eine Suchanfrage ab, per Structured Output mit einem Schema, das **dynamisch aus den Werten im Katalog** gebaut wird (es kann keinen Röstgrad erfinden, den es nicht gibt). Preisgrenzen ("unter 15 €") liest zusätzlich eine feste Regel, die Vorrang hat. (2) SQL-Filter plus Vektorsuche (pgvector, HNSW) liefern Kandidaten. (3) Das LLM wählt aus den Kandidaten und begründet. (4) Ein **Wächter** lässt nur Kennungen echter, verfügbarer Kandidaten durch; Produkte erscheinen im Prompt mit kurzen Schlüsseln (P1, A1, X1) statt IDs, die aus dem Antworttext entfernt werden.
+- **Begründung:** Die Verantwortung ist klar geteilt: Sprache und Auswahl macht das LLM, Fakten kommen aus der Datenbank, und die Prüfung ist deterministischer Code. Erfundene Produkte können die Kundin nicht erreichen, egal was das Modell schreibt.
+
+## 021 – Antwort als Ganzes statt Streaming
+
+- **Kontext:** Streaming verkürzt die gefühlte Wartezeit, die Antwort enthält aber Produktkarten.
+- **Entscheidung:** Der Advisor antwortet mit vollständigem JSON (Text, Produkte, Begründung), die Oberfläche zeigt bis dahin den Tipp-Indikator des Design Systems. Durchschnitt im Eval: ca. 3,3 s.
+- **Begründung:** Nur so kann der Wächter jede Antwort prüfen, bevor sie angezeigt wird. Bei Streaming stünde ein erfundenes Produkt schon auf dem Bildschirm. Streaming bleibt eine mögliche spätere Optimierung (Backlog).
+
+## 022 – Harte Anforderungen und weiche Vorlieben
+
+- **Kontext:** Ein Testlauf im Browser zeigte: "kräftig, ohne Koffein, für den Siebträger" ergab keine Empfehlung, weil "kräftig" zum harten Filter "dunkel" wurde. Der Ebbe Decaf Espresso (mittel, Siebträger, schokoladig) wäre die richtige Antwort gewesen.
+- **Entscheidung:** Preis, entkoffeiniert, Produktart und Zubereitung sind hart. Röstgrad und Säure gelten als weiche Vorlieben: Findet sich mit ihnen nichts, sucht der Berater ohne sie erneut und sagt offen, worin die Empfehlung abweicht. Erst danach kommt eine ehrliche Absage mit Alternativen.
+- **Begründung:** So reagiert eine gute Verkäuferin: Sie nimmt Kompromisse transparent in Kauf, statt "haben wir nicht" zu sagen, solange die wirklich wichtigen Wünsche erfüllt sind.
+
+## 023 – Eval-Set mit Regel-Checks
+
+- **Kontext:** LLM-Antworten sind nicht deterministisch; Prompt-Änderungen können die Qualität unbemerkt verschlechtern.
+- **Entscheidung:** `pnpm advisor:eval` stellt 22 typische Fragen an den echten Berater und prüft jede Antwort automatisch gegen die Produktdaten: Preisgrenze, Zubereitung, entkoffeiniert, Röstgrad, Säure, Herkunft, Verfügbarkeit, ehrliche Absage, höchstens drei Produkte, keine internen Begriffe, kein Siezen, kein Emoji, zu jedem empfohlenen Produkt eine Karte. `--recheck` prüft gespeicherte Antworten erneut, ohne LLM-Kosten.
+- **Begründung:** Qualität wird messbar. Ein Lauf kostet ca. 2 Cent. Das Gegenlesen der Antworten deckte Probleme auf, die zuerst keine Regel erfasste (Schlüssel wie "(P1)" im Text, "Produktliste", ein ausverkauftes Produkt als "nicht im Sortiment" beschrieben, Siezen). Jedes davon ist jetzt eine feste Regel. Ergebnis zum Abschluss der Phase: 21/21 (Stand vor Aufnahme des 22. Falls).
+
+## 024 – Advisor nicht öffentlich, Verlauf nur im Browser
+
+- **Kontext:** Der Advisor ruft ein kostenpflichtiges LLM auf und verarbeitet Kundentext.
+- **Entscheidung:** Der Browser spricht nur mit der Storefront (`/api/berater`). Die leitet serverseitig mit einem Shared Secret weiter und schickt statt der IP einen gesalzenen Hash für das Rate-Limit (20 Fragen pro 10 Minuten). Der Gesprächsverlauf liegt nur im sessionStorage des Browsers; der Advisor speichert und protokolliert keine Kundentexte. Nutzereingaben gelten im Prompt ausschließlich als Daten.
+- **Begründung:** Kein öffentlicher Endpunkt, über den jemand LLM-Kosten erzeugen kann, keine personenbezogenen Daten auf dem Server, Schutz gegen Prompt-Injection auf mehreren Ebenen (Prompt, Structured Output, Wächter). Die KI-Kennzeichnung (EU AI Act) steht im Hero und im Chat.
+
+## 025 – Gemeinsames Paket für Katalog-Typen und Mapper
+
+- **Kontext:** Storefront und Advisor lesen dieselben Produkte aus der Store API.
+- **Entscheidung:** Typen, Mapper und Formatierung liegen in `packages/catalog` (`@tidenbohne/catalog`), mit `tsc` nach `dist/` gebaut. Dort steht auch der Vertrag zwischen Storefront und Advisor (`AdvisorRequest`, `AdvisorResponse`).
+- **Begründung:** Eine Quelle für Mapping-Logik und API-Vertrag; ein Feld, das die Storefront erwartet, kann der Advisor nicht anders liefern. Ein echtes Build-Artefakt statt roher TypeScript-Imports funktioniert in Next, tsx und Node gleich.

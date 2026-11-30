@@ -42,6 +42,15 @@ pnpm dev
 - Storefront: http://localhost:3100
 - Advisor health check: http://localhost:4000/health
 
+Shopping advisor (needs `LLM_API_KEY`, an Anthropic API key, in `.env`):
+
+```bash
+pnpm advisor:sync     # index the catalog (embeddings run locally)
+pnpm advisor:eval     # 22 test questions against the real LLM (~2 cents)
+```
+
+How it works: the LLM extracts hard filters from the question (structured output, values from the catalog), PostgreSQL/pgvector finds matching available products, the LLM picks and explains, and a guard lets only found products through. See `docs/decisions.md` (019–025).
+
 Shopware (http://localhost:8090/admin):
 
 ```bash
