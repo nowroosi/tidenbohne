@@ -12,7 +12,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "remove-demo-data": "tsx --env-file-if-exists=../../.env src/remove-demo-data.ts",
-    "cleanup-orders": "tsx --env-file-if-exists=../../.env src/cleanup-demo-orders.ts"
+    "cleanup-orders": "tsx --env-file-if-exists=../../.env src/cleanup-demo-orders.ts",
+    "bootstrap": "tsx --env-file-if-exists=../../.env src/bootstrap.ts"
   },
   "dependencies": {
     "@shopware/api-client": "^1.8.0",
