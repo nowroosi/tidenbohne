@@ -40,7 +40,8 @@ async function main() {
           llm,
           facets: () => facets,
           embedQuery: (text) => embeddings.embedQuery(text),
-          search: (vector, filters, limit) => searchProducts(pool, vector, filters, { limit }),
+          search: (vector, filters, limit, onlyAvailable) =>
+            searchProducts(pool, vector, filters, { limit, onlyAvailable }),
         },
       );
       problems = check(testCase, response, facts);

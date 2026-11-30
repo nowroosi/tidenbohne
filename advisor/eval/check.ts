@@ -16,6 +16,10 @@ export interface ProductFacts {
 }
 
 const EMOJI = /\p{Extended_Pictographic}/u;
+/** Prompt internals that must never reach customers. */
+const INTERNAL = /\b[PAX]\d+\b|produktliste|schlüssel/i;
+/** Formal address ("Sie", "Ihnen") instead of the brand's "du". */
+const FORMAL = /(?<![.!?]\s)\bSie\b|\b(?:Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer)\b/;
 
 /** Returns the list of violated rules (empty = passed). */
 export function check(
@@ -29,6 +33,14 @@ export function check(
 
   if (!response.reply.trim()) problems.push("empty reply");
   if (EMOJI.test(response.reply)) problems.push("emoji in reply");
+  const texts = `${response.reply} ${response.why ?? ""}`;
+  if (INTERNAL.test(texts))
+    problems.push(`internal wording in reply: "${INTERNAL.exec(texts)?.[0]}"`);
+  if (FORMAL.test(texts)) problems.push(`formal address in reply: "${FORMAL.exec(texts)?.[0]}"`);
+  for (const word of expect.replyIncludes ?? []) {
+    if (!response.reply.toLowerCase().includes(word.toLowerCase()))
+      problems.push(`reply should mention "${word}"`);
+  }
   if (recs.length > 3) problems.push(`${recs.length} recommendations (max 3)`);
   if (expect.noMatch === true && (recs.length > 0 || !response.noMatch))
     problems.push("expected an honest no-match");

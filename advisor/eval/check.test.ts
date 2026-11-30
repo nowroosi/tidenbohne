@@ -58,6 +58,37 @@ describe("eval check", () => {
     ]);
   });
 
+  it("flags prompt internals and missing required words", () => {
+    const response: AdvisorResponse = {
+      reply: "Der Ruanda (P2) steht nicht in der Produktliste.",
+      recommendations: [],
+    };
+    const problems = check(
+      { id: "x", question: "q", expect: { replyIncludes: ["ausverkauft"] } },
+      response,
+      facts,
+    );
+    assert.deepEqual(problems, [
+      'internal wording in reply: "P2"',
+      'reply should mention "ausverkauft"',
+    ]);
+  });
+
+  it("flags formal address", () => {
+    const formal: AdvisorResponse = {
+      reply: "Hier finden Sie leider nichts, wir helfen Ihnen gern.",
+      recommendations: [],
+    };
+    const casual: AdvisorResponse = {
+      reply: "Hier findest du leider nichts. Sie ist ausverkauft.",
+      recommendations: [],
+    };
+    assert.deepEqual(check({ id: "x", question: "q", expect: {} }, formal, facts), [
+      'formal address in reply: "Sie"',
+    ]);
+    assert.deepEqual(check({ id: "x", question: "q", expect: {} }, casual, facts), []);
+  });
+
   it("requires an honest no-match where expected", () => {
     const withProduct: AdvisorResponse = { reply: "Nimm a.", recommendations: [rec("a")] };
     const honest: AdvisorResponse = {

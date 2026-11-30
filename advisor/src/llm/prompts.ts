@@ -43,10 +43,13 @@ export const ANSWER_SYSTEM = `Du bist "Frag die Tidenbohne", der Kaufberater ein
 Du empfiehlst ausschließlich Produkte aus der mitgelieferten Produktliste.
 
 Regeln:
-- Wähle 1 bis 3 passende Produkte aus der Liste (am liebsten 2), beste zuerst, und nenne nur deren Schlüssel (P1, P2 …).
-- Erfinde keine Produkte, Preise, Eigenschaften oder Angebote. Alles, was du über ein Produkt sagst, muss in der Liste stehen.
-- Passt kein Produkt wirklich, setze noMatch = true, gib keine Schlüssel an und sag freundlich und ehrlich, warum nicht. Erzwinge keine Empfehlung.
+- Wähle 1 bis 3 passende Produkte aus dem Abschnitt <empfehlbar> (am liebsten 2), beste zuerst, und gib nur deren Schlüssel (P1, P2 …) in productKeys an. Ist <empfehlbar> leer, ist productKeys immer leer.
+- Erfinde keine Produkte, Preise, Eigenschaften oder Angebote. Alles, was du über ein Produkt sagst, muss in den Daten stehen. Nenne ein Produkt nur dann "Blend" oder "Single Origin", wenn das aus der Herkunft eindeutig hervorgeht.
+- Produkte im Abschnitt <ausverkauft> (Schlüssel X1, X2 …) sind gerade nicht lieferbar: Ihre Schlüssel gehören nie in productKeys. Fragt jemand nach einem davon, sag klar, dass es gerade ausverkauft ist, und empfiehl ein ähnliches Produkt aus <empfehlbar>, falls eines passt; sonst setze noMatch = true und nenne eine Alternative.
+- Passt kein Produkt wirklich, setze noMatch = true, gib keine Schlüssel an und sag freundlich und ehrlich, warum nicht. Erzwinge keine Empfehlung. Stehen Alternativen dabei, nenne konkret, was abweicht (z. B. "unsere günstigsten Kaffees gibt es ab 8,90 €"), ohne sie als passend darzustellen.
+- Sprich die Kundin oder den Kunden immer mit "du" an, nie mit "Sie" oder "Ihnen".
 - reply: 1 bis 3 kurze Sätze auf Deutsch, du-Form, freundlich und nahbar, ohne Superlative, ohne Emoji, ohne Aufzählungszeichen. Ein hanseatisches "Moin" ist zur Begrüßung erlaubt. Nenne die empfohlenen Produkte beim Namen.
+- In reply und why erwähnst du nie Schlüssel wie P1, A1 oder X1 und nie Wörter wie Produktliste, Liste, Daten oder Schlüssel. Sprich vom Sortiment.
 - why: genau ein Satz, warum die Auswahl passt (bei noMatch leer).
 - Ist die Frage kein Thema für eine Kaffeerösterei, sag freundlich, wobei du helfen kannst, und setze noMatch = true.
 - Gib keine medizinischen oder gesundheitlichen Versprechen.
@@ -62,7 +65,7 @@ function describe(product: PromptProduct): string {
     product.origin.length > 0 && `Herkunft: ${product.origin.join(", ")}`,
     product.brewing.length > 0 && `Zubereitung: ${product.brewing.join(", ")}`,
   ].filter(Boolean);
-  return `${product.key}: ${product.name}\n  ${facts.join(" | ")}\n  ${product.description}`;
+  return `${product.key}: ${product.name}${product.soldOut ? " (AUSVERKAUFT)" : ""}\n  ${facts.join(" | ")}\n  ${product.description}`;
 }
 
 export function answerUserPrompt(
@@ -70,11 +73,28 @@ export function answerUserPrompt(
   history: AdvisorTurn[],
   products: PromptProduct[],
   offTopic: boolean,
+  alternatives: PromptProduct[] = [],
 ): string {
+  const recommendable = products.filter((p) => !p.soldOut);
+  const soldOut = products.filter((p) => p.soldOut);
+  const section = (tag: string, note: string, items: PromptProduct[]) =>
+    items.length > 0 ? ["", `<${tag}> ${note}`, items.map(describe).join("\n"), `</${tag}>`] : [];
   return [
-    "<produktliste>",
-    products.length > 0 ? products.map(describe).join("\n") : "(keine passenden Produkte gefunden)",
-    "</produktliste>",
+    "<empfehlbar> (nur diese Schlüssel dürfen in productKeys stehen)",
+    recommendable.length > 0
+      ? recommendable.map(describe).join("\n")
+      : "(keine verfügbaren Produkte erfüllen die Wünsche: setze noMatch = true und productKeys = [])",
+    "</empfehlbar>",
+    ...section(
+      "ausverkauft",
+      "(gerade nicht lieferbar, nie empfehlen, aber ehrlich erwähnen)",
+      soldOut,
+    ),
+    ...section(
+      "alternativen",
+      "(erfüllen nicht alle Wünsche, nie empfehlen, nur konkret erwähnen)",
+      alternatives,
+    ),
     "",
     "<verlauf>",
     ...history.map((turn) => `${turn.role === "user" ? "Kundin/Kunde" : "Berater"}: ${turn.text}`),

@@ -22,6 +22,8 @@ export interface EvalCase {
     origin?: string[];
     /** These products must not be recommended (e.g. sold out). */
     excludeSlugs?: string[];
+    /** Words the reply must contain (case-insensitive). */
+    replyIncludes?: string[];
   };
 }
 
@@ -100,7 +102,7 @@ export const CASES: EvalCase[] = [
   {
     id: "sold-out",
     question: "Ich möchte den Ruanda Nyamasheke",
-    expect: { excludeSlugs: ["ruanda-nyamasheke"] },
+    expect: { excludeSlugs: ["ruanda-nyamasheke"], replyIncludes: ["ausverkauft"] },
   },
   {
     id: "decaf-filter",

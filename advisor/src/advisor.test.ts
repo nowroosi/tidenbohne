@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { ProductSummary } from "@tidenbohne/catalog";
-import { advise, trimHistory, type AdvisorDeps } from "./advisor.js";
+import { advise, namesProduct, stripKeys, trimHistory, type AdvisorDeps } from "./advisor.js";
 import type { AdvisorLlm, ExtractedQuery, LlmAnswer } from "./llm/types.js";
 import { NO_FILTERS, type SearchFilters } from "./retrieval/filters.js";
 import type { Candidate } from "./retrieval/search.js";
@@ -41,13 +41,24 @@ const FACETS = {
   origin: ["Brasilien"],
 };
 
+interface SearchCall {
+  filters: SearchFilters;
+  limit: number;
+  onlyAvailable: boolean;
+}
+
+/**
+ * Fake dependencies. Searches are routed like the real advisor issues them:
+ * filtered search (available), name lookup (any availability), relaxed search (limit 3).
+ */
 function setup(options: {
   extracted?: Partial<ExtractedQuery>;
   answer: LlmAnswer;
   candidates?: Candidate[];
+  anyAvailability?: Candidate[];
   relaxed?: Candidate[];
 }) {
-  const searches: Array<{ filters: SearchFilters; limit: number }> = [];
+  const searches: SearchCall[] = [];
   const answerInputs: Array<Parameters<AdvisorLlm["answer"]>[0]> = [];
   const llm: AdvisorLlm = {
     async extractQuery() {
@@ -67,9 +78,11 @@ function setup(options: {
     llm,
     facets: async () => FACETS,
     embedQuery: async () => [0.1, 0.2],
-    search: async (_vector, filters, limit) => {
-      searches.push({ filters, limit });
-      return searches.length === 1 ? (options.candidates ?? []) : (options.relaxed ?? []);
+    search: async (_vector, filters, limit, onlyAvailable) => {
+      searches.push({ filters, limit, onlyAvailable });
+      if (!onlyAvailable) return options.anyAvailability ?? [];
+      if (limit === 3) return options.relaxed ?? [];
+      return options.candidates ?? [];
     },
   };
   return { deps, searches, answerInputs };
@@ -80,7 +93,7 @@ describe("advise", () => {
     const { deps, answerInputs } = setup({
       candidates: [candidate("Alster Filter", 9.5), candidate("Brasilien Cerrado", 9.9)],
       answer: {
-        reply: "Probier Brasilien Cerrado und Alster Filter.",
+        reply: "Probier Brasilien Cerrado (P2) und Alster Filter (P1).",
         productKeys: ["P2", "P1"],
         why: "Beide sind mild.",
         noMatch: false,
@@ -91,6 +104,7 @@ describe("advise", () => {
       response.recommendations.map((r) => r.product.name),
       ["Brasilien Cerrado", "Alster Filter"],
     );
+    assert.equal(response.reply, "Probier Brasilien Cerrado und Alster Filter.");
     assert.equal(response.why, "Beide sind mild.");
     assert.equal(response.noMatch, undefined);
     // The model sees short keys and formatted prices, not internal IDs.
@@ -136,24 +150,51 @@ describe("advise", () => {
     ]);
   });
 
-  it("applies deterministic price hints and relaxes filters for alternatives", async () => {
-    const { deps, searches } = setup({
+  it("gives the model concrete alternatives when nothing matches, without making them recommendable", async () => {
+    const { deps, searches, answerInputs } = setup({
       extracted: {
         filters: { ...NO_FILTERS, maxPrice: 300, decaf: true, brewing: ["French Press"] },
       },
       relaxed: [candidate("Ebbe Decaf Filter", 11.5)],
       answer: {
-        reply: "Unter 3 € haben wir leider nichts.",
-        productKeys: [],
+        reply: "Unter 3 € haben wir leider nichts, entkoffeiniert gibt es ab 11,50 €.",
+        productKeys: ["A1"],
         why: "",
         noMatch: true,
       },
     });
     const response = await advise({ message: "Entkoffeiniert unter 3 €", history: [] }, deps);
     assert.equal(searches[0]?.filters.maxPrice, 3);
-    assert.deepEqual(searches[1]?.filters, { ...NO_FILTERS, decaf: true });
-    assert.equal(response.reply, "Unter 3 € haben wir leider nichts.");
+    const relaxedCall = searches.find((s) => s.limit === 3);
+    assert.deepEqual(relaxedCall?.filters, { ...NO_FILTERS, decaf: true });
+    assert.equal(answerInputs[0]?.alternatives[0]?.key, "A1");
+    assert.equal(response.recommendations.length, 0);
     assert.equal(response.noMatch?.alternatives.length, 1);
+  });
+
+  it("tells the model about sold-out products asked for by name, but never recommends them", async () => {
+    const soldOut = candidate("Ruanda Nyamasheke", 13.9, { available: false });
+    const { deps, answerInputs } = setup({
+      candidates: [candidate("Kenia Nyeri AA", 14.5)],
+      anyAvailability: [soldOut, candidate("Kenia Nyeri AA", 14.5)],
+      answer: {
+        reply: "Der Ruanda Nyamasheke ist gerade ausverkauft, probier den Kenia Nyeri AA.",
+        productKeys: ["X1", "P1"],
+        why: "Ähnlich fruchtig.",
+        noMatch: false,
+      },
+    });
+    const response = await advise(
+      { message: "Ich möchte den Ruanda Nyamasheke", history: [] },
+      deps,
+    );
+    const soldOutPrompt = answerInputs[0]?.products.find((p) => p.name === "Ruanda Nyamasheke");
+    assert.equal(soldOutPrompt?.soldOut, true);
+    assert.equal(soldOutPrompt?.key, "X1");
+    assert.deepEqual(
+      response.recommendations.map((r) => r.product.name),
+      ["Kenia Nyeri AA"],
+    );
   });
 
   it("does not search for off-topic questions and offers the shop's sections", async () => {
@@ -170,6 +211,28 @@ describe("advise", () => {
     assert.equal(searches.length, 0);
     assert.equal(answerInputs[0]?.offTopic, true);
     assert.equal(response.noMatch?.alternatives[0]?.href, "/kaffee");
+  });
+});
+
+describe("namesProduct", () => {
+  it("recognizes distinctive name words, not generic ones", () => {
+    assert.equal(namesProduct("Ich möchte den Ruanda Nyamasheke", "Ruanda Nyamasheke"), true);
+    assert.equal(namesProduct("habt ihr noch ruanda?", "Ruanda Nyamasheke"), true);
+    assert.equal(namesProduct("Ich suche eine Kaffeemühle", "Espressomühle Barkasse"), false);
+    assert.equal(namesProduct("Ein guter Espresso", "Fleetenkieker Espresso"), false);
+  });
+});
+
+describe("stripKeys", () => {
+  it("removes leaked prompt keys from customer-facing text", () => {
+    assert.equal(
+      stripKeys("Der Yirgacheffe (P1) und der Guji (P2) passen."),
+      "Der Yirgacheffe und der Guji passen.",
+    );
+    assert.equal(stripKeys("Beide (P1, P2) sind mild."), "Beide sind mild.");
+    assert.equal(stripKeys("P1: Speicherstadt Espresso"), "Speicherstadt Espresso");
+    assert.equal(stripKeys("Der Ruanda (X1) ist ausverkauft."), "Der Ruanda ist ausverkauft.");
+    assert.equal(stripKeys("Ab 8,90 € pro 250 g."), "Ab 8,90 € pro 250 g.");
   });
 });
 

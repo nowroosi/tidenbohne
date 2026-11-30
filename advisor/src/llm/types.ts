@@ -24,6 +24,8 @@ export interface PromptProduct {
   brewing: string[];
   origin: string[];
   description: string;
+  /** Asked for by name but sold out: may be mentioned, never recommended. */
+  soldOut?: boolean;
 }
 
 export interface LlmAnswer {
@@ -46,6 +48,8 @@ export interface AdvisorLlm {
     message: string;
     history: AdvisorTurn[];
     products: PromptProduct[];
+    /** Shown when nothing matches all wishes: may be mentioned, never recommended. */
+    alternatives: PromptProduct[];
     offTopic: boolean;
   }): Promise<LlmAnswer>;
 }

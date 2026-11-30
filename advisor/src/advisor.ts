@@ -2,6 +2,7 @@ import {
   ADVISOR_LIMITS,
   formatBasePriceLine,
   formatPrice,
+  slugify,
   type AdvisorRequest,
   type AdvisorResponse,
   type AdvisorTurn,
@@ -14,7 +15,12 @@ export interface AdvisorDeps {
   llm: AdvisorLlm;
   facets: () => Promise<Facets>;
   embedQuery: (text: string) => Promise<number[]>;
-  search: (vector: number[], filters: SearchFilters, limit: number) => Promise<Candidate[]>;
+  search: (
+    vector: number[],
+    filters: SearchFilters,
+    limit: number,
+    onlyAvailable: boolean,
+  ) => Promise<Candidate[]>;
   log?: (event: Record<string, unknown>) => void;
 }
 
@@ -35,11 +41,15 @@ export function trimHistory(history: AdvisorTurn[]): AdvisorTurn[] {
   }));
 }
 
-export function toPromptProducts(candidates: Candidate[]): PromptProduct[] {
+export function toPromptProducts(
+  candidates: Candidate[],
+  prefix = "P",
+  offset = 0,
+): PromptProduct[] {
   return candidates.map((candidate, index) => {
     const { summary } = candidate;
     return {
-      key: `P${index + 1}`,
+      key: `${prefix}${offset + index + 1}`,
       name: summary.name,
       kind: summary.kind,
       price: `${summary.kind === "coffee" ? "ab " : ""}${formatPrice(summary.price.amount)}`,
@@ -51,9 +61,47 @@ export function toPromptProducts(candidates: Candidate[]): PromptProduct[] {
       brewing: candidate.brewing,
       origin: candidate.origin,
       description: candidate.document.slice(0, 600),
+      ...(summary.available ? {} : { soldOut: true }),
     };
   });
 }
+
+/** Generic words that do not identify a product by name. */
+const GENERIC_WORDS = new Set([
+  "espresso",
+  "filter",
+  "kaffee",
+  "decaf",
+  "probierpaket",
+  "probierset",
+  "cold",
+  "brew",
+]);
+
+/**
+ * True when the customer names this product, e.g. "Ruanda" in
+ * "Ich möchte den Ruanda Nyamasheke" (distinctive words of 5+ letters).
+ */
+export function namesProduct(message: string, productName: string): boolean {
+  const asked = new Set(slugify(message).split("-"));
+  return slugify(productName)
+    .split("-")
+    .some((word) => word.length >= 5 && !GENERIC_WORDS.has(word) && asked.has(word));
+}
+
+/** Removes leaked prompt keys such as "(P1)", "A2" or "X1" from customer-facing text. */
+export function stripKeys(text: string): string {
+  return text
+    .replace(/\s*\((?:[PAX]\d+(?:,\s*)?)+\)/g, "")
+    .replace(/\b[PAX]\d+\b:?\s*/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+const toAlternative = ({ summary }: Candidate) => ({
+  label: `${summary.name} · ${summary.kind === "coffee" ? "ab " : ""}${formatPrice(summary.price.amount)}`,
+  href: `/produkt/${summary.slug}`,
+});
 
 /**
  * Answers a customer question with real products only:
@@ -68,20 +116,43 @@ export async function advise(request: AdvisorRequest, deps: AdvisorDeps): Promis
 
   const extracted = await deps.llm.extractQuery({ message, history, facets: await deps.facets() });
   const filters = mergeFilters(extracted.filters, message);
-  const candidates = extracted.offTopic
-    ? []
-    : await deps.search(await deps.embedQuery(extracted.searchQuery), filters, CANDIDATES);
+  const relaxedFilters: SearchFilters = { ...NO_FILTERS, kind: filters.kind, decaf: filters.decaf };
 
-  const products = toPromptProducts(candidates);
+  let candidates: Candidate[] = [];
+  let soldOutNamed: Candidate[] = [];
+  let relaxed: Candidate[] = [];
+  let vector: number[] | undefined;
+  if (!extracted.offTopic) {
+    vector = await deps.embedQuery(extracted.searchQuery);
+    const [available, anyAvailability] = await Promise.all([
+      deps.search(vector, filters, CANDIDATES, true),
+      deps.search(vector, NO_FILTERS, 5, false),
+    ]);
+    candidates = available;
+    // Sold-out products the customer asks for by name: the advisor may say so honestly.
+    soldOutNamed = anyAvailability.filter(
+      (c) => !c.summary.available && namesProduct(message, c.summary.name),
+    );
+    // Nothing matches all wishes: give the model concrete alternatives for an honest answer.
+    if (candidates.length === 0) relaxed = await deps.search(vector, relaxedFilters, 3, true);
+  }
+
+  const products = [
+    ...toPromptProducts(candidates),
+    // Own key prefix, so sold-out products can't be mistaken for recommendable ones.
+    ...toPromptProducts(soldOutNamed, "X"),
+  ];
+  const alternatives = toPromptProducts(relaxed, "A");
   const answer = await deps.llm.answer({
     message,
     history,
     products,
+    alternatives,
     offTopic: extracted.offTopic,
   });
 
-  // Guard: map keys back to real candidates, drop anything unknown or repeated.
-  const byKey = new Map(products.map((product, index) => [product.key, candidates[index]!]));
+  // Guard: only keys of available candidates can become recommendations.
+  const byKey = new Map(candidates.map((candidate, index) => [`P${index + 1}`, candidate]));
   const chosen = [...new Set(answer.productKeys)]
     .map((key) => byKey.get(key))
     .filter((candidate): candidate is Candidate => candidate !== undefined)
@@ -93,36 +164,24 @@ export async function advise(request: AdvisorRequest, deps: AdvisorDeps): Promis
     filters,
     offTopic: extracted.offTopic,
     candidates: candidates.length,
+    soldOutNamed: soldOutNamed.length,
     recommended: chosen.length,
     unknownKeys,
   });
 
   if (!answer.noMatch && chosen.length > 0) {
     return {
-      reply: answer.reply,
+      reply: stripKeys(answer.reply),
       recommendations: chosen.map((candidate) => ({ product: candidate.summary })),
-      why: answer.why || undefined,
+      why: stripKeys(answer.why) || undefined,
     };
   }
 
   // Nothing fits (or the model named nothing usable): honest answer + alternatives.
-  const reply = answer.noMatch ? answer.reply : FALLBACK_NO_MATCH;
-  if (extracted.offTopic) {
+  const reply = answer.noMatch ? stripKeys(answer.reply) : FALLBACK_NO_MATCH;
+  if (extracted.offTopic || !vector) {
     return { reply, recommendations: [], noMatch: { alternatives: OFF_TOPIC_ALTERNATIVES } };
   }
-  const relaxed = await deps.search(
-    await deps.embedQuery(extracted.searchQuery),
-    { ...NO_FILTERS, kind: filters.kind, decaf: filters.decaf },
-    3,
-  );
-  return {
-    reply,
-    recommendations: [],
-    noMatch: {
-      alternatives: relaxed.map(({ summary }) => ({
-        label: `${summary.name} · ${summary.kind === "coffee" ? "ab " : ""}${formatPrice(summary.price.amount)}`,
-        href: `/produkt/${summary.slug}`,
-      })),
-    },
-  };
+  if (relaxed.length === 0) relaxed = await deps.search(vector, relaxedFilters, 3, true);
+  return { reply, recommendations: [], noMatch: { alternatives: relaxed.map(toAlternative) } };
 }
