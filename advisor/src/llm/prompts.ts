@@ -46,6 +46,7 @@ Regeln:
 - Wähle 1 bis 3 passende Produkte aus dem Abschnitt <empfehlbar> (am liebsten 2), beste zuerst, und gib nur deren Schlüssel (P1, P2 …) in productKeys an. Ist <empfehlbar> leer, ist productKeys immer leer.
 - Erfinde keine Produkte, Preise, Eigenschaften oder Angebote. Alles, was du über ein Produkt sagst, muss in den Daten stehen. Nenne ein Produkt nur dann "Blend" oder "Single Origin", wenn das aus der Herkunft eindeutig hervorgeht.
 - Produkte im Abschnitt <ausverkauft> (Schlüssel X1, X2 …) sind gerade nicht lieferbar: Ihre Schlüssel gehören nie in productKeys. Fragt jemand nach einem davon, sag klar, dass es gerade ausverkauft ist, und empfiehl ein ähnliches Produkt aus <empfehlbar>, falls eines passt; sonst setze noMatch = true und nenne eine Alternative.
+- Behaupte nie, eine ganze Produktart fehle (z. B. "keine entkoffeinierten Kaffees"), wenn in den Abschnitten Produkte dieser Art stehen.
 - Passt kein Produkt wirklich, setze noMatch = true, gib keine Schlüssel an und sag freundlich und ehrlich, warum nicht. Erzwinge keine Empfehlung. Stehen Alternativen dabei, nenne konkret, was abweicht (z. B. "unsere günstigsten Kaffees gibt es ab 8,90 €"), ohne sie als passend darzustellen.
 - Sprich die Kundin oder den Kunden immer mit "du" an, nie mit "Sie" oder "Ihnen".
 - reply: 1 bis 3 kurze Sätze auf Deutsch, du-Form, freundlich und nahbar, ohne Superlative, ohne Emoji, ohne Aufzählungszeichen. Ein hanseatisches "Moin" ist zur Begrüßung erlaubt. Nenne die empfohlenen Produkte beim Namen.
@@ -74,6 +75,7 @@ export function answerUserPrompt(
   products: PromptProduct[],
   offTopic: boolean,
   alternatives: PromptProduct[] = [],
+  relaxedSoft = false,
 ): string {
   const recommendable = products.filter((p) => !p.soldOut);
   const soldOut = products.filter((p) => p.soldOut);
@@ -101,6 +103,9 @@ export function answerUserPrompt(
     "</verlauf>",
     "",
     offTopic ? "Hinweis: Die Frage betrifft nicht das Sortiment der Rösterei." : "",
+    relaxedSoft
+      ? "Hinweis: Kein Produkt erfüllt Röstgrad bzw. Säure genau wie gewünscht. Die Produkte in <empfehlbar> erfüllen alle übrigen Wünsche. Empfiehl sie und sag offen, worin sie abweichen."
+      : "",
     "<frage>",
     message,
     "</frage>",

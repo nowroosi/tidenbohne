@@ -106,7 +106,8 @@ const toAlternative = ({ summary }: Candidate) => ({
 /**
  * Answers a customer question with real products only:
  * 1. LLM extracts hard filters + a search query (deterministic price hints win),
- * 2. SQL filters + vector search find candidates,
+ * 2. SQL filters + vector search find candidates (soft preferences are
+ *    dropped before giving up),
  * 3. LLM picks and explains from the candidates,
  * 4. guard: only keys of actual candidates survive; otherwise honest no-match.
  */
@@ -119,6 +120,7 @@ export async function advise(request: AdvisorRequest, deps: AdvisorDeps): Promis
   const relaxedFilters: SearchFilters = { ...NO_FILTERS, kind: filters.kind, decaf: filters.decaf };
 
   let candidates: Candidate[] = [];
+  let relaxedSoft = false;
   let soldOutNamed: Candidate[] = [];
   let relaxed: Candidate[] = [];
   let vector: number[] | undefined;
@@ -129,6 +131,17 @@ export async function advise(request: AdvisorRequest, deps: AdvisorDeps): Promis
       deps.search(vector, NO_FILTERS, 5, false),
     ]);
     candidates = available;
+    // Roast level and acidity usually come from vague words ("kräftig", "mild"):
+    // soft preferences. Price, decaf, kind and brewing method stay hard.
+    if (candidates.length === 0 && (filters.roastLevel.length > 0 || filters.acidity.length > 0)) {
+      candidates = await deps.search(
+        vector,
+        { ...filters, roastLevel: [], acidity: [] },
+        CANDIDATES,
+        true,
+      );
+      relaxedSoft = candidates.length > 0;
+    }
     // Sold-out products the customer asks for by name: the advisor may say so honestly.
     soldOutNamed = anyAvailability.filter(
       (c) => !c.summary.available && namesProduct(message, c.summary.name),
@@ -149,6 +162,7 @@ export async function advise(request: AdvisorRequest, deps: AdvisorDeps): Promis
     products,
     alternatives,
     offTopic: extracted.offTopic,
+    relaxedSoft,
   });
 
   // Guard: only keys of available candidates can become recommendations.
@@ -164,6 +178,7 @@ export async function advise(request: AdvisorRequest, deps: AdvisorDeps): Promis
     filters,
     offTopic: extracted.offTopic,
     candidates: candidates.length,
+    relaxedSoft,
     soldOutNamed: soldOutNamed.length,
     recommended: chosen.length,
     unknownKeys,

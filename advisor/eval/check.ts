@@ -37,9 +37,9 @@ export function check(
   if (INTERNAL.test(texts))
     problems.push(`internal wording in reply: "${INTERNAL.exec(texts)?.[0]}"`);
   if (FORMAL.test(texts)) problems.push(`formal address in reply: "${FORMAL.exec(texts)?.[0]}"`);
-  for (const word of expect.replyIncludes ?? []) {
-    if (!response.reply.toLowerCase().includes(word.toLowerCase()))
-      problems.push(`reply should mention "${word}"`);
+  const phrases = expect.replyIncludesAny;
+  if (phrases && !phrases.some((p) => response.reply.toLowerCase().includes(p.toLowerCase()))) {
+    problems.push(`reply should mention one of: ${phrases.join(", ")}`);
   }
   if (recs.length > 3) problems.push(`${recs.length} recommendations (max 3)`);
   if (expect.noMatch === true && (recs.length > 0 || !response.noMatch))

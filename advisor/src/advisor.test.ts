@@ -172,6 +172,55 @@ describe("advise", () => {
     assert.equal(response.noMatch?.alternatives.length, 1);
   });
 
+  it("drops soft preferences (roast, acidity) before giving up and tells the model", async () => {
+    const searches: Array<{ filters: SearchFilters; limit: number }> = [];
+    const answers: Array<Parameters<AdvisorLlm["answer"]>[0]> = [];
+    const decafEspresso = candidate("Ebbe Decaf Espresso", 11.5);
+    const deps: AdvisorDeps = {
+      llm: {
+        async extractQuery() {
+          return {
+            filters: {
+              ...NO_FILTERS,
+              decaf: true,
+              brewing: ["Siebträger"],
+              roastLevel: ["dunkel"],
+            },
+            searchQuery: "kräftig ohne Koffein",
+            offTopic: false,
+          };
+        },
+        async answer(input) {
+          answers.push(input);
+          return {
+            reply: "Etwas milder, aber passend: Ebbe Decaf Espresso.",
+            productKeys: ["P1"],
+            why: "…",
+            noMatch: false,
+          };
+        },
+      },
+      facets: async () => FACETS,
+      embedQuery: async () => [0.1],
+      search: async (_v, filters, limit, onlyAvailable) => {
+        searches.push({ filters, limit });
+        if (!onlyAvailable) return [];
+        return filters.roastLevel.length > 0 ? [] : [decafEspresso];
+      },
+    };
+    const response = await advise(
+      { message: "kräftig, ohne Koffein, Siebträger", history: [] },
+      deps,
+    );
+    const retry = searches.find((s) => s.limit === 6 && s.filters.roastLevel.length === 0);
+    assert.deepEqual(retry?.filters, { ...NO_FILTERS, decaf: true, brewing: ["Siebträger"] });
+    assert.equal(answers[0]?.relaxedSoft, true);
+    assert.deepEqual(
+      response.recommendations.map((r) => r.product.name),
+      ["Ebbe Decaf Espresso"],
+    );
+  });
+
   it("tells the model about sold-out products asked for by name, but never recommends them", async () => {
     const soldOut = candidate("Ruanda Nyamasheke", 13.9, { available: false });
     const { deps, answerInputs } = setup({

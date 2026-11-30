@@ -50,6 +50,8 @@ export interface AdvisorLlm {
     products: PromptProduct[];
     /** Shown when nothing matches all wishes: may be mentioned, never recommended. */
     alternatives: PromptProduct[];
+    /** Soft preferences (roast level, acidity) had to be dropped to find these products. */
+    relaxedSoft?: boolean;
     offTopic: boolean;
   }): Promise<LlmAnswer>;
 }

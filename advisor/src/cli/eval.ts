@@ -3,7 +3,7 @@
  * cents) and checks every answer with fixed rules against the database.
  * Usage: pnpm advisor:eval  (writes advisor/eval/results/latest.json)
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import type { AdvisorResponse } from "@tidenbohne/catalog";
 import { CASES } from "../../eval/cases.js";
 import { check, type ProductFacts } from "../../eval/check.js";
@@ -13,6 +13,37 @@ import { createPool } from "../db/pool.js";
 import { createEmbeddingProvider } from "../embeddings/index.js";
 import { AnthropicAdvisorLlm } from "../llm/anthropic.js";
 import { loadFacets, searchProducts } from "../retrieval/search.js";
+
+/**
+ * --recheck: re-applies the rules to the saved answers in latest.json without
+ * calling the LLM (free), e.g. after correcting an overly strict rule.
+ */
+async function recheck() {
+  const config = loadConfig();
+  const pool = createPool(config.databaseUrl);
+  const facts = await loadFacts(pool);
+  const saved = JSON.parse(
+    await readFile(new URL("../../eval/results/latest.json", import.meta.url), "utf8"),
+  ) as { results: Array<{ id: string; response?: AdvisorResponse }> };
+  let passed = 0;
+  for (const testCase of CASES) {
+    const response = saved.results.find((r) => r.id === testCase.id)?.response;
+    const problems = response ? check(testCase, response, facts) : ["no saved answer"];
+    if (problems.length === 0) passed++;
+    console.log(`${problems.length === 0 ? "PASS" : "FAIL"}  ${testCase.id}`);
+    for (const problem of problems) console.log(`        - ${problem}`);
+  }
+  console.log(`\n${passed}/${CASES.length} passed (recheck of saved answers, no LLM calls)`);
+  await pool.end();
+  if (passed < CASES.length) process.exitCode = 1;
+}
+
+async function loadFacts(pool: ReturnType<typeof createPool>) {
+  const { rows } = await pool.query<ProductFacts>(
+    "SELECT id, slug, kind, price::float AS price, available, decaf, roast_level, acidity, brewing, origin FROM products",
+  );
+  return new Map(rows.map((row) => [row.id, row]));
+}
 
 async function main() {
   const config = loadConfig();
@@ -90,4 +121,4 @@ async function main() {
   if (passed < results.length) process.exitCode = 1;
 }
 
-await main();
+await (process.argv.includes("--recheck") ? recheck() : main());

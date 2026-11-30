@@ -105,10 +105,11 @@ export class AnthropicAdvisorLlm implements AdvisorLlm {
     products,
     alternatives,
     offTopic,
+    relaxedSoft,
   }: Parameters<AdvisorLlm["answer"]>[0]): Promise<LlmAnswer> {
     return this.parse(
       ANSWER_SYSTEM,
-      answerUserPrompt(message, history, products, offTopic, alternatives),
+      answerUserPrompt(message, history, products, offTopic, alternatives, relaxedSoft),
       answerSchema,
     );
   }

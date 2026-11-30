@@ -64,13 +64,13 @@ describe("eval check", () => {
       recommendations: [],
     };
     const problems = check(
-      { id: "x", question: "q", expect: { replyIncludes: ["ausverkauft"] } },
+      { id: "x", question: "q", expect: { replyIncludesAny: ["ausverkauft", "vergriffen"] } },
       response,
       facts,
     );
     assert.deepEqual(problems, [
       'internal wording in reply: "P2"',
-      'reply should mention "ausverkauft"',
+      "reply should mention one of: ausverkauft, vergriffen",
     ]);
   });
 
