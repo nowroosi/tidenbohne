@@ -63,7 +63,8 @@ export async function Footer() {
         </div>
         <div className="col-span-2 flex flex-wrap justify-between gap-3 border-t border-current pt-6 text-[13px] leading-[18px] lg:col-span-4">
           <span className="opacity-85">
-            © 2026 Tidenbohne Kaffeerösterei · Alle Preise inkl. MwSt., zzgl. Versand
+            © 2026 Tidenbohne · Fiktiver Demo-Shop, ein Portfolio-Projekt · Alle Preise inkl. MwSt.,
+            zzgl. Versand
           </span>
           <nav aria-label="Rechtliches" className="flex flex-wrap gap-4 opacity-85">
             {LEGAL.map((link) => (

@@ -13,7 +13,14 @@ export default function Page() {
         Wir rösten jeden Dienstag und verschicken innerhalb von 48 Stunden. Ab 39 € Bestellwert ist
         der Versand innerhalb Deutschlands kostenlos.
       </p>
-      <p>In diesem Demo-Shop ist der Checkout nicht aktiv.</p>
+      <p>
+        Du zahlst per Vorkasse: Nach der Bestellung überweist du den Betrag, wir rösten und
+        verschicken nach Zahlungseingang.
+      </p>
+      <p>
+        In diesem Demo-Shop kannst du den Bestellablauf ausprobieren, es wird aber nichts berechnet
+        und nichts verschickt.
+      </p>
     </StaticPage>
   );
 }

@@ -22,12 +22,15 @@ export function StaticPage({
   );
 }
 
-/** Notice on placeholder legal texts (backlog: real texts before launch). */
-export function PlaceholderNotice() {
+/** Demo notice on legal pages; `draft` marks texts that need a legal review before a real launch. */
+export function DemoNotice({ draft = false }: { draft?: boolean }) {
   return (
     <p className="rounded-lg bg-warning-soft p-4 text-body text-ink">
-      <strong className="text-warning">Platzhalter:</strong> Tidenbohne ist ein fiktiver Demo-Shop.
-      Dieser Text wird vor einem echten Launch durch einen rechtlich geprüften Text ersetzt.
+      <strong className="text-warning">Demo-Shop:</strong> Tidenbohne ist eine fiktive Rösterei.
+      Dieser Shop ist ein Portfolio-Projekt, es werden keine Waren verkauft und keine Verträge
+      geschlossen.
+      {draft &&
+        " Dieser Text ist ein Entwurf und müsste vor einem echten Launch rechtlich geprüft werden."}
     </p>
   );
 }
