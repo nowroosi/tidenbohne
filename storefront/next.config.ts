@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
 const production = process.env.NODE_ENV === "production";
@@ -35,6 +36,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Self-contained server for the Docker image; traced from the monorepo root
+  // so the workspace package @tidenbohne/catalog is included.
+  output: "standalone",
+  outputFileTracingRoot: fileURLToPath(new URL("..", import.meta.url)),
   // Do not generate AGENTS.md on `next dev` (project rule: no tool-specific files).
   agentRules: false,
   partialPrefetching: true,

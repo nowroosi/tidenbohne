@@ -1,0 +1,16 @@
+# Build context is the repository root (storefront, advisor and tools images).
+**/node_modules
+**/.next
+**/dist
+**/.cache
+**/.env
+**/.env.*
+!**/.env.example
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+.git
+shop
+infra
+docs
+advisor/eval/results
