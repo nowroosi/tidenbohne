@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { ADVISOR_LIMITS, type AdvisorRequest, type AdvisorResponse } from "@tidenbohne/catalog";
+import { clientIp } from "@/lib/client-ip";
 
 export interface AdvisorError {
   error: string;
@@ -39,8 +40,10 @@ export async function POST(request: NextRequest) {
         .slice(-ADVISOR_LIMITS.historyMaxTurns)
     : [];
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  const clientId = createHash("sha256").update(`${secret}:${ip}`).digest("hex").slice(0, 32);
+  const clientId = createHash("sha256")
+    .update(`${secret}:${clientIp(request.headers)}`)
+    .digest("hex")
+    .slice(0, 32);
 
   try {
     const response = await fetch(`${advisorUrl.replace(/\/+$/, "")}/chat`, {
