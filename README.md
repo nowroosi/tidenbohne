@@ -8,7 +8,7 @@ Headless e-commerce demo for **Tidenbohne**, a fictional coffee roastery from Ha
 
 ## What it does
 
-- **Headless Shopware 6.7** on the official Docker image: admin and Store API only, 40 products with weight variants and properties from an idempotent seed with stable IDs.
+- **Headless Shopware 6.7** on the official Docker image: admin and Store API only, 40 products with weight variants and properties, plus clearly labeled example reviews, from an idempotent seed with stable IDs.
 - **Next.js 16 storefront** (App Router, Cache Components): prerendered category and product pages, URL-based filters that work without JavaScript, cart and guest checkout (address, shipping, prepayment, confirmation) entirely through the Store API. Every color, size and spacing is a design-system token, light and dark.
 - **Shopping advisor that cannot make things up:** an LLM turns the question into hard filters and soft preferences, PostgreSQL with pgvector finds matching products in stock (embeddings computed locally), the LLM picks and explains, and a guard in code lets through only products the search actually found. Honest refusals with alternatives when nothing fits. Measured with an eval set of 22 questions (22/22, about 3.2 s per answer).
 

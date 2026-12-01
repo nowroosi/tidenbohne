@@ -1,6 +1,6 @@
 # Katalog
 
-Struktur des Tidenbohne-Sortiments in Shopware. Die Struktur ist im Code definiert (`tools/shopware/src/catalog.ts`), die Produkte stehen in `tools/shopware/data/products.csv`. Beides wird mit `pnpm shopware:seed` über die Admin API importiert.
+Struktur des Tidenbohne-Sortiments in Shopware. Die Struktur ist im Code definiert (`tools/shopware/src/catalog.ts`), die Produkte stehen in `tools/shopware/data/products.csv`, die gekennzeichneten Beispielbewertungen in `tools/shopware/data/reviews.json` (Produktnummer → Bewertungen mit Name, Zubereitung, Punkten, Datum, Titel, Text; geprüft gegen den Katalog). Alles wird mit `pnpm shopware:seed` über die Admin API importiert.
 
 ## Kategorien
 
