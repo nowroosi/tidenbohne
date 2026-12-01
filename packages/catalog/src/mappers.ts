@@ -10,6 +10,8 @@ import type {
   ProductSummary,
   ProductVariant,
   PropertyKey,
+  RatingSummary,
+  Review,
 } from "./types.js";
 
 type ShopwareProduct = Schemas["Product"];
@@ -24,9 +26,12 @@ type ShopwarePrice = {
   } | null;
 };
 type ShopwareCategory = Schemas["Category"];
+type ShopwareReview = Schemas["ProductReview"];
 
 const BADGES: readonly Badge[] = ["Neu", "Bestseller"];
 const SLUG_FIELD = "tidenbohne_slug";
+const REVIEW_EXAMPLE_FIELD = "tidenbohne_review_example";
+const REVIEW_BREWING_FIELD = "tidenbohne_review_brewing";
 /** Shopware returns the unit name ("Kilogramm"); customers read the short code. */
 const UNIT_SHORT: Record<string, string> = { Kilogramm: "kg" };
 
@@ -66,20 +71,50 @@ export function groupProperties(product: ShopwareProduct): Partial<Record<Proper
   return groups;
 }
 
+/** Average (one decimal) and count; undefined without reviews. */
+export function summarizeRatings(points: number[]): RatingSummary | undefined {
+  if (points.length === 0) return undefined;
+  const average = points.reduce((sum, value) => sum + value, 0) / points.length;
+  return { average: Math.round(average * 10) / 10, count: points.length };
+}
+
+export function mapReview(review: ShopwareReview): Review {
+  const fields = (review.customFields ?? {}) as Record<string, unknown>;
+  const brewing = fields[REVIEW_BREWING_FIELD];
+  return {
+    id: review.id,
+    name: review.externalUser?.trim() || "Kundin oder Kunde",
+    quote: review.content,
+    rating: review.points ?? 0,
+    meta: typeof brewing === "string" && brewing ? brewing : undefined,
+    date: review.createdAt ?? "",
+    example: fields[REVIEW_EXAMPLE_FIELD] === true,
+  };
+}
+
+/** Storefront slug: the seeded custom field, derived from the name otherwise. */
+export function productSlug(product: ShopwareProduct): string {
+  return String(
+    translatedCustomFields(product)[SLUG_FIELD] ??
+      slugify(product.translated?.name ?? product.name),
+  );
+}
+
 export function mapProductSummary(product: ShopwareProduct): ProductSummary {
   const properties = groupProperties(product);
   const hasVariants = (product.childCount ?? 0) > 0;
   const tagNames = (product.tags ?? []).map((tag) => tag.name);
+  // Present only when the query loaded the reviews association (status filtered there).
+  const rating = summarizeRatings(
+    (product.productReviews ?? []).map((review) => review.points ?? 0).filter((p) => p > 0),
+  );
   return {
     id: product.id,
     cartItemId: product.calculatedCheapestPrice?.variantId ?? product.id,
     // Coffee is the only kind with weight variants; tasting sets carry taste properties.
     kind: hasVariants ? "coffee" : properties.roastLevel ? "bundle" : "accessory",
     productNumber: product.productNumber,
-    slug: String(
-      translatedCustomFields(product)[SLUG_FIELD] ??
-        slugify(product.translated?.name ?? product.name),
-    ),
+    slug: productSlug(product),
     name: product.translated?.name ?? product.name,
     flavor: properties.flavor ?? [],
     roastLevel: properties.roastLevel?.[0],
@@ -89,6 +124,7 @@ export function mapProductSummary(product: ShopwareProduct): ProductSummary {
     available: product.available ?? false,
     hasVariants,
     badges: BADGES.filter((badge) => tagNames.includes(badge)),
+    ...(rating ? { rating } : {}),
   };
 }
 

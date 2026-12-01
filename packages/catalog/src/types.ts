@@ -26,6 +26,26 @@ export interface TasteProfile {
 /** coffee = weight variants, bundle = tasting set, accessory = equipment. */
 export type ProductKind = "coffee" | "bundle" | "accessory";
 
+/** Average and number of published reviews. */
+export interface RatingSummary {
+  /** 1–5, rounded to one decimal. */
+  average: number;
+  count: number;
+}
+
+export interface Review {
+  id: string;
+  name: string;
+  quote: string;
+  rating: number;
+  /** Brewing method of the reviewer, e.g. "Siebträger". */
+  meta?: string;
+  /** ISO date. */
+  date: string;
+  /** Written example of the demo shop, not a customer review. Always labeled. */
+  example: boolean;
+}
+
 export interface ProductSummary {
   id: string;
   /** What "In den Warenkorb" on a card adds: the cheapest (250 g) variant or the product itself. */
@@ -43,6 +63,8 @@ export interface ProductSummary {
   available: boolean;
   hasVariants: boolean;
   badges: Badge[];
+  /** Only when reviews were loaded and at least one is published. */
+  rating?: RatingSummary;
 }
 
 export interface ProductVariant {

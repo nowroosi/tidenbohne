@@ -8,6 +8,8 @@ import {
   mapCategoryTree,
   mapProductDetail,
   mapProductSummary,
+  mapReview,
+  summarizeRatings,
 } from "./mappers.js";
 
 /** Real Store API responses captured from the seeded instance. */
@@ -115,5 +117,51 @@ describe("format", () => {
     assert.equal(formatBasePriceLine({ amount: 69 }), undefined);
     assert.equal(formatWeight(0.25), "250 g");
     assert.equal(formatWeight(1), "1 kg");
+  });
+});
+
+/** Shape of a review as the Store API returns it (captured from the seeded instance). */
+const review = {
+  id: "7c68a993b469c29b05ffac1547fc9afe",
+  productId: "dba59f0abdbd4a0b86ea89cfdf1da848",
+  externalUser: "Jana K.",
+  title: "Mein Hausespresso",
+  content: "Dichte Crema, schön schokoladig und null sauer.",
+  points: 5,
+  status: true,
+  createdAt: "2026-10-12T09:00:00.000+00:00",
+  customFields: { tidenbohne_review_brewing: "Siebträger", tidenbohne_review_example: true },
+  apiAlias: "product_review",
+} as unknown as Schemas["ProductReview"];
+
+describe("reviews", () => {
+  it("maps a review with brewing method and example flag", () => {
+    assert.deepEqual(mapReview(review), {
+      id: review.id,
+      name: "Jana K.",
+      quote: "Dichte Crema, schön schokoladig und null sauer.",
+      rating: 5,
+      meta: "Siebträger",
+      date: "2026-10-12T09:00:00.000+00:00",
+      example: true,
+    });
+  });
+
+  it("treats reviews without the flag as real customer reviews", () => {
+    const real = mapReview({ ...review, customFields: {}, externalUser: undefined });
+    assert.equal(real.example, false);
+    assert.equal(real.meta, undefined);
+    assert.equal(real.name, "Kundin oder Kunde");
+  });
+
+  it("summarizes ratings to one decimal, none without reviews", () => {
+    assert.deepEqual(summarizeRatings([5, 5, 4]), { average: 4.7, count: 3 });
+    assert.equal(summarizeRatings([]), undefined);
+  });
+
+  it("adds the rating to the summary only when reviews were loaded", () => {
+    assert.equal(mapProductSummary(fixture.coffee).rating, undefined);
+    const withReviews = { ...fixture.coffee, productReviews: [review, { ...review, points: 4 }] };
+    assert.deepEqual(mapProductSummary(withReviews).rating, { average: 4.5, count: 2 });
   });
 });
