@@ -7,8 +7,10 @@ import { Breadcrumbs, type Crumb } from "@/components/listing/Breadcrumbs";
 import { BuyBox } from "@/components/product/BuyBox";
 import { ProductCard, ProductGrid } from "@/components/product/ProductCard";
 import { ProductVisual } from "@/components/product/ProductVisual";
+import { ReviewSection } from "@/components/reviews/ReviewSection";
 import { TasteProfile } from "@/components/product/TasteProfile";
 import { Badge } from "@/components/ui/Badge";
+import { Rating } from "@/components/ui/Rating";
 import { BenefitList } from "@/components/ui/BenefitList";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -19,6 +21,7 @@ import {
   getCategoryTree,
   getPairings,
   getProductBySlug,
+  getProductReviews,
 } from "@/lib/catalog/queries";
 import { breadcrumbJsonLd, productJsonLd, stripHtml } from "@/lib/seo/structured-data";
 import { openGraph } from "@/lib/site";
@@ -86,7 +89,10 @@ async function ProductContent({ params }: Pick<PageProps<"/produkt/[slug]">, "pa
   const { slug } = await params;
   const [product, tree] = await Promise.all([getProductBySlug(slug), getCategoryTree()]);
   if (!product) notFound();
-  const pairings = await getPairings(product);
+  const [pairings, reviews] = await Promise.all([
+    getPairings(product),
+    product.rating ? getProductReviews(product.id) : [],
+  ]);
 
   const facts = [
     ["Herkunft", product.origin.join(", ")],
@@ -131,6 +137,17 @@ async function ProductContent({ params }: Pick<PageProps<"/produkt/[slug]">, "pa
                 <p className="mt-2 text-body-lg text-ink-muted">
                   <span className="sr-only">Geschmack: </span>
                   {product.flavor.join(" · ")}
+                </p>
+              )}
+              {product.rating && (
+                <p className="mt-3 flex flex-wrap items-center gap-3">
+                  <Rating value={product.rating.average} count={product.rating.count} size={18} />
+                  <a
+                    href="#bewertungen"
+                    className="inline-flex min-h-(--touch-min) items-center text-body-sm text-primary underline underline-offset-4 focus-visible:focus-ring"
+                  >
+                    Bewertungen lesen
+                  </a>
                 </p>
               )}
             </div>
@@ -185,6 +202,17 @@ async function ProductContent({ params }: Pick<PageProps<"/produkt/[slug]">, "pa
           </div>
         </div>
       </Container>
+
+      {reviews.length > 0 && (
+        <Container className="pt-20">
+          <ReviewSection
+            id="bewertungen"
+            eyebrow="Das sagen andere"
+            summary={product.rating}
+            reviews={reviews}
+          />
+        </Container>
+      )}
 
       {pairings.length > 0 && (
         <Container as="section" className="pt-20">

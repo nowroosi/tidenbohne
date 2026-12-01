@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { Badge } from "@/components/ui/Badge";
+import { Rating } from "@/components/ui/Rating";
 import type { ProductSummary } from "@tidenbohne/catalog";
 import { cx } from "@/lib/cx";
 import { PriceTag } from "./PriceTag";
@@ -8,8 +9,8 @@ import { ProductVisual } from "./ProductVisual";
 
 /**
  * Product card (design system: ProductCard). The name links the whole card;
- * the cart button stays separately reachable. Wishlist heart and rating are
- * not shown in phase 2 (see backlog).
+ * the cart button stays separately reachable. The rating shows only when the
+ * product has reviews; the wishlist heart is not shown (see backlog).
  */
 export function ProductCard({
   product,
@@ -63,6 +64,9 @@ export function ProductCard({
             <span className="sr-only">Geschmack: </span>
             {product.flavor.join(" · ")}
           </p>
+        )}
+        {product.rating && (
+          <Rating value={product.rating.average} count={product.rating.count} className="mt-1" />
         )}
       </div>
       <div className="relative z-10 grid gap-3 px-1">

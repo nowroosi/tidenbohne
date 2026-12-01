@@ -5,6 +5,7 @@ import { AdvisorTip } from "@/components/advisor/AdvisorTip";
 import { Container } from "@/components/layout/Container";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { ProductCard, ProductGrid } from "@/components/product/ProductCard";
+import { ReviewSection } from "@/components/reviews/ReviewSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BenefitList } from "@/components/ui/BenefitList";
 import { Icon } from "@/components/ui/Icon";
@@ -13,14 +14,14 @@ import { PhotoSlot, type PhotoArt } from "@/components/ui/PhotoSlot";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { findCategoryByPath } from "@tidenbohne/catalog";
-import { getCategoryTree, getProductsByBadge } from "@/lib/catalog/queries";
+import { getCategoryTree, getFeaturedReviews, getProductsByBadge } from "@/lib/catalog/queries";
 import { websiteJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /**
  * Home page after the design system's ScreenHome, with the advisor in the
- * hero. Not yet included (backlog): reviews (no real reviews yet).
+ * hero. Reviews are labeled examples while the demo shop has no customers.
  */
 
 const CATEGORIES: Array<{ path: string[]; art: PhotoArt; tone: "coffee" | "harbor" | "kraft" }> = [
@@ -45,9 +46,10 @@ const STEPS: Array<
 ];
 
 export default async function HomePage() {
-  const [bestsellers, tree] = await Promise.all([
+  const [bestsellers, tree, featured] = await Promise.all([
     getProductsByBadge("Bestseller", 4),
     getCategoryTree(),
+    getFeaturedReviews(),
   ]);
   // Tip next to the hero photo: a chocolatey bestseller, the first one otherwise.
   const tip =
@@ -202,6 +204,17 @@ export default async function HomePage() {
             ))}
           </ol>
         </section>
+
+        {featured.reviews.length > 0 && (
+          <div className="pt-12 md:pt-20">
+            <ReviewSection
+              id="bewertungen"
+              eyebrow="Das sagen unsere Gäste"
+              summary={featured.summary}
+              reviews={featured.reviews}
+            />
+          </div>
+        )}
 
         <section className="pt-12 md:pt-20" aria-labelledby="newsletter-title">
           <div className="grid items-center gap-10 rounded-xl bg-coffee-soft px-6 py-10 lg:grid-cols-2 lg:gap-16 lg:p-16">

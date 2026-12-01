@@ -22,6 +22,9 @@ test("product page: canonical, share image and Product + Breadcrumb data", async
     offers: { "@type": "AggregateOffer", priceCurrency: "EUR" },
   });
   expect(data.some((d) => d["@type"] === "BreadcrumbList")).toBe(true);
+  // The reviews are labeled examples: no star data for search engines.
+  expect(product).not.toHaveProperty("aggregateRating");
+  expect(product).not.toHaveProperty("review");
 });
 
 test("filtered category points to the plain category URL", async ({ request }) => {

@@ -17,8 +17,17 @@ import {
   mapCategoryTree,
   mapProductDetail,
   mapProductSummary,
+  mapReview,
+  productSlug,
 } from "@tidenbohne/catalog";
-import type { CategoryNode, Listing, ProductDetail, ProductSummary } from "@tidenbohne/catalog";
+import type {
+  CategoryNode,
+  Listing,
+  ProductDetail,
+  ProductSummary,
+  RatingSummary,
+} from "@tidenbohne/catalog";
+import { pickFeaturedReviews, type FeaturedReview } from "./reviews";
 
 /**
  * Catalog queries. Catalog data is the same for every visitor, so it is cached
@@ -26,10 +35,22 @@ import type { CategoryNode, Listing, ProductDetail, ProductSummary } from "@tide
  * Cart and session data never go through these functions.
  */
 
+/** Published reviews only; the shop rating on cards is computed from them. */
+const PUBLISHED_REVIEWS = {
+  filter: [{ type: "equals" as const, field: "status", value: true }],
+};
+
 const PRODUCT_ASSOCIATIONS = {
   properties: { associations: { group: {} } },
   tags: {},
+  productReviews: PUBLISHED_REVIEWS,
 };
+
+/**
+ * Cards only need the points of each review, not the texts. "includes" is
+ * keyed by entity, so this trims the reviews and leaves products untouched.
+ */
+const REVIEW_POINTS_ONLY = { includes: { product_review: ["points"] } };
 
 function catalogCache() {
   cacheTag("catalog");
@@ -64,6 +85,7 @@ export async function getProductBySlug(slug: string): Promise<ProductDetail | nu
         { type: "equals", field: "parentId", value: null },
       ],
       associations: PRODUCT_ASSOCIATIONS,
+      ...REVIEW_POINTS_ONLY,
       limit: 1,
     },
   });
@@ -127,6 +149,7 @@ export async function getListing(params: {
           p: page,
           order: sort,
           associations: PRODUCT_ASSOCIATIONS,
+          ...REVIEW_POINTS_ONLY,
           ...(optionIds.length > 0
             ? { properties: optionIds.join("|"), "reduce-aggregations": "1" }
             : {}),
@@ -164,6 +187,7 @@ export async function searchProducts(query: string, page = 1): Promise<Listing> 
         limit: PAGE_SIZE,
         p: page,
         associations: PRODUCT_ASSOCIATIONS,
+        ...REVIEW_POINTS_ONLY,
         "no-aggregations": "1",
       },
     }));
@@ -187,7 +211,7 @@ export async function suggestProducts(query: string, limit = 5): Promise<Product
   "use cache";
   catalogCache();
   const { data } = await createStoreClient().invoke("searchSuggest post /search-suggest", {
-    body: { search: query, limit, associations: PRODUCT_ASSOCIATIONS },
+    body: { search: query, limit, associations: PRODUCT_ASSOCIATIONS, ...REVIEW_POINTS_ONLY },
   });
   return data.elements.slice(0, limit).map(mapProductSummary);
 }
@@ -203,10 +227,54 @@ export async function getProductsByBadge(badge: "Neu" | "Bestseller", limit = 8)
         { type: "equals", field: "parentId", value: null },
       ],
       associations: PRODUCT_ASSOCIATIONS,
+      ...REVIEW_POINTS_ONLY,
       limit,
     },
   });
   return data.elements.map(mapProductSummary);
+}
+
+/** Published reviews of one product, newest first. */
+export async function getProductReviews(productId: string, limit = 6) {
+  "use cache";
+  catalogCache();
+  const { data } = await createStoreClient().invoke(
+    "readProductReviews post /product/{productId}/reviews",
+    {
+      pathParams: { productId },
+      body: { limit, sort: [{ field: "createdAt", order: "DESC" }] },
+    },
+  );
+  return (data.elements ?? []).map(mapReview);
+}
+
+/** Home page: the best recent reviews across the shop and the overall rating. */
+export async function getFeaturedReviews(
+  limit = 3,
+): Promise<{ summary?: RatingSummary; reviews: FeaturedReview[] }> {
+  "use cache";
+  catalogCache();
+  const { data } = await createStoreClient().invoke("readProduct post /product", {
+    body: {
+      filter: [{ type: "equals", field: "parentId", value: null }],
+      associations: { productReviews: PUBLISHED_REVIEWS },
+      includes: {
+        product: ["id", "name", "translated", "productReviews"],
+        product_review: ["id", "externalUser", "content", "points", "createdAt", "customFields"],
+      },
+      limit: MAX_LIMIT,
+    },
+  });
+  const reviews = data.elements.flatMap((product) =>
+    (product.productReviews ?? []).map((review) => ({
+      ...mapReview(review),
+      product: {
+        name: product.translated?.name ?? product.name,
+        href: `/produkt/${productSlug(product)}`,
+      },
+    })),
+  );
+  return pickFeaturedReviews(reviews, limit);
 }
 
 /**
